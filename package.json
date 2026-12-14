@@ -36,7 +36,7 @@
     "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@nuxt/test-utils": "^4.4.0",
+    "@nuxt/test-utils": "^4.5.0",
     "@typescript-eslint/eslint-plugin": "^8.75.0",
     "@typescript-eslint/parser": "^8.75.0",
     "@vitejs/plugin-vue": "^6.1.1",

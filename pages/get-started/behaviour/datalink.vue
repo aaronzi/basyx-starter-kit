@@ -96,6 +96,8 @@ const allowlist = computed({
 
 function setEnabled(value: boolean | null): void {
   updateOptionalServices(value ? { datalink: dataLinkService() } : {}, ['datalink']);
+  // A fresh service has the default port; keep the one set under Container Config.
+  if (value) appStore.setContainerPort('datalink', appStore.getContainerPort('datalink'));
   appStore.updateBasyxConfig([
     ...appStore.getBasyxConfig.filter(item => item.id !== 'comp-datalink'),
     ...(value

@@ -24,12 +24,9 @@ export function dataLinkService(): ComposeService {
   };
 }
 
-export const ALLOWLIST_SUGGESTIONS = [
-  '192.168.0.0/16',
-  '10.0.0.0/8',
-  // Not 172.16.0.0/12: it holds Docker's Compose networks, which would open the stack itself.
-  'host.docker.internal',
-];
+// No ranges: Docker's default address pools (172.17.0.0/16 to 172.31.0.0/16, then
+// 192.168.0.0/16) hold the stack's own network, which a range would open to DataLink.
+export const ALLOWLIST_SUGGESTIONS = ['host.docker.internal'];
 
 const HOST_NAME =
   /^(?=.{1,253}$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/i;

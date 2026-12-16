@@ -761,6 +761,20 @@ describe('BaSyx Go configuration pages', () => {
     expect(store.getBasyxConfig.some(item => item.id === 'comp-datalink')).toBe(false);
   });
 
+  it('keeps a changed DataLink port when DataLink is turned off and on', async () => {
+    const store = useAppStore();
+    const wrapper = mount(DataLinkPage, { global: { stubs: globalStubs } });
+    const toggle = wrapper.find('input[data-label="Connect assets with DataLink"]');
+    await toggle.setValue(true);
+    store.setContainerPort('datalink', 9100);
+    await toggle.setValue(false);
+    await toggle.setValue(true);
+    expect(
+      (store.getDockerComposeConfig?.value as { services: Record<string, { ports: string[] }> })
+        .services.datalink!.ports
+    ).toEqual(['127.0.0.1:9100:8081']);
+  });
+
   it('warns on the access control step that DataLink needs a client', async () => {
     const page = mount(DataLinkPage, { global: { stubs: globalStubs } });
     await page.find('input[data-label="Connect assets with DataLink"]').setValue(true);

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import { defaultTelegrafConfig, validateTelegrafConfig } from '@/utils/telegrafConfig';
 
 describe('Telegraf TOML configuration', () => {

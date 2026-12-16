@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+
+SPDX-License-Identifier: MIT
+-->
+
 <template>
   <NuxtLayout style="min-height: 100vh" class="bg-background">
     <v-app>
@@ -66,7 +72,7 @@ const showConsentSnackbar = ref(
   consentCookie.value !== 'granted' && consentCookie.value !== 'denied'
 );
 
-function acceptConsent(consent: boolean) {
+function acceptConsent(consent: boolean): void {
   showConsentSnackbar.value = false;
 
   if (typeof gtag === 'function') {

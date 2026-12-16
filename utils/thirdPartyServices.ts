@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import type { ClientArchitecture } from '@/utils/clientArchitecture';
 import type { ComposeService } from '@/utils/optionalServices';
 import * as yaml from 'js-yaml';

@@ -1,0 +1,48 @@
+# SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+#
+# SPDX-License-Identifier: MIT
+
+version = 1
+
+# JSON configuration, pnpm-managed files and project artwork.
+[[annotations]]
+path = [
+  ".prettierrc",
+  "package.json",
+  "tsconfig.json",
+  "server/tsconfig.json",
+  "pnpm-lock.yaml",
+  "pnpm-workspace.yaml",
+  "assets/Dataspace.jpg",
+  "public/Dataspace.jpg",
+  "public/favicon.ico",
+  "assets/Icon_BaSyx.svg",
+  "assets/Logo_BaSyx.svg",
+  "assets/Logo_BaSyx_wide.svg",
+]
+SPDX-FileCopyrightText = "2026 the Eclipse BaSyx Authors"
+SPDX-License-Identifier = "MIT"
+
+# Third-party content and adaptations are described in NOTICE.md.
+[[annotations]]
+path = "schemas/access-rules.schema.json"
+SPDX-FileCopyrightText = [
+  "Industrial Digital Twin Association e.V. (IDTA)",
+  "2026 the Eclipse BaSyx Authors",
+]
+SPDX-License-Identifier = "CC-BY-4.0"
+
+[[annotations]]
+path = "assets/aas-suite/realm.json"
+SPDX-FileCopyrightText = ["2024 Meta-Level Software AG", "2026 the Eclipse BaSyx Authors"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "assets/Logo_HTW_*.svg"
+SPDX-FileCopyrightText = "Hochschule für Technik und Wirtschaft Berlin (HTW Berlin)"
+SPDX-License-Identifier = "LicenseRef-UsedWithPermission"
+
+[[annotations]]
+path = "assets/Logo_IESE_*.svg"
+SPDX-FileCopyrightText = "Fraunhofer-Gesellschaft zur Förderung der angewandten Forschung e.V."
+SPDX-License-Identifier = "LicenseRef-UsedWithPermission"

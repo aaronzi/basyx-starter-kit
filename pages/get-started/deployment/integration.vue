@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+
+SPDX-License-Identifier: MIT
+-->
+
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
@@ -188,7 +194,7 @@ watch(
   { immediate: true }
 );
 
-function uploadAasFiles() {
+function uploadAasFiles(): void {
   if (aasFilesInput.value) {
     uploadedAasFiles.value.push(...aasFilesInput.value);
     aasFilesInput.value = undefined;

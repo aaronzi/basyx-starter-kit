@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+#
+# SPDX-License-Identifier: MIT
+
 version: 2
 updates:
   - package-ecosystem: 'npm'
@@ -7,10 +11,46 @@ updates:
       time: '06:00'
       timezone: 'Etc/UTC'
     groups:
+      nuxt-stack:
+        patterns:
+          - 'nuxt'
+          - 'nuxt-gtag'
+          - '@nuxt/test-utils'
+      vue-stack:
+        patterns:
+          - 'vue'
+          - '@vue/compiler-sfc'
+          - 'vue-tsc'
+          - 'pinia'
+          - '@pinia/nuxt'
+      vuetify-stack:
+        patterns:
+          - 'vuetify'
+          - 'vite-plugin-vuetify'
+          - '@mdi/font'
+          - 'sass'
+      vite-stack:
+        patterns:
+          - 'vite'
+          - '@vitejs/plugin-vue'
       vitest-stack:
         patterns:
           - 'vitest'
           - '@vitest/*'
+          - '@vue/test-utils'
+          - 'happy-dom'
+      # Keep TypeScript separate until typescript-eslint supports each new release.
+      lint-and-format:
+        patterns:
+          - 'eslint'
+          - 'eslint-*'
+          - '@nuxt/eslint'
+          - '@typescript-eslint/*'
+          - 'prettier'
+      yaml:
+        patterns:
+          - 'js-yaml'
+          - '@types/js-yaml'
     cooldown:
       default-days: 1
   - package-ecosystem: 'github-actions'

@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+
+SPDX-License-Identifier: MIT
+-->
+
 <template>
   <v-container class="h-100 d-flex align-center justify-center">
     <div class="w-100 w-lg-80 w-xl-50 w-xxl-50 text-center">
@@ -167,7 +173,7 @@ const links = ref<Link[]>([
 
 const isDark = computed(() => theme.global.name.value === 'dark');
 
-function resetStore() {
+function resetStore(): void {
   appStore.reset();
 }
 </script>

@@ -1,0 +1,6 @@
+The HTW Berlin and Fraunhofer IESE logos identify the organizations that
+support Eclipse BaSyx. The respective owners retain all rights to their
+logos. The project's MIT license does not apply to them.
+
+Contact the respective owner for permission to use a logo outside this
+project.

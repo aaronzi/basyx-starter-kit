@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+
+SPDX-License-Identifier: MIT
+-->
+
 <template>
   <v-container class="legal-page py-10 px-6">
     <h1>Datenschutz&shy;erkl&auml;rung</h1>

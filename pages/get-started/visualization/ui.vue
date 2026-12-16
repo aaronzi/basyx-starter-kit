@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+
+SPDX-License-Identifier: MIT
+-->
+
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
@@ -231,7 +237,7 @@ watch(
   { immediate: true, deep: true }
 );
 
-function syncBehaviorSettingsFromCompose() {
+function syncBehaviorSettingsFromCompose(): void {
   const compose = dockerComposeConfigObject.value?.value;
   if (compose && typeof compose === 'object' && 'services' in compose) {
     const services = compose.services as Record<string, DockerService>;
@@ -326,7 +332,7 @@ function readTelegrafInfluxToken(service: DockerService | undefined): string | u
   return service.environment.INFLUX_TOKEN;
 }
 
-function ensureUIService() {
+function ensureUIService(): void {
   if (
     dockerComposeConfigObject.value?.value &&
     typeof dockerComposeConfigObject.value.value === 'object'
@@ -396,7 +402,7 @@ function ensureUIService() {
   }
 }
 
-function applyBehaviorSettings() {
+function applyBehaviorSettings(): void {
   if (
     !dockerComposeConfigObject.value?.value ||
     typeof dockerComposeConfigObject.value.value !== 'object'

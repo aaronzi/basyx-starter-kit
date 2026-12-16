@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import 'monaco-editor/languages/definitions/xml/register';
 // Monaco 0.56's JSON worker manager imports all editor features itself. Register
 // them before creating an editor so their singleton services are available too.

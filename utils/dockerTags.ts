@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 export type TagCategory = 'snapshot' | 'release' | 'other';
 export interface TagItem {
   title: string;

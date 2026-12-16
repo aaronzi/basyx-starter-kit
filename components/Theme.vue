@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+
+SPDX-License-Identifier: MIT
+-->
+
 <template>
   <v-switch
     v-model="isDarkTheme"
@@ -49,7 +55,7 @@ onMounted(() => {
   }
 });
 
-function toggleTheme() {
+function toggleTheme(): void {
   theme.change(isDarkTheme.value ? 'dark' : 'light');
   // save theme in local storage
   localStorage.setItem('theme', theme.global.name.value);

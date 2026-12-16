@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import type { RouterConfig } from '@nuxt/schema';
 
 const CONFIG_HASH_PREFIX = '#cfg=';

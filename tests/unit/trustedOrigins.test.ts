@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import { getHttpOrigin, parseTrustedOrigin, parseTrustedOriginsText } from '@/utils/trustedOrigins';
 
 describe('trusted origin validation', () => {

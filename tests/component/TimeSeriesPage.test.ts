@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import { mount } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { vi } from 'vitest';
@@ -41,12 +45,10 @@ const stubs = {
   'v-spacer': { template: '<span />' },
 };
 
-function services(store: ReturnType<typeof useAppStore>) {
-  return (
-    store.getDockerComposeConfig?.value as {
-      services: Record<string, { environment?: string[]; depends_on?: string[] }>;
-    }
-  ).services;
+type Services = Record<string, { environment?: string[]; depends_on?: string[] }>;
+
+function services(store: ReturnType<typeof useAppStore>): Services {
+  return (store.getDockerComposeConfig?.value as { services: Services }).services;
 }
 
 describe('Time Series page', () => {

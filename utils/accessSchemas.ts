@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import Ajv from 'ajv';
 import sharedSchema from '@/schemas/access-rules.schema.json';
 

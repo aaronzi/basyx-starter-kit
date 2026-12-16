@@ -81,7 +81,11 @@ export const DEFAULT_POLICY = JSON.stringify(
       DEFOBJECTS: [
         { name: 'description', objects: [{ ROUTE: '/description' }] },
         { name: 'all_api', objects: [{ ROUTE: '/*' }] },
-        { name: 'datalink_reads', objects: [{ ROUTE: '/submodels/*' }, { ROUTE: '/events' }] },
+        // BaSyx Go passes a submodel event on only if the caller may read every shell owning it.
+        {
+          name: 'datalink_reads',
+          objects: [{ ROUTE: '/submodels/*' }, { ROUTE: '/shells/*' }, { ROUTE: '/events' }],
+        },
         {
           name: 'datalink_writes',
           objects: [{ ROUTE: '/submodels/*/submodel-elements/*/$value' }],

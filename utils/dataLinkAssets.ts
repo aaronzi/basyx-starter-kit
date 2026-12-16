@@ -140,7 +140,7 @@ export function addDataLinkAssets(
 
 function dataLinkAccessReadme(localKeycloak: boolean): string {
   const rules =
-    'The default access rules let tokens with the claim `role` set to `datalink` read submodels and the event feed and change submodel values. Keep these rules if you change `security_env/access-rules.json`.';
+    'The default access rules let tokens with the claim `role` set to `datalink` read submodels, shells and the event feed and change submodel values. Keep these rules if you change `security_env/access-rules.json`.';
   if (localKeycloak) {
     return `\nWith access control, DataLink signs in to the local Keycloak as the client \`${DATALINK_CLIENT_ID}\` with the secret in \`datalink/client-secret\`. ${rules} Keycloak adds the client only when it creates the \`basyx\` realm, so a Keycloak database from an earlier setup needs a new database or the client added by hand.\n`;
   }

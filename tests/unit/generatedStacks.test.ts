@@ -146,6 +146,10 @@ describe('generated local stacks', () => {
       USEFORMULA: 'is_datalink',
     });
     expect(rules.DEFOBJECTS).toContainEqual({
+      name: 'datalink_reads',
+      objects: [{ ROUTE: '/submodels/*' }, { ROUTE: '/shells/*' }, { ROUTE: '/events' }],
+    });
+    expect(rules.DEFOBJECTS).toContainEqual({
       name: 'datalink_writes',
       objects: [{ ROUTE: '/submodels/*/submodel-elements/*/$value' }],
     });

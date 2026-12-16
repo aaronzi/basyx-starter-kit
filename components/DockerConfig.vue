@@ -118,6 +118,7 @@ const MANAGED_REPOSITORIES: Record<string, string> = {
   'aas-environment': 'eclipsebasyx/aasenvironment-go',
   'aas-ui': 'eclipsebasyx/aas-gui',
   basyx_configuration: 'eclipsebasyx/basyxconfigurationservice-go',
+  datalink: 'eclipsebasyx/datalink',
 };
 
 const props = defineProps<{ serviceName: string }>();
@@ -302,7 +303,8 @@ function normalizeContextPathInput(value: unknown): string | undefined {
 function getNormalizedTagList(tags: string[]): string[] {
   return normalizeTagList(tags, {
     includeLatest: shouldForceLatestOption.value,
-    includeSnapshot: true,
+    // DataLink publishes releases only.
+    includeSnapshot: managedRepository.value !== MANAGED_REPOSITORIES.datalink,
   });
 }
 

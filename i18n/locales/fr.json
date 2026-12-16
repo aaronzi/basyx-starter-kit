@@ -427,7 +427,7 @@
     "feed": "DataLink suit le flux d’événements de l’AAS Environment et applique aussitôt les mappages modifiés.",
     "resync": "DataLink vérifie chaque minute les mappages modifiés dans l’AAS Environment. Activez le flux d’événements sous Événements pour les appliquer aussitôt.",
     "token": "Le téléchargement contient un jeton généré pour l’API d’administration de DataLink dans datalink/admin-token.",
-    "access": "Avec le contrôle d’accès, DataLink a besoin d’un client du fournisseur d’identité pour appeler l’AAS Environment. Le README du téléchargement explique comment l’ajouter.",
+    "access": "Avec le contrôle d’accès, DataLink appelle l’AAS Environment avec son propre client. Le téléchargement ajoute ce client au Keycloak local. Pour un autre fournisseur d’identité, le README du téléchargement explique comment l’enregistrer.",
     "eventFeed": "Flux d’événements",
     "rescan": "Vérification chaque minute",
     "denyAll": "Aucun, toutes les connexions sont refusées",

@@ -17,7 +17,7 @@ SPDX-License-Identifier: MIT
     />
     <template v-if="enabled">
       <v-alert type="warning" variant="tonal" class="mb-4"> {{ t('access.warning') }} </v-alert>
-      <v-alert v-if="dataLinkEnabled" type="warning" variant="tonal" class="mb-4">
+      <v-alert v-if="dataLinkEnabled" type="info" variant="tonal" class="mb-4">
         {{ t('datalink.access') }}
       </v-alert>
 

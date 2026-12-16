@@ -40,7 +40,7 @@ SPDX-License-Identifier: MIT
           {{ t('datalink.token') }}
         </p>
       </v-alert>
-      <v-alert v-if="accessControl" type="warning" variant="tonal" class="mb-4">
+      <v-alert v-if="accessControl" type="info" variant="tonal" class="mb-4">
         {{ t('datalink.access') }}
       </v-alert>
     </template>

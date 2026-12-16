@@ -7,13 +7,15 @@ import type JSZip from 'jszip';
 import * as yaml from 'js-yaml';
 import { publishedPort } from '@/utils/composePorts';
 import { envBoolean } from '@/utils/dockerEnvironment';
+import { DATALINK_CLIENT_ID, LOCAL_KEYCLOAK_ISSUER } from '@/utils/securitySetup';
 
-export const DATALINK_IMAGE = 'eclipsebasyx/datalink:0.1.0';
+export const DATALINK_IMAGE = 'eclipsebasyx/datalink:latest';
 
 /** The Compose service; its settings live in datalink/, written at download. */
 export function dataLinkService(): ComposeService {
   return {
     image: DATALINK_IMAGE,
+    pull_policy: 'always',
     command: ['-config', '/etc/datalink/datalink.yaml'],
     ports: ['127.0.0.1:8095:8081'],
     volumes: ['./datalink:/etc/datalink:ro'],
@@ -80,12 +82,25 @@ function allowlistEntry(text: string): string | { host: string; ports?: number[]
 /** DataLink's configuration, from the AAS Environment's settings at download time. */
 export function createDataLinkConfig(
   aasEnvironment: Record<string, string>,
-  allowlist: readonly string[]
+  allowlist: readonly string[],
+  localKeycloak = false
 ): string {
   const contextPath = (aasEnvironment.SERVER_CONTEXTPATH || '').replace(/\/+$/, '');
   const base = `http://aas-environment:${aasEnvironment.SERVER_PORT || '8082'}${contextPath}`;
   const config = {
-    aas: { submodelRepository: base },
+    aas: {
+      submodelRepository: base,
+      // Keycloak's HTTP port inside the stack; it issues tokens the trust list accepts.
+      ...(localKeycloak && {
+        auth: {
+          oidc: {
+            tokenUrl: `${LOCAL_KEYCLOAK_ISSUER}/protocol/openid-connect/token`,
+            clientId: DATALINK_CLIENT_ID,
+            clientSecret: { file: '/etc/datalink/client-secret' },
+          },
+        },
+      }),
+    },
     // Without the feed, a resync finds new and changed AIMC submodels within a minute.
     events: envBoolean(aasEnvironment.BASYX_EVENTING_FEED_ENABLED)
       ? { source: 'feed', feed: { url: base } }
@@ -105,19 +120,29 @@ export function addDataLinkAssets(
   zip: JSZip,
   services: Record<string, ComposeService>,
   aasEnvironment: Record<string, string>,
-  allowlist: readonly string[]
+  allowlist: readonly string[],
+  clientSecret?: string
 ): string {
   const datalink = services.datalink as (ComposeService & { ports?: unknown[] }) | undefined;
   if (!datalink) return '';
   const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), byte =>
     byte.toString(16).padStart(2, '0')
   ).join('');
-  zip.file('datalink/datalink.yaml', createDataLinkConfig(aasEnvironment, allowlist));
+  zip.file(
+    'datalink/datalink.yaml',
+    createDataLinkConfig(aasEnvironment, allowlist, Boolean(clientSecret))
+  );
   zip.file('datalink/admin-token', token);
+  if (clientSecret) zip.file('datalink/client-secret', clientSecret);
   const port = datalink.ports?.map(publishedPort).find(Boolean) ?? 8095;
-  const access =
-    aasEnvironment.ABAC_ENABLED === 'true'
-      ? ' Access control is enabled, so DataLink also needs a client of the identity provider to call the AAS Environment: add `aas.auth` as described in the [DataLink configuration](https://github.com/eclipse-basyx/basyx-datalink/blob/main/docs/design.md#configuration).'
-      : '';
-  return `\n## Eclipse BaSyx DataLink\n\nDataLink reads the AIMC submodels in the AAS Environment and keeps the mapped submodel values in sync with the assets. It connects only to the assets under \`allowlist\` in \`datalink/datalink.yaml\`.${access} The admin API at http://localhost:${port} takes the token in \`datalink/admin-token\`:\n\n\`\`\`bash\ncurl -H "Authorization: Bearer $(cat datalink/admin-token)" http://localhost:${port}/mappings\n\`\`\`\n`;
+  return `\n## Eclipse BaSyx DataLink\n\nDataLink reads the AIMC submodels in the AAS Environment and keeps the mapped submodel values in sync with the assets. It connects only to the assets under \`allowlist\` in \`datalink/datalink.yaml\`. The admin API at http://localhost:${port} takes the token in \`datalink/admin-token\`:\n\n\`\`\`bash\ncurl -H "Authorization: Bearer $(cat datalink/admin-token)" http://localhost:${port}/mappings\n\`\`\`\n${envBoolean(aasEnvironment.ABAC_ENABLED) ? dataLinkAccessReadme(Boolean(clientSecret)) : ''}`;
+}
+
+function dataLinkAccessReadme(localKeycloak: boolean): string {
+  const rules =
+    'The default access rules let tokens with the claim `role` set to `datalink` read submodels and the event feed and change submodel values. Keep these rules if you change `security_env/access-rules.json`.';
+  if (localKeycloak) {
+    return `\nWith access control, DataLink signs in to the local Keycloak as the client \`${DATALINK_CLIENT_ID}\` with the secret in \`datalink/client-secret\`. ${rules} Keycloak adds the client only when it creates the \`basyx\` realm, so a Keycloak database from an earlier setup needs a new database or the client added by hand.\n`;
+  }
+  return `\nWith access control, DataLink needs a client of your identity provider to call the AAS Environment. Register a confidential client with the client credentials grant. Its tokens must carry the audience and scopes from \`security_env/trustlist.json\` and the claim \`role\` set to \`datalink\`. ${rules} Save the client secret in \`datalink/client-secret\` and add \`auth\` under \`aas\` in \`datalink/datalink.yaml\`:\n\n\`\`\`yaml\naas:\n  auth:\n    oidc:\n      tokenUrl: https://idp.example.com/token # the token endpoint of your identity provider\n      clientId: datalink\n      clientSecret:\n        file: /etc/datalink/client-secret\n\`\`\`\n`;
 }

@@ -427,7 +427,7 @@
     "feed": "DataLink は AAS Environment のイベントフィードに従い、変更されたマッピングをすぐに適用します。",
     "resync": "DataLink は 1 分ごとに AAS Environment の変更されたマッピングを確認します。すぐに適用するには、イベントでイベントフィードを有効にしてください。",
     "token": "ダウンロードには、DataLink の管理 API 用に生成されたトークンが datalink/admin-token に含まれます。",
-    "access": "アクセス制御を使う場合、DataLink が AAS Environment を呼び出すには ID プロバイダーのクライアントが必要です。追加方法はダウンロード内の README で説明しています。",
+    "access": "アクセス制御が有効な場合、DataLink は専用のクライアントとして AAS Environment を呼び出します。ダウンロードはこのクライアントをローカルの Keycloak に追加します。別の ID プロバイダーの場合は、ダウンロード内の README に登録方法が記載されています。",
     "eventFeed": "イベントフィード",
     "rescan": "1 分ごとに再確認",
     "denyAll": "なし（すべての接続を拒否）",

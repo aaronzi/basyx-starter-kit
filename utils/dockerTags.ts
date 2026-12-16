@@ -15,6 +15,7 @@ export interface NormalizeTagOptions {
 
 const BASYX_UI_RELEASE_PATTERN = /^v2-\d{6}$/;
 const BASYX_GO_RELEASE_PATTERN = /^v?\d+\.\d+\.\d+(?:-rc\.\d+)?$/i;
+const DATALINK_RELEASE_PATTERN = /^\d+\.\d+(?:\.\d+(?:-rc\.\d+)?)?$/;
 const SHORT_SHA_PATTERN = /^[0-9a-f]{7,40}$/i;
 
 export function isSnapshotTag(tag: string): boolean {
@@ -69,6 +70,10 @@ export function classifyTag(tag: string, repository: string): TagCategory {
 
   if (isBasyxGoRepository(repository)) {
     return BASYX_GO_RELEASE_PATTERN.test(tag) ? 'release' : 'other';
+  }
+
+  if (repository === 'eclipsebasyx/datalink') {
+    return DATALINK_RELEASE_PATTERN.test(tag) ? 'release' : 'other';
   }
 
   return 'other';

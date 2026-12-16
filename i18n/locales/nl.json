@@ -427,7 +427,7 @@
     "feed": "DataLink volgt de eventfeed van de AAS Environment en past gewijzigde mappings meteen toe.",
     "resync": "DataLink controleert de AAS Environment elke minuut op gewijzigde mappings. Schakel de eventfeed in onder Gebeurtenissen om ze meteen toe te passen.",
     "token": "De download bevat een gegenereerd token voor de beheer-API van DataLink in datalink/admin-token.",
-    "access": "Met toegangsbeheer heeft DataLink een client van de identiteitsprovider nodig om de AAS Environment aan te roepen. De README in de download legt uit hoe u die toevoegt.",
+    "access": "Met toegangsbeheer roept DataLink de AAS Environment aan als eigen client. De download voegt deze client toe aan de lokale Keycloak. Voor een andere identiteitsprovider legt de README in de download uit hoe u hem registreert.",
     "eventFeed": "Eventfeed",
     "rescan": "Elke minuut controleren",
     "denyAll": "Geen, alle verbindingen worden geweigerd",

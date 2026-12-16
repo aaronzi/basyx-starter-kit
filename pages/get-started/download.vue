@@ -258,10 +258,16 @@ async function downloadAsZip(): Promise<void> {
     const adminPassword = passwordBytes
       ? Array.from(passwordBytes, byte => byte.toString(16).padStart(2, '0')).join('')
       : undefined;
+    const dataLinkSecret =
+      services.datalink && adminPassword
+        ? Array.from(crypto.getRandomValues(new Uint8Array(32)), byte =>
+            byte.toString(16).padStart(2, '0')
+          ).join('')
+        : undefined;
     const aasSuiteReadme = addAasSuiteAssets(zip, services);
     const supplementalReadme =
       aasSuiteReadme +
-      addDataLinkAssets(zip, services, environment, appStore.getDataLinkAllowlist) +
+      addDataLinkAssets(zip, services, environment, appStore.getDataLinkAllowlist, dataLinkSecret) +
       addOptionalSetupAssets(zip, {
         services,
         environment,
@@ -270,6 +276,7 @@ async function downloadAsZip(): Promise<void> {
         uiUrl: appStore.getAasWebUiExternalUrl,
         uiClientId: selectedInfra?.security?.config?.clientId || 'basyx-ui',
         adminPassword,
+        dataLinkSecret,
       });
 
     if (services.telegraf) {

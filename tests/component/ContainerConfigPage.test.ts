@@ -28,6 +28,7 @@ describe('Container config page', () => {
       'loki',
       'alloy',
       'grafana',
+      'datalink',
     ];
     const store = useAppStore();
     store.initializeStarterDefaults();

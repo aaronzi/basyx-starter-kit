@@ -34,6 +34,8 @@ export interface SetupAssets {
   uiUrl: string;
   uiClientId: string;
   adminPassword?: string;
+  /** The DataLink client's secret, when the download includes DataLink. */
+  dataLinkSecret?: string;
 }
 
 export function addOptionalSetupAssets(zip: JSZip, setup: SetupAssets): string {
@@ -70,7 +72,7 @@ export function addOptionalSetupAssets(zip: JSZip, setup: SetupAssets): string {
   const tls = environment.MCP_ENABLED === 'true';
   zip.file(
     'keycloak/realm/basyx-realm.json',
-    createLocalRealm(setup.adminPassword, setup.uiUrl, setup.uiClientId, tls)
+    createLocalRealm(setup.adminPassword, setup.uiUrl, setup.uiClientId, tls, setup.dataLinkSecret)
   );
   const rebacNote =
     environment.REBAC_ENABLED === 'true'

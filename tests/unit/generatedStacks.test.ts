@@ -109,6 +109,52 @@ describe('generated local stacks', () => {
     expect(service?.networks).toEqual({ default: { aliases: ['keycloak.localhost'] } });
   });
 
+  it('adds a DataLink client and access rules for its role', () => {
+    expect(
+      JSON.parse(createLocalRealm('password', 'http://localhost:3000')).clients.map(
+        (client: { clientId: string }) => client.clientId
+      )
+    ).toEqual(['basyx-ui']);
+    for (const mcp of [false, true]) {
+      const realm = JSON.parse(
+        createLocalRealm('password', 'http://localhost:3000', 'basyx-ui', mcp, 'datalink-secret')
+      );
+      expect(realm.clients[0].clientId).toBe('basyx-ui');
+      expect(realm.clients[1]).toMatchObject({
+        clientId: 'datalink',
+        publicClient: false,
+        secret: 'datalink-secret',
+        serviceAccountsEnabled: true,
+        standardFlowEnabled: false,
+      });
+      expect(realm.clients[1].protocolMappers).toContainEqual(
+        expect.objectContaining({
+          protocolMapper: 'oidc-hardcoded-claim-mapper',
+          config: expect.objectContaining({ 'claim.name': 'role', 'claim.value': 'datalink' }),
+        })
+      );
+      expect(realm.users[1]).toEqual({
+        username: 'service-account-datalink',
+        enabled: true,
+        serviceAccountClientId: 'datalink',
+      });
+    }
+    const rules = JSON.parse(DEFAULT_POLICY).AllAccessPermissionRules;
+    expect(rules.rules).toContainEqual({
+      USEACL: 'datalink_update',
+      USEOBJECTS: ['datalink_writes'],
+      USEFORMULA: 'is_datalink',
+    });
+    expect(rules.DEFOBJECTS).toContainEqual({
+      name: 'datalink_reads',
+      objects: [{ ROUTE: '/submodels/*' }, { ROUTE: '/shells/*' }, { ROUTE: '/events' }],
+    });
+    expect(rules.DEFOBJECTS).toContainEqual({
+      name: 'datalink_writes',
+      objects: [{ ROUTE: '/submodels/*/submodel-elements/*/$value' }],
+    });
+  });
+
   it('allows the service description publicly and validates ReBAC administrators', () => {
     const rules = JSON.parse(DEFAULT_POLICY).AllAccessPermissionRules;
     expect(rules.DEFOBJECTS).toContainEqual({

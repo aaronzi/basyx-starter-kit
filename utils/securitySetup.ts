@@ -39,6 +39,7 @@ export const LOCAL_KEYCLOAK_AUDIENCE = 'basyx-aas-environment';
 export const LEGACY_LOCAL_KEYCLOAK_AUDIENCE = 'discovery-service';
 export const LOCAL_KEYCLOAK_CERTIFICATE = 'keycloak/tls/keycloak.crt';
 export const LOCAL_REBAC_ADMIN_GROUP = 'basyx-admins';
+export const DATALINK_CLIENT_ID = 'datalink';
 
 // Keycloak 26.0 replaces the realm default client scopes of dynamically registered clients with
 // the requested scopes, so MCP clients would receive tokens without the BaSyx audience.
@@ -80,6 +81,15 @@ export const DEFAULT_POLICY = JSON.stringify(
       DEFOBJECTS: [
         { name: 'description', objects: [{ ROUTE: '/description' }] },
         { name: 'all_api', objects: [{ ROUTE: '/*' }] },
+        // BaSyx Go passes a submodel event on only if the caller may read every shell owning it.
+        {
+          name: 'datalink_reads',
+          objects: [{ ROUTE: '/submodels/*' }, { ROUTE: '/shells/*' }, { ROUTE: '/events' }],
+        },
+        {
+          name: 'datalink_writes',
+          objects: [{ ROUTE: '/submodels/*/submodel-elements/*/$value' }],
+        },
       ],
       DEFACLS: [
         {
@@ -90,16 +100,31 @@ export const DEFAULT_POLICY = JSON.stringify(
           name: 'admin_full',
           acl: { USEATTRIBUTES: 'role_attr', RIGHTS: ['ALL'], ACCESS: 'ALLOW' },
         },
+        {
+          name: 'datalink_read',
+          acl: { USEATTRIBUTES: 'role_attr', RIGHTS: ['READ'], ACCESS: 'ALLOW' },
+        },
+        {
+          name: 'datalink_update',
+          acl: { USEATTRIBUTES: 'role_attr', RIGHTS: ['UPDATE'], ACCESS: 'ALLOW' },
+        },
       ],
       DEFFORMULAS: [
         {
           name: 'is_admin',
           formula: { $eq: [{ $attribute: { CLAIM: 'role' } }, { $strVal: 'admin' }] },
         },
+        {
+          name: 'is_datalink',
+          formula: { $eq: [{ $attribute: { CLAIM: 'role' } }, { $strVal: 'datalink' }] },
+        },
       ],
       rules: [
         { USEACL: 'public_read', USEOBJECTS: ['description'], FORMULA: { $boolean: true } },
         { USEACL: 'admin_full', USEOBJECTS: ['all_api'], USEFORMULA: 'is_admin' },
+        // DataLink reads mappings and sources and writes the sink values.
+        { USEACL: 'datalink_read', USEOBJECTS: ['datalink_reads'], USEFORMULA: 'is_datalink' },
+        { USEACL: 'datalink_update', USEOBJECTS: ['datalink_writes'], USEFORMULA: 'is_datalink' },
       ],
     },
   },
@@ -604,11 +629,40 @@ function mcpRealmSettings(): Record<string, unknown> {
   };
 }
 
+// DataLink signs in with client credentials; its service account has no user attributes, so the
+// role comes from a fixed claim.
+function dataLinkClient(secret: string): Record<string, unknown> {
+  return {
+    clientId: DATALINK_CLIENT_ID,
+    enabled: true,
+    protocol: 'openid-connect',
+    publicClient: false,
+    clientAuthenticatorType: 'client-secret',
+    secret,
+    serviceAccountsEnabled: true,
+    standardFlowEnabled: false,
+    directAccessGrantsEnabled: false,
+    protocolMappers: [
+      oidcMapper('role', 'oidc-hardcoded-claim-mapper', {
+        'claim.name': 'role',
+        'claim.value': 'datalink',
+        'jsonType.label': 'String',
+        ...TOKEN_CLAIMS,
+      }),
+      oidcMapper('audience', 'oidc-audience-mapper', {
+        'included.custom.audience': LOCAL_KEYCLOAK_AUDIENCE,
+        'access.token.claim': 'true',
+      }),
+    ],
+  };
+}
+
 export function createLocalRealm(
   adminPassword: string,
   uiOrigin: string,
   clientId = 'basyx-ui',
-  mcpSignIn = false
+  mcpSignIn = false,
+  dataLinkSecret?: string
 ): string {
   const origin = new URL(uiOrigin).origin;
   return JSON.stringify(
@@ -629,6 +683,7 @@ export function createLocalRealm(
           webOrigins: [origin],
           ...(mcpSignIn ? {} : { protocolMappers: basyxProtocolMappers() }),
         },
+        ...(dataLinkSecret ? [dataLinkClient(dataLinkSecret)] : []),
       ],
       groups: [{ name: LOCAL_REBAC_ADMIN_GROUP }],
       users: [
@@ -640,6 +695,15 @@ export function createLocalRealm(
           ...(mcpSignIn ? { realmRoles: ['offline_access'] } : {}),
           credentials: [{ type: 'password', value: adminPassword, temporary: true }],
         },
+        ...(dataLinkSecret
+          ? [
+              {
+                username: `service-account-${DATALINK_CLIENT_ID}`,
+                enabled: true,
+                serviceAccountClientId: DATALINK_CLIENT_ID,
+              },
+            ]
+          : []),
       ],
     },
     null,

@@ -10,6 +10,7 @@ import { vi } from 'vitest';
 import DownloadPage from '@/pages/get-started/download.vue';
 import { useAppStore } from '@/stores/app';
 import { dataLinkService } from '@/utils/dataLinkAssets';
+import { localKeycloakService } from '@/utils/securitySetup';
 import {
   buildThirdPartyServiceCompose,
   initializeThirdPartyValues,
@@ -291,11 +292,46 @@ describe('download with optional Telegraf', () => {
     expect(config).toContain('allowlist:\n  - 192.168.0.0/16\n');
     expect(await zip.file('datalink/admin-token')!.async('string')).toMatch(/^[0-9a-f]{64}$/);
     const composeFile = await zip.file('docker-compose.yml')!.async('string');
-    expect(composeFile).toContain('eclipsebasyx/datalink:0.1.0');
+    expect(composeFile).toContain('eclipsebasyx/datalink:latest');
     expect(composeFile).toContain('127.0.0.1:9100:8081');
     expect(await zip.file('README.md')!.async('string')).toContain(
       'http://localhost:9100/mappings'
     );
+    wrapper.unmount();
+  });
+
+  it('gives DataLink the secret of its client in the local Keycloak realm', async () => {
+    const store = useAppStore();
+    store.updateTimeSeriesData(false);
+    const compose = store.getDockerComposeConfig!;
+    const value = compose.value as { services: Record<string, unknown> };
+    Reflect.deleteProperty(value.services, 'telegraf');
+    value.services.datalink = dataLinkService();
+    value.services.keycloak = localKeycloakService({
+      host: 'db',
+      port: '5432',
+      name: 'basyxTestDB',
+      user: 'admin',
+      password: 'admin123',
+      local: true,
+    }).keycloak;
+    store.setDockerComposeConfig(compose);
+    store.updateServiceEnvironment('aas-environment', { ABAC_ENABLED: 'true' }, []);
+    const generate = vi.spyOn(JSZip.prototype, 'generateAsync').mockResolvedValue(new Blob());
+
+    const wrapper = await download();
+
+    const zip = generate.mock.contexts[0] as JSZip;
+    const secret = await zip.file('datalink/client-secret')!.async('string');
+    expect(secret).toMatch(/^[0-9a-f]{64}$/);
+    const realm = JSON.parse(await zip.file('keycloak/realm/basyx-realm.json')!.async('string'));
+    expect(
+      realm.clients.find((client: { clientId: string }) => client.clientId === 'datalink')
+    ).toMatchObject({ secret });
+    expect(await zip.file('datalink/datalink.yaml')!.async('string')).toContain(
+      'file: /etc/datalink/client-secret'
+    );
+    expect(JSON.stringify(store.createSerializableSnapshot())).not.toContain(secret);
     wrapper.unmount();
   });
 });

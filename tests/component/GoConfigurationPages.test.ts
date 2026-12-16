@@ -731,7 +731,7 @@ describe('BaSyx Go configuration pages', () => {
     expect(
       (store.getDockerComposeConfig?.value as { services: Record<string, { image?: string }> })
         .services.datalink?.image
-    ).toBe('eclipsebasyx/datalink:0.1.0');
+    ).toBe('eclipsebasyx/datalink:latest');
     expect(wrapper.text()).toContain('every minute');
     expect(
       store.getBasyxConfig.find(item => item.id === 'comp-datalink')?.children.map(item => item.id)
@@ -775,13 +775,13 @@ describe('BaSyx Go configuration pages', () => {
     ).toEqual(['127.0.0.1:9100:8081']);
   });
 
-  it('warns on the access control step that DataLink needs a client', async () => {
+  it('warns on the access control step that DataLink calls the AAS Environment as its own client', async () => {
     const page = mount(DataLinkPage, { global: { stubs: globalStubs } });
     await page.find('input[data-label="Connect assets with DataLink"]').setValue(true);
     const wrapper = mount(AccessControlPage, { global: { stubs: globalStubs } });
-    expect(wrapper.text()).not.toContain('DataLink needs a client');
+    expect(wrapper.text()).not.toContain('DataLink calls the AAS Environment as its own client');
     await wrapper.find('input[data-label="Enable access control"]').setValue(true);
     await nextTick();
-    expect(wrapper.text()).toContain('DataLink needs a client');
+    expect(wrapper.text()).toContain('DataLink calls the AAS Environment as its own client');
   });
 });

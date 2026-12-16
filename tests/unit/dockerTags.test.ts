@@ -52,6 +52,11 @@ describe('dockerTags helpers', () => {
     expect(classifyTag('4d99e9c', 'eclipsebasyx/aasenvironment-go')).toBe('snapshot');
     expect(classifyTag('50d4006', 'eclipsebasyx/basyxconfigurationservice-go')).toBe('snapshot');
     expect(classifyTag('feature-x', 'eclipsebasyx/aasenvironment-go')).toBe('other');
+    expect(classifyTag('0.1.0', 'eclipsebasyx/datalink')).toBe('release');
+    expect(classifyTag('0.1', 'eclipsebasyx/datalink')).toBe('release');
+    expect(classifyTag('0.2.0-rc.1', 'eclipsebasyx/datalink')).toBe('release');
+    expect(classifyTag('latest', 'eclipsebasyx/datalink')).toBe('release');
+    expect(classifyTag('main', 'eclipsebasyx/datalink')).toBe('other');
   });
 
   it('falls back to latest release for managed repos when latest is missing', () => {

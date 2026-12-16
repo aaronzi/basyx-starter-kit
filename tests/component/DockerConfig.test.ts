@@ -8,6 +8,7 @@ import { vi } from 'vitest';
 import { defineComponent, nextTick } from 'vue';
 import DockerConfig from '@/components/DockerConfig.vue';
 import { useAppStore } from '@/stores/app';
+import { dataLinkService } from '@/utils/dataLinkAssets';
 
 const ComboboxStub = defineComponent({
   name: 'ComboboxStub',
@@ -118,6 +119,40 @@ describe('DockerConfig', () => {
     expect(compose.services.basyx_configuration?.image).toBe(
       'eclipsebasyx/basyxconfigurationservice-go:1.0.0-rc.2'
     );
+  });
+
+  it('lists DataLink tags from Docker Hub without a snapshot and changes only its image', async () => {
+    const store = useAppStore();
+    store.initializeStarterDefaults();
+    const compose = store.getDockerComposeConfig!;
+    (compose.value as { services: Record<string, unknown> }).services.datalink = dataLinkService();
+    store.setDockerComposeConfig(compose);
+    const wrapper = mount(DockerConfig, {
+      props: { serviceName: 'datalink' },
+      global: {
+        stubs: {
+          'v-slide-y-transition': { template: '<div><slot /></div>' },
+          'v-combobox': ComboboxStub,
+          'v-list-item': { template: '<div><slot name="append" /></div>' },
+          'v-chip': { template: '<span><slot /></span>' },
+          'v-divider': { template: '<hr />' },
+          'v-text-field': { template: '<input />' },
+        },
+      },
+    });
+
+    await flushPromises();
+    expect(fetch).toHaveBeenCalledWith('/api/docker-tags?repo=eclipsebasyx%2Fdatalink');
+    const items = wrapper.findComponent(ComboboxStub).vm.$attrs.items as { value: string }[];
+    expect(items.map(item => item.value)).toEqual(['latest', '1.0.0-rc.2']);
+    await wrapper.find('button.tag-update').trigger('click');
+    const services = (
+      store.getDockerComposeConfig?.value as {
+        services: Record<string, { image?: string }>;
+      }
+    ).services;
+    expect(services.datalink?.image).toBe('eclipsebasyx/datalink:1.0.0-rc.2');
+    expect(services['aas-environment']?.image).toBe('eclipsebasyx/aasenvironment-go:latest');
   });
 
   it('updates the AAS Environment tag when the Configuration Service tag changes', async () => {

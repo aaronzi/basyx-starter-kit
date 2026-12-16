@@ -427,7 +427,7 @@
     "feed": "DataLink 跟随 AAS Environment 的事件流，立即应用已更改的映射。",
     "resync": "DataLink 每分钟检查一次 AAS Environment 中已更改的映射。在“事件”中启用事件流即可立即应用。",
     "token": "下载内容在 datalink/admin-token 中包含为 DataLink 管理 API 生成的令牌。",
-    "access": "启用访问控制时，DataLink 需要身份提供方的客户端才能调用 AAS Environment。下载中的 README 说明了如何添加。",
+    "access": "启用访问控制后，DataLink 以自己的客户端调用 AAS Environment。下载会将该客户端添加到本地 Keycloak。对于其他身份提供商，下载中的 README 说明了如何注册它。",
     "eventFeed": "事件流",
     "rescan": "每分钟重新检查",
     "denyAll": "无，拒绝所有连接",

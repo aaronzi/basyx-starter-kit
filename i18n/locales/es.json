@@ -427,7 +427,7 @@
     "feed": "DataLink sigue el feed de eventos del AAS Environment y aplica al instante los mapeos modificados.",
     "resync": "DataLink revisa cada minuto el AAS Environment en busca de mapeos modificados. Active el feed de eventos en Eventos para aplicarlos al instante.",
     "token": "La descarga contiene un token generado para la API de administración de DataLink en datalink/admin-token.",
-    "access": "Con control de acceso, DataLink necesita un cliente del proveedor de identidad para llamar al AAS Environment. El README de la descarga explica cómo añadirlo.",
+    "access": "Con el control de acceso, DataLink llama al AAS Environment como cliente propio. La descarga añade este cliente al Keycloak local. Para otro proveedor de identidad, el README de la descarga explica cómo registrarlo.",
     "eventFeed": "Feed de eventos",
     "rescan": "Revisión cada minuto",
     "denyAll": "Ninguno, se deniegan todas las conexiones",

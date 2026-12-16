@@ -81,11 +81,42 @@ describe('BaSyx DataLink', () => {
     ).toEqual(['192.168.0.0/16']);
     expect(await zip.file('datalink/admin-token')?.async('string')).toMatch(/^[0-9a-f]{64}$/);
     expect(readme).toContain('http://localhost:9100/mappings');
-    expect(readme).not.toContain('Access control');
+    expect(readme).not.toContain('access control');
+    expect(zip.file('datalink/client-secret')).toBeNull();
     expect(
       addDataLinkAssets(new JSZip(), { datalink: dataLinkService() }, { ABAC_ENABLED: 'true' }, [])
-    ).toContain('Access control is enabled');
+    ).toContain('client credentials grant');
     expect(addDataLinkAssets(new JSZip(), {}, {}, [])).toBe('');
+  });
+
+  it('signs in to the local Keycloak with the client secret of the download', async () => {
+    const zip = new JSZip();
+    const readme = addDataLinkAssets(
+      zip,
+      { datalink: dataLinkService() },
+      { ABAC_ENABLED: 'true' },
+      [],
+      'client-secret-value'
+    );
+    expect(await zip.file('datalink/client-secret')?.async('string')).toBe('client-secret-value');
+    const config = yaml.load((await zip.file('datalink/datalink.yaml')?.async('string')) || '');
+    expect(config).toMatchObject({
+      aas: {
+        submodelRepository: 'http://aas-environment:8082',
+        auth: {
+          oidc: {
+            tokenUrl: 'http://keycloak.localhost:8080/realms/basyx/protocol/openid-connect/token',
+            clientId: 'datalink',
+            clientSecret: { file: '/etc/datalink/client-secret' },
+          },
+        },
+      },
+    });
+    expect(readme).toContain('signs in to the local Keycloak');
+    expect(dataLinkService()).toMatchObject({
+      image: 'eclipsebasyx/datalink:latest',
+      pull_policy: 'always',
+    });
   });
 
   it.each([

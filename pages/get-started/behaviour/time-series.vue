@@ -7,27 +7,20 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">Time Series Data</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      In the context of Digital Twins and AAS in particular, time series data offers significant
-      advantages in the operation of assets. These include, but are not limited to, gaining insight
-      into patterns, trends and anomalies in asset behaviour. This information is essential for
-      predictive maintenance to minimise downtime and extend asset life.
-    </p>
+    <h1 class="mb-8 text-header">{{ t('nav.timeSeries') }}</h1>
+    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('timeSeries.description') }}</p>
     <p class="text-normalText mt-3 mb-2 text-subtitle-1">
       <a
         class="text-primary"
         style="text-decoration: none"
         href="https://industrialdigitaltwin.org/wp-content/uploads/2023/03/IDTA-02008-1-1_Submodel_TimeSeriesData.pdf"
         target="_blank"
-        >Time Series Data</a
+        >{{ t('nav.timeSeries') }}</a
       >
-      is also an AAS submodel specification. A distinction is made between data within the AAS
-      (internal segment), data from files (external segment) and data from time series databases
-      (linked segment). The latter requires a database and a tool to collect data from the asset.
+      {{ t('timeSeries.spec') }}
     </p>
     <p class="text-normalText mt-3 mb-2 text-subtitle-1">
-      Here,
+      {{ t('timeSeries.here') }}
       <a
         class="text-primary"
         style="text-decoration: none"
@@ -35,7 +28,7 @@ SPDX-License-Identifier: MIT
         target="_blank"
         >InfluxDB</a
       >
-      is used as a time series database, optionally with
+      {{ t('timeSeries.database') }}
       <a
         class="text-primary"
         style="text-decoration: none"
@@ -43,7 +36,7 @@ SPDX-License-Identifier: MIT
         target="_blank"
         >Telegraf</a
       >
-      as a tool for the collection of metrics.
+      {{ t('timeSeries.collect') }}
     </p>
 
     <v-alert color="primary" variant="outlined" class="bg-alertCard mt-8 mb-8">
@@ -53,24 +46,21 @@ SPDX-License-Identifier: MIT
         hide-details
         class="text-normalText font-weight-medium"
       >
-        <v-radio label="Don't include time series data from a linked database" value="noTSD" />
-        <v-radio label="Include time series data from a linked database" value="addTSD" />
+        <v-radio :label="t('timeSeries.exclude')" value="noTSD" />
+        <v-radio :label="t('timeSeries.include')" value="addTSD" />
       </v-radio-group>
     </v-alert>
 
     <v-slide-y-transition>
       <div v-if="selection === 'addTSD'" class="mb-5">
         <v-divider class="mt-12 mb-8" />
-        <h2 class="text-header">InfluxDB Settings</h2>
-        <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-          Include a local InfluxDB container or connect to an existing instance. The API token is
-          also passed to the BaSyx UI when it is enabled.
-        </p>
+        <h2 class="text-header">{{ t('timeSeries.settings') }}</h2>
+        <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('timeSeries.setup') }}</p>
         <v-switch
           v-model="includeLocalInfluxdb"
-          label="Include local InfluxDB container"
+          :label="t('timeSeries.local')"
           color="primary"
-          hint="Turn off to use an existing InfluxDB instance."
+          :hint="t('timeSeries.localHint')"
           persistent-hint
           @update:model-value="onInfluxModeChange"
         />
@@ -81,22 +71,19 @@ SPDX-License-Identifier: MIT
               <v-icon color="subheader">mdi-database-cog</v-icon>
             </v-col>
             <v-col>
-              <div class="font-weight-medium text-header">What these settings control</div>
+              <div class="font-weight-medium text-header">{{ t('common.settings') }}</div>
             </v-col>
           </v-row>
           <ul class="text-subheader font-weight-medium mt-2 ms-6">
             <li>
-              <v-kbd>DOCKER_INFLUXDB_INIT_USERNAME</v-kbd> and
-              <v-kbd>DOCKER_INFLUXDB_INIT_PASSWORD</v-kbd> define the bootstrap user.
+              <v-kbd>DOCKER_INFLUXDB_INIT_USERNAME</v-kbd> {{ t('common.and') }}
+              <v-kbd>DOCKER_INFLUXDB_INIT_PASSWORD</v-kbd> {{ t('timeSeries.bootstrap') }}
             </li>
             <li>
-              <v-kbd>DOCKER_INFLUXDB_INIT_ORG</v-kbd> and
-              <v-kbd>DOCKER_INFLUXDB_INIT_BUCKET</v-kbd> define the default workspace for writes.
+              <v-kbd>DOCKER_INFLUXDB_INIT_ORG</v-kbd> {{ t('common.and') }}
+              <v-kbd>DOCKER_INFLUXDB_INIT_BUCKET</v-kbd> {{ t('timeSeries.workspace') }}
             </li>
-            <li>
-              <v-kbd>DOCKER_INFLUXDB_INIT_ADMIN_TOKEN</v-kbd> is generated and used by integrated
-              consumers such as the BaSyx UI.
-            </li>
+            <li><v-kbd>DOCKER_INFLUXDB_INIT_ADMIN_TOKEN</v-kbd> {{ t('timeSeries.generated') }}</li>
           </ul>
         </v-alert>
 
@@ -107,7 +94,7 @@ SPDX-License-Identifier: MIT
               variant="solo-filled"
               label="DOCKER_INFLUXDB_INIT_USERNAME"
               hide-details="auto"
-              hint="Bootstrap username for InfluxDB initialization."
+              :hint="t('timeSeries.user')"
               persistent-hint
             />
           </v-col>
@@ -119,7 +106,7 @@ SPDX-License-Identifier: MIT
               :type="showInfluxPassword ? 'text' : 'password'"
               :append-inner-icon="showInfluxPassword ? 'mdi-eye-off' : 'mdi-eye'"
               hide-details="auto"
-              hint="Bootstrap password for the configured user."
+              :hint="t('timeSeries.password')"
               persistent-hint
               @click:append-inner="showInfluxPassword = !showInfluxPassword"
             />
@@ -128,9 +115,9 @@ SPDX-License-Identifier: MIT
             <v-text-field
               v-model="influxInitOrg"
               variant="solo-filled"
-              :label="includeLocalInfluxdb ? 'DOCKER_INFLUXDB_INIT_ORG' : 'InfluxDB organization'"
+              :label="includeLocalInfluxdb ? 'DOCKER_INFLUXDB_INIT_ORG' : t('timeSeries.orgLabel')"
               hide-details="auto"
-              hint="Default organization created in InfluxDB."
+              :hint="t('timeSeries.org')"
               persistent-hint
             />
           </v-col>
@@ -138,9 +125,11 @@ SPDX-License-Identifier: MIT
             <v-text-field
               v-model="influxInitBucket"
               variant="solo-filled"
-              :label="includeLocalInfluxdb ? 'DOCKER_INFLUXDB_INIT_BUCKET' : 'InfluxDB bucket'"
+              :label="
+                includeLocalInfluxdb ? 'DOCKER_INFLUXDB_INIT_BUCKET' : t('timeSeries.bucketLabel')
+              "
               hide-details="auto"
-              hint="Default bucket used for time-series data."
+              :hint="t('timeSeries.bucket')"
               persistent-hint
             />
           </v-col>
@@ -148,13 +137,9 @@ SPDX-License-Identifier: MIT
             <v-text-field
               v-model="externalInfluxUrl"
               variant="solo-filled"
-              label="External InfluxDB URL"
+              :label="t('timeSeries.externalUrl')"
               placeholder="https://influx.example.org:8086"
-              :hint="
-                includeTelegraf
-                  ? 'Use an address reachable from inside the Telegraf container, not localhost.'
-                  : 'Use the address required by your deployed consumers.'
-              "
+              :hint="includeTelegraf ? t('timeSeries.telegrafUrl') : t('timeSeries.url')"
               persistent-hint
               :error="!externalInfluxUrl.trim()"
             />
@@ -166,16 +151,10 @@ SPDX-License-Identifier: MIT
               :type="showInfluxToken ? 'text' : 'password'"
               :append-inner-icon="showInfluxToken ? 'mdi-eye-off' : 'mdi-eye'"
               :label="
-                includeLocalInfluxdb
-                  ? 'DOCKER_INFLUXDB_INIT_ADMIN_TOKEN'
-                  : 'External InfluxDB API token'
+                includeLocalInfluxdb ? 'DOCKER_INFLUXDB_INIT_ADMIN_TOKEN' : t('timeSeries.apiToken')
               "
               hide-details="auto"
-              :hint="
-                includeLocalInfluxdb
-                  ? 'Admin token shared with BaSyx UI as INFLUXDB_TOKEN.'
-                  : 'Used by configured consumers and shared with BaSyx UI as INFLUXDB_TOKEN.'
-              "
+              :hint="includeLocalInfluxdb ? t('timeSeries.admin') : t('timeSeries.consumers')"
               persistent-hint
               :error="!includeLocalInfluxdb && !influxInitToken.trim()"
               @click:append-inner="showInfluxToken = !showInfluxToken"
@@ -190,7 +169,7 @@ SPDX-License-Identifier: MIT
           :disabled="!influxSettingsValid"
           @click="applyInfluxSettings()"
         >
-          Apply InfluxDB Settings
+          {{ t('timeSeries.apply') }}
         </v-btn>
         <v-btn
           v-if="includeLocalInfluxdb"
@@ -200,7 +179,7 @@ SPDX-License-Identifier: MIT
           color="secondary"
           @click="regenerateInfluxToken()"
         >
-          Regenerate InfluxDB Token
+          {{ t('timeSeries.regenerate') }}
         </v-btn>
         <v-btn
           v-if="includeLocalInfluxdb"
@@ -210,72 +189,57 @@ SPDX-License-Identifier: MIT
           variant="text"
           @click="resetInfluxDefaults()"
         >
-          Reset InfluxDB Defaults
+          {{ t('timeSeries.reset') }}
         </v-btn>
 
         <v-alert color="secondary" variant="tonal" class="mb-8">
           <template v-if="includeLocalInfluxdb">
-            The Starter Kit automatically adds the local InfluxDB container's HTTP origin to the Web
-            UI's trusted origins. If you expose it through an HTTPS reverse proxy, replace this
-            entry with the public origin on the next page under
-            <strong>Expert: infrastructure endpoint management</strong>.
+            {{ t('timeSeries.localOrigin') }} <strong>{{ t('ui.advanced') }}</strong>.
           </template>
           <template v-else>
-            On the next page, open <strong>Expert: infrastructure endpoint management</strong> and
-            add the external InfluxDB origin to the trust list. Use its browser-accessible origin if
-            that differs from the address reachable inside Telegraf. The API token alone does not
-            authorize the Web UI to contact that origin.
+            {{ t('timeSeries.next') }} <strong>{{ t('ui.advanced') }}</strong>
+            {{ t('timeSeries.externalOrigin') }}
           </template>
         </v-alert>
 
         <v-divider class="mt-12 mb-8" />
-        <h2 class="text-header">Metrics Collection</h2>
+        <h2 class="text-header">{{ t('timeSeries.metrics') }}</h2>
         <v-switch
           v-model="includeTelegraf"
-          label="Include local Telegraf collector"
+          :label="t('timeSeries.telegraf')"
           color="primary"
-          hint="Turn off if no collector is needed or metrics are collected outside this setup."
+          :hint="t('timeSeries.telegrafHint')"
           persistent-hint
           @update:model-value="onTelegrafModeChange"
         />
         <div v-if="includeTelegraf">
-          <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-            Telegraf is configured using a configuration file. This file contains the necessary
-            information about the asset endpoints that provide data to be stored in the time series
-            database.
-          </p>
+          <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('timeSeries.config') }}</p>
           <p class="text-normalText mt-3 mb-6 text-subtitle-1">
-            Edit the starter TOML below or upload an existing <code>telegraf.conf</code>. The
-            starter collects Telegraf's own metrics; replace its input plugin with one for your
-            asset. The InfluxDB token is passed through an environment variable, not stored in this
-            file.
+            {{ t('timeSeries.edit') }} <code>telegraf.conf</code>{{ t('timeSeries.template') }}
           </p>
           <v-file-input
             v-model="telegrafConfigFile"
             variant="solo-filled"
             prepend-inner-icon="$file"
             prepend-icon=""
-            label="Upload telegraf.conf File"
+            :label="t('timeSeries.upload')"
             accept=".conf,.toml,text/plain"
             density="compact"
             hide-details
             @update:model-value="loadTelegrafConf()"
           />
-          <label class="d-block mt-5 mb-2 text-body-2">Telegraf configuration (TOML)</label>
+          <label class="d-block mt-5 mb-2 text-body-2">{{ t('timeSeries.toml') }}</label>
           <TelegrafConfigEditor v-model="telegrafConfigText" :error="Boolean(telegrafError)" />
           <p v-if="telegrafError" class="text-error text-body-2 mt-2">{{ telegrafError }}</p>
-          <p class="text-medium-emphasis text-caption mt-2">
-            TOML syntax and input/output sections are checked here. Plugin-specific options should
-            also be checked with Telegraf before deployment.
-          </p>
+          <p class="text-medium-emphasis text-caption mt-2">{{ t('timeSeries.validation') }}</p>
         </div>
       </div>
     </v-slide-y-transition>
 
     <v-card-actions class="px-0 mb-8">
-      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/eventing"
-        >Back</v-btn
-      >
+      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/eventing">{{
+        t('common.back')
+      }}</v-btn>
       <v-spacer />
       <v-btn
         variant="tonal"
@@ -286,7 +250,7 @@ SPDX-License-Identifier: MIT
           ((includeTelegraf && Boolean(telegrafError)) || !influxSettingsValid)
         "
         @click="goNext"
-        >Next</v-btn
+        >{{ t('common.next') }}</v-btn
       >
     </v-card-actions>
   </v-container>
@@ -294,8 +258,11 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { defaultTelegrafConfig, validateTelegrafConfig } from '@/utils/telegrafConfig';
+
+const t = useTranslations();
 
 interface BasyxConfigItem {
   id: string;
@@ -338,8 +305,8 @@ defineOptions({
 });
 
 useSeoMeta({
-  title: 'Time Series Data | Eclipse BaSyx™',
-  ogTitle: 'Time Series Data | Eclipse BaSyx™',
+  title: () => t('nav.timeSeries') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.timeSeries') + ' | Eclipse BaSyx™',
 });
 
 const INFLUX_DEFAULTS = {
@@ -351,10 +318,10 @@ const INFLUX_DEFAULTS = {
 
 const appStore = useAppStore();
 
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'Time Series Data', to: '/get-started/behaviour/time-series' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.timeSeries'), to: '/get-started/behaviour/time-series' },
 ]);
 
 const selection = computed({
@@ -366,11 +333,13 @@ const selection = computed({
 
 const telegrafConfigFile = ref<File | undefined>(undefined);
 const telegrafConfigText = ref('');
-const telegrafError = computed(() =>
-  hasMounted.value && includeTelegraf.value
-    ? validateTelegrafConfig(telegrafConfigText.value).message
-    : undefined
-);
+const telegrafError = computed(() => {
+  if (!hasMounted.value || !includeTelegraf.value) return;
+  const message = validateTelegrafConfig(telegrafConfigText.value).message;
+  if (message === 'Enable at least one [[inputs.*]] plugin.') return t('timeSeries.inputs');
+  if (message === 'Enable at least one [[outputs.*]] plugin.') return t('timeSeries.outputs');
+  return message;
+});
 const initialServices = (() => {
   const value = appStore.getDockerComposeConfig?.value;
   return value && typeof value === 'object' && 'services' in value

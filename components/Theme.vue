@@ -14,7 +14,7 @@ SPDX-License-Identifier: MIT
     true-icon="mdi-weather-night"
     :color="isDarkTheme ? '#000' : '#fff'"
     style="margin-top: 3px"
-    aria-label="theme switch"
+    :aria-label="t('nav.theme')"
     @update:model-value="toggleTheme"
   />
 </template>
@@ -22,6 +22,9 @@ SPDX-License-Identifier: MIT
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useTheme } from 'vuetify';
+import { useTranslations } from '@/i18n/language';
+
+const t = useTranslations();
 
 defineOptions({
   name: 'Theme',

@@ -211,6 +211,12 @@ describe('UI page', () => {
     await input.setValue('https://unsafe.example/path');
     expect(applyButton.attributes()).toHaveProperty('disabled');
     expect(store.getBasyxInfraConfigAsString.value).not.toContain('trustedOrigins');
+    expect(input.attributes('error-messages')).toContain('Enter one HTTP(S) origin');
+
+    wrapper.vm.$vuetify.locale.current = 'de';
+    await nextTick();
+    expect(input.attributes('error-messages')).toContain('Geben Sie pro Zeile');
+    wrapper.vm.$vuetify.locale.current = 'en';
 
     await input.setValue('https://linked.example:8443\nhttp://localhost:8086');
     expect(applyButton.attributes()).not.toHaveProperty('disabled');

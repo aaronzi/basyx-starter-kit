@@ -7,99 +7,75 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-5 text-header">Access Control</h1>
-    <p class="text-normalText mb-6 text-subtitle-1">
-      Protect BaSyx Go with an access policy and an OIDC trust list. The local setup includes
-      Keycloak by default; experts can use an existing identity provider instead.
-    </p>
+    <h1 class="mb-5 text-header">{{ t('nav.access') }}</h1>
+    <p class="text-normalText mb-6 text-subtitle-1">{{ t('access.description') }}</p>
     <v-switch
       v-model="enabled"
       color="primary"
-      label="Enable access control"
+      :label="t('access.enable')"
       @update:model-value="onEnabledChanged"
     />
     <template v-if="enabled">
-      <v-alert type="warning" variant="tonal" class="mb-6">
-        Review the policy before deployment. The starting policy gives only the local administrator
-        access. Replace local development credentials before exposing this stack.
-      </v-alert>
+      <v-alert type="warning" variant="tonal" class="mb-6"> {{ t('access.warning') }} </v-alert>
 
-      <h2 class="text-header mb-3">Access policy</h2>
-      <p class="text-normalText mb-3">Upload an access-rules JSON file or edit the policy below.</p>
+      <h2 class="text-header mb-3">{{ t('access.policy') }}</h2>
+      <p class="text-normalText mb-3">{{ t('access.edit') }}</p>
       <v-file-input
-        label="Upload access policy JSON"
+        :label="t('access.upload')"
         accept="application/json,.json"
         variant="solo-filled"
         @update:model-value="loadPolicyFile"
       />
-      <label class="d-block mb-2 text-body-2">Access policy JSON</label>
+      <label class="d-block mb-2 text-body-2">{{ t('access.json') }}</label>
       <SchemaJsonEditor
         v-model="policyJson"
-        label="Access policy JSON"
+        :label="t('access.json')"
         model-namespace="access-policy"
         :schema="policyEditorSchema"
         :error="Boolean(policyError)"
         height="320px"
       />
       <p v-if="policyError" class="text-error text-body-2 mt-2">{{ policyError }}</p>
-      <p class="text-medium-emphasis text-caption mt-2">
-        The policy is packaged as security_env/access-rules.json, not placed in the share URL.
-      </p>
+      <p class="text-medium-emphasis text-caption mt-2">{{ t('access.location') }}</p>
 
-      <h2 class="text-header mt-8 mb-3">Identity provider</h2>
+      <h2 class="text-header mt-8 mb-3">{{ t('access.provider') }}</h2>
       <v-switch
         v-model="includeKeycloak"
         color="primary"
         density="compact"
-        label="Include local Keycloak container"
-        hint="Turn off to use an existing OIDC provider. Configure its issuer and trust list below."
+        :label="t('access.local')"
+        :hint="t('access.localHint')"
         persistent-hint
         class="mb-6"
         @update:model-value="onKeycloakSelected"
       />
       <v-alert v-if="includeKeycloak" type="info" variant="tonal" class="mb-4">
-        The download includes a local realm and a one-time administrator password in its README.
-        Keycloak is for development; use an appropriately secured identity provider in production.
+        {{ t('access.keycloak') }}
       </v-alert>
       <v-alert v-if="mcpEnabled" type="info" variant="tonal" class="mb-4">
         <template v-if="includeKeycloak">
-          The experimental MCP endpoint is enabled, so the local Keycloak serves HTTPS at
-          {{ localIssuer }} with a certificate generated on first start. The Web UI and MCP clients
-          such as Claude Code and Codex sign in there; trust the certificate once as described in
-          the README.
+          {{ t('access.https') }} {{ localIssuer }} {{ t('access.certificate') }}
         </template>
-        <template v-else>
-          The experimental MCP endpoint is enabled. For MCP clients to sign in, the identity
-          provider must serve HTTPS, support PKCE and dynamic client registration (or a registered
-          public client), and put the trust-list audience into its access tokens.
-        </template>
+        <template v-else> {{ t('access.external') }} </template>
       </v-alert>
-      <h2 class="text-header mb-3">Resource sharing (ReBAC)</h2>
-      <p class="text-normalText mb-3">
-        Relationship-based access control lets users share their own shells, Submodels and other
-        resources with users or groups, in addition to the access policy. Whoever creates a resource
-        becomes its owner. This feature is experimental.
-      </p>
+      <h2 class="text-header mb-3">{{ t('access.sharing') }}</h2>
+      <p class="text-normalText mb-3">{{ t('access.rebac') }}</p>
       <v-switch
         v-model="rebacEnabled"
         color="primary"
         density="compact"
-        label="Enable resource sharing (ReBAC)"
+        :label="t('access.enableSharing')"
         @update:model-value="onReBACEnabledChanged"
       />
       <template v-if="rebacEnabled">
-        <v-alert type="info" variant="tonal" class="mb-4">
-          Shared resources are visible completely to their recipients, including elements the access
-          policy would hide. The access policy must allow /description for everyone; the starting
-          policy does.
-        </v-alert>
+        <v-alert type="info" variant="tonal" class="mb-4"> {{ t('access.shared') }} </v-alert>
         <v-row density="compact" class="mb-4">
           <v-col cols="12">
             <v-text-field
               v-model="rebacAdministrators"
-              label="ReBAC administrators"
+              :label="t('access.admins')"
               variant="solo-filled"
-              hint="Comma-separated issuer|subject or issuer|group:<name>. The local Keycloak adds basyx-admin to the basyx-admins group."
+              :hint="t('access.adminHint')"
               persistent-hint
               :error-messages="rebacAdministratorsError"
             />
@@ -107,18 +83,18 @@ SPDX-License-Identifier: MIT
           <v-col cols="12" md="6">
             <v-text-field
               v-model="rebacSubjectClaim"
-              label="ReBAC subject claim"
+              :label="t('access.subject')"
               variant="solo-filled"
-              hint="Token claim with a stable user ID, e.g. sub or oid for Entra ID."
+              :hint="t('access.subjectHint')"
               persistent-hint
             />
           </v-col>
           <v-col cols="12" md="6">
             <v-text-field
               v-model="rebacGroupClaim"
-              label="ReBAC group claim"
+              :label="t('access.group')"
               variant="solo-filled"
-              hint="Token claim with group names. Use basyx.<target> for mapped claims."
+              :hint="t('access.groupHint')"
               persistent-hint
             />
           </v-col>
@@ -126,45 +102,45 @@ SPDX-License-Identifier: MIT
       </template>
 
       <v-expansion-panels class="setup-config-panels mb-6">
-        <v-expansion-panel title="Expert OIDC and policy settings">
+        <v-expansion-panel :title="t('access.advanced')">
           <v-expansion-panel-text>
             <v-row density="compact">
               <v-col cols="12" md="6">
                 <v-text-field
                   v-model="issuer"
-                  label="OIDC issuer URL"
+                  :label="t('access.issuer')"
                   :disabled="includeKeycloak"
                   variant="solo-filled"
-                  hint="Must match the issuer in tokens and be reachable by browsers and containers."
+                  :hint="t('access.issuerHint')"
                   persistent-hint
                   @update:model-value="updateDefaultTrustList"
                 />
               </v-col>
               <v-col cols="12" md="6">
-                <v-text-field v-model="clientId" label="Web UI client ID" variant="solo-filled" />
+                <v-text-field
+                  v-model="clientId"
+                  :label="t('access.client')"
+                  variant="solo-filled"
+                />
               </v-col>
               <v-col cols="12" md="6">
                 <v-select
                   v-model="importMode"
                   :items="['if_missing', 'always', 'never']"
-                  label="Policy file import mode"
+                  :label="t('access.import')"
                   variant="solo-filled"
-                  hint="if_missing preserves changes to a database-backed policy after first start."
+                  :hint="t('access.importHint')"
                   persistent-hint
                 />
               </v-col>
               <v-col cols="12" md="6">
-                <v-switch
-                  v-model="managementApi"
-                  color="primary"
-                  label="Enable policy management API"
-                />
+                <v-switch v-model="managementApi" color="primary" :label="t('access.api')" />
               </v-col>
             </v-row>
-            <label class="d-block mt-4 mb-2 text-body-2">OIDC trust-list JSON</label>
+            <label class="d-block mt-4 mb-2 text-body-2">{{ t('access.trust') }}</label>
             <SchemaJsonEditor
               v-model="trustListJson"
-              label="OIDC trust-list JSON"
+              :label="t('access.trust')"
               model-namespace="oidc-trust-list"
               :schema="trustListEditorSchema"
               :error="Boolean(trustListError)"
@@ -173,26 +149,24 @@ SPDX-License-Identifier: MIT
             <p v-if="trustListError" class="text-error text-body-2 mt-2">
               {{ trustListError }}
             </p>
-            <p class="text-medium-emphasis text-caption mt-2">
-              List allowed token issuers and audiences. Packaged as security_env/trustlist.json.
-            </p>
+            <p class="text-medium-emphasis text-caption mt-2">{{ t('access.trustHint') }}</p>
           </v-expansion-panel-text>
         </v-expansion-panel>
       </v-expansion-panels>
     </template>
 
-    <v-btn class="mb-2" block variant="tonal" :disabled="hasErrors" @click="applySettings"
-      >Apply Access Control Settings</v-btn
-    >
-    <v-alert v-if="applied" type="success" variant="tonal" class="mb-6"
-      >Access control settings applied.</v-alert
-    >
+    <v-btn class="mb-2" block variant="tonal" :disabled="hasErrors" @click="applySettings">{{
+      t('access.apply')
+    }}</v-btn>
+    <v-alert v-if="applied" type="success" variant="tonal" class="mb-6">{{
+      t('access.applied')
+    }}</v-alert>
     <v-card-actions class="px-0 mb-8">
       <v-btn
         variant="tonal"
         prepend-icon="mdi-arrow-left"
         to="/get-started/deployment/observability"
-        >Back</v-btn
+        >{{ t('common.back') }}</v-btn
       >
       <v-spacer />
       <v-btn
@@ -201,7 +175,7 @@ SPDX-License-Identifier: MIT
         append-icon="mdi-flag-checkered"
         :disabled="hasErrors"
         @click="finalizeSettings"
-        >Finalize</v-btn
+        >{{ t('common.finish') }}</v-btn
       >
     </v-card-actions>
   </v-container>
@@ -209,6 +183,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import {
   ACCESS_POLICY_MODEL_PATTERN,
@@ -241,10 +216,12 @@ import {
   withLocalKeycloakTrustList,
 } from '@/utils/securitySetup';
 
+const t = useTranslations();
+
 defineOptions({ name: 'ABAC' });
 useSeoMeta({
-  title: 'Access Control | Eclipse BaSyx™',
-  ogTitle: 'Access Control | Eclipse BaSyx™',
+  title: () => t('nav.access') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.access') + ' | Eclipse BaSyx™',
 });
 
 const appStore = useAppStore();
@@ -269,10 +246,10 @@ const localEndpoint = computed(() => {
     : defaultLocalKeycloakEndpoint(mcpEnabled.value);
 });
 const localIssuer = computed(() => localKeycloakIssuer(localEndpoint.value));
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'Access Control', to: '/get-started/deployment/access-control' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.access'), to: '/get-started/deployment/access-control' },
 ]);
 const enabled = ref(false);
 const includeKeycloak = ref(true);

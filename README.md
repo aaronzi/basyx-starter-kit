@@ -26,6 +26,18 @@ eventing, logging, OpenTelemetry, UI integration and container settings. Externa
 as an OpenTelemetry Collector, an event broker or an S3-compatible evidence store are referenced by
 the generated configuration but are not deployed by the Starter Kit.
 
+## Interface language
+
+The Starter Kit uses the first supported language in your browser preferences and falls back
+to English. Use the translation icon in the app bar to choose English, German, French, Spanish,
+Simplified Chinese, Japanese or Dutch. Select **Browser language** to follow the browser again.
+
+A manual choice is saved in a cookie for one year. It stays out of shared configuration links
+and generated files. The original German legal notices are unchanged.
+
+The interface uses Vuetify's locale support. Add messages to [the English catalogue](i18n/locales/en.json)
+and the corresponding files in [i18n/locales](i18n/locales). Run `pnpm test:unit` to check keys and placeholders.
+
 ## Local Development
 
 Use Node.js 24 and the pnpm version pinned in [package.json](package.json).

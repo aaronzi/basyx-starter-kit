@@ -5,14 +5,14 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="h-100 d-flex align-center justify-center">
+  <v-container style="min-height: 100%" class="d-flex align-center justify-center">
     <div class="w-100 w-lg-80 w-xl-50 w-xxl-50 text-center">
       <div class="d-flex justify-center mb-4">
         <v-img
           :height="mdAndUp ? 150 : 80"
           :width="mdAndUp ? 150 : 80"
           src="@/assets/Icon_BaSyx.svg"
-          alt="BaSyx Logo"
+          :alt="t('links.logo')"
           aspect-ratio="1"
         />
       </div>
@@ -33,17 +33,19 @@ SPDX-License-Identifier: MIT
             <v-list-item
               prepend-icon="mdi-rocket-launch-outline"
               class="text-left py-0"
-              lines="one"
+              :lines="false"
             >
               <template #append>
                 <AAS_Logo :fill-color="isDark ? '#A3A3A3' : '#424242'" />
               </template>
-              <v-list-item-title class="text-subtitle-1 text-md-h5 font-weight-bold"
-                >Get Started</v-list-item-title
-              >
-              <v-list-item-subtitle class="text-subtitle-2 text-md-subtitle-1">
-                <span>Start a new project with BaSyx</span>
-                <span v-if="mdAndUp"> - <v-kbd>Digital Twins</v-kbd> tailored to your needs.</span>
+              <v-list-item-title class="text-wrap text-subtitle-1 text-md-h5 font-weight-bold">{{
+                t('nav.getStarted')
+              }}</v-list-item-title>
+              <v-list-item-subtitle class="text-wrap text-subtitle-2 text-md-subtitle-1">
+                <span>{{ t('home.start') }}</span>
+                <span v-if="mdAndUp">
+                  - <v-kbd>{{ t('home.twins') }}</v-kbd> {{ t('home.tailored') }}</span
+                >
               </v-list-item-subtitle>
             </v-list-item>
             <v-overlay opacity=".12" scrim="primary" contained model-value persistent />
@@ -74,12 +76,12 @@ SPDX-License-Identifier: MIT
               class="text-left"
               :prepend-icon="link.icon"
               append-icon="mdi-open-in-new"
-              lines="one"
+              :lines="false"
             >
-              <v-list-item-title class="text-subtitle-1 text-md-h6 font-weight-medium">{{
+              <v-list-item-title class="text-wrap text-subtitle-1 text-md-h6 font-weight-medium">{{
                 link.title
               }}</v-list-item-title>
-              <v-list-item-subtitle class="text-caption text-md-subtitle-2">{{
+              <v-list-item-subtitle class="text-wrap text-caption text-md-subtitle-2">{{
                 link.subtitle
               }}</v-list-item-subtitle>
             </v-list-item>
@@ -88,7 +90,7 @@ SPDX-License-Identifier: MIT
               activator="parent"
               :open-delay="600"
               :location="link.location"
-              :aria-label="`Tooltip for ${link.title}`"
+              :aria-label="t('home.tooltip', link.title)"
             >
               <div class="font-weight-bold">{{ link.title }}</div>
               <div>{{ link.subtitle }}</div>
@@ -113,9 +115,12 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed } from 'vue';
 import { useDisplay, useTheme } from 'vuetify';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
+
+const t = useTranslations();
 
 defineOptions({
   name: 'Startpage',
@@ -136,37 +141,37 @@ const theme = useTheme();
 const appStore = useAppStore();
 const { mdAndUp } = useDisplay();
 
-const links = ref<Link[]>([
+const links = computed<Link[]>(() => [
   {
     id: 1,
     link: 'https://wiki.basyx.org/',
     icon: 'mdi-text-box-outline',
-    title: 'Documentation',
-    subtitle: 'Learn about all things BaSyx in our documentation.',
+    title: t('home.docs'),
+    subtitle: t('home.docsHint'),
     location: 'start',
   },
   // { id: 2, link: '/aas-dataspace', icon: 'mdi-cloud-braces', title: 'AAS Dataspace', subtitle: 'The industrial dataspace build on BaSyx', location: 'end' as Anchor },
   {
     link: 'https://www.iese.fraunhofer.de/en/solution/dataspace.html',
     icon: 'mdi-cloud-braces',
-    title: 'AAS Dataspace for Everybody',
-    subtitle: 'The test environment for data spaces based on Asset Administration Shells',
+    title: t('home.dataspace'),
+    subtitle: t('home.dataspaceHint'),
     location: 'end',
   },
   {
     id: 3,
     link: 'https://hub.docker.com/u/eclipsebasyx',
     icon: 'mdi-widgets-outline',
-    title: 'Components',
-    subtitle: 'Discover the BaSyx off-the-shelf components.',
+    title: t('nav.components'),
+    subtitle: t('home.componentsHint'),
     location: 'start',
   },
   {
     id: 4,
     link: 'https://github.com/eclipse-basyx',
     icon: 'mdi-account-group-outline',
-    title: 'Community',
-    subtitle: 'Connect with BaSyx developers on GitHub.',
+    title: t('home.community'),
+    subtitle: t('home.communityHint'),
     location: 'end',
   },
 ]);

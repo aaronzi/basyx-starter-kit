@@ -7,13 +7,10 @@ SPDX-License-Identifier: MIT
 <template>
   <v-slide-y-transition>
     <div>
-      <h2 class="text-header">Container Image Tag</h2>
+      <h2 class="text-header">{{ t('docker.imageTag') }}</h2>
       <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-        Select a Docker image tag. You can also type a custom tag manually.
-        <span v-if="isBasyxGoService">
-          The AAS Environment and Configuration Service use the same tag; changing either updates
-          both.
-        </span>
+        {{ t('docker.chooseTag') }}
+        <span v-if="isBasyxGoService"> {{ t('docker.sharedTag') }} </span>
       </p>
       <v-combobox
         :model-value="imageTag"
@@ -23,9 +20,9 @@ SPDX-License-Identifier: MIT
         item-value="value"
         :return-object="false"
         :loading="loadingTags"
-        :label="managedRepository ? `${managedRepository} tag` : 'Image tag'"
+        :label="managedRepository ? t('docker.tagFor', managedRepository) : t('docker.tag')"
         hide-details="auto"
-        hint="Defaults to latest, then newest non-SNAPSHOT if latest is unavailable."
+        :hint="t('docker.defaultTag')"
         persistent-hint
         @update:model-value="updateImageTag"
       >
@@ -44,14 +41,12 @@ SPDX-License-Identifier: MIT
           </v-list-item>
         </template>
       </v-combobox>
-      <p v-if="tagLoadError" class="text-caption text-error mt-1">{{ tagLoadError }}</p>
+      <p v-if="tagLoadError" class="text-caption text-error mt-1">{{ t('docker.error') }}</p>
       <v-divider class="mt-6 mb-8" />
 
       <template v-if="hasPorts">
-        <h2 class="text-header">Docker External Port</h2>
-        <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-          The port that makes the container accessible from the outside.
-        </p>
+        <h2 class="text-header">{{ t('docker.externalPort') }}</h2>
+        <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('docker.portHint') }}</p>
         <v-number-input
           v-model="externalPort"
           variant="solo-filled"
@@ -61,8 +56,8 @@ SPDX-License-Identifier: MIT
         <v-divider class="mt-6 mb-8" />
       </template>
 
-      <h2 class="text-header">Docker Container Name</h2>
-      <p class="text-normalText mt-8 mb-5 text-subtitle-1">The name of the Docker container.</p>
+      <h2 class="text-header">{{ t('docker.containerName') }}</h2>
+      <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('docker.nameHint') }}</p>
       <v-text-field
         v-model="containerName"
         variant="solo-filled"
@@ -91,6 +86,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { publishedPort, replacePublishedPort } from '@/utils/composePorts';
 import {
@@ -102,6 +98,8 @@ import {
   toTagItems,
 } from '@/utils/dockerTags';
 import { normalizeContextPath } from '@/utils/externalUrls';
+
+const t = useTranslations();
 
 defineOptions({
   name: 'DockerConfig',
@@ -130,7 +128,7 @@ const contextPath = ref<string | undefined>(undefined);
 const imageTag = ref('');
 const availableTagItems = ref<TagItem[]>([]);
 const loadingTags = ref(false);
-const tagLoadError = ref('');
+const tagLoadError = ref(false);
 
 const dockerComposeConfigObject = computed(() => appStore.getDockerComposeConfig);
 const composeService = computed(() => {
@@ -161,12 +159,10 @@ const contextPathEnvKey = computed(() =>
   props.serviceName === 'aas-environment' ? 'SERVER_CONTEXTPATH' : 'BASE_PATH'
 );
 const contextPathLabel = computed(() =>
-  props.serviceName === 'aas-environment' ? 'AAS Environment Context Path' : 'UI Base Path'
+  props.serviceName === 'aas-environment' ? t('docker.path') : t('docker.base')
 );
 const contextPathDescription = computed(() =>
-  props.serviceName === 'aas-environment'
-    ? 'Configure SERVER_CONTEXTPATH for the AAS Environment (for example /api/aas).'
-    : 'Configure BASE_PATH for the AAS Web UI (for example /basyx-ui).'
+  props.serviceName === 'aas-environment' ? t('docker.pathHint') : t('docker.baseHint')
 );
 const contextPathInput = computed(() => contextPath.value || '');
 
@@ -247,12 +243,12 @@ function getItemCategory(item: { raw?: unknown; value?: unknown }): TagCategory 
 
 function tagCategoryLabel(category: TagCategory): string {
   if (category === 'snapshot') {
-    return 'Snapshot';
+    return t('docker.snapshot');
   }
   if (category === 'release') {
-    return 'Release';
+    return t('docker.release');
   }
-  return 'Other';
+  return t('docker.other');
 }
 
 function tagCategoryColor(category: TagCategory): string {
@@ -317,7 +313,7 @@ async function ensureTagOptions(): Promise<void> {
   }
 
   loadingTags.value = true;
-  tagLoadError.value = '';
+  tagLoadError.value = false;
   try {
     const response = await fetch(
       `/api/docker-tags?repo=${encodeURIComponent(managedRepository.value)}`
@@ -331,7 +327,7 @@ async function ensureTagOptions(): Promise<void> {
       managedRepository.value
     );
   } catch {
-    tagLoadError.value = 'Could not load Docker Hub tags. You can still type a custom tag.';
+    tagLoadError.value = true;
     availableTagItems.value = toTagItems(getNormalizedTagList([]), managedRepository.value);
   } finally {
     loadingTags.value = false;

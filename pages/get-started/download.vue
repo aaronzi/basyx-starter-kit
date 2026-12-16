@@ -7,17 +7,15 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">Download Your BaSyx Setup</h1>
+    <h1 class="mb-8 text-header">{{ t('download.title') }}</h1>
 
     <ContactUs />
 
     <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      Your BaSyx setup is now complete. Click on <code class="text-subheader">Download</code> and
-      extract the zip file to your device.
+      {{ t('download.ready') }} <code class="text-subheader">{{ t('nav.download') }}</code>
+      {{ t('download.extract') }}
     </p>
-    <p class="text-normalText mt-3 mb-2 text-subtitle-1">
-      Run the following command in a terminal to start the BaSyx Containers:
-    </p>
+    <p class="text-normalText mt-3 mb-2 text-subtitle-1">{{ t('download.run') }}</p>
     <v-alert color="primary" variant="outlined" class="bg-alertCard mt-8 mb-8 pr-1 py-1">
       <v-row align="center">
         <v-col>
@@ -26,19 +24,24 @@ SPDX-License-Identifier: MIT
         <v-spacer />
         <v-fade-transition>
           <v-col v-if="copyIcon === 'mdi-clipboard-check-outline'" cols="auto" class="pr-0">
-            <span class="text-subheader">copied</span>
+            <span class="text-subheader">{{ t('download.copied') }}</span>
           </v-col>
         </v-fade-transition>
         <v-col cols="auto">
-          <v-btn variant="plain" :icon="copyIcon" color="normalText" @click="copyToClipboard()" />
+          <v-btn
+            variant="plain"
+            :icon="copyIcon"
+            :aria-label="t('download.copy')"
+            color="normalText"
+            @click="copyToClipboard()"
+          />
         </v-col>
       </v-row>
     </v-alert>
 
     <template v-if="mcpSettings.enabled">
       <p class="text-normalText mt-3 mb-2 text-subtitle-1">
-        Connect an MCP client to the experimental MCP endpoint at
-        <code class="text-subheader">{{ mcpSettings.url }}</code>:
+        {{ t('download.connect') }} <code class="text-subheader">{{ mcpSettings.url }}</code>:
       </p>
       <v-alert color="primary" variant="outlined" class="bg-alertCard mb-8">
         <div v-for="item in mcpCommands" :key="item.client" class="mb-1">
@@ -46,8 +49,8 @@ SPDX-License-Identifier: MIT
           <code class="d-block text-subheader font-weight-medium">{{ item.command }}</code>
         </div>
         <p v-if="mcpSettings.signIn === 'local-keycloak'" class="text-body-2 mt-3 mb-0">
-          Trust the generated Keycloak certificate first, as described in the README. Then sign in
-          with <code>/mcp</code> in Claude Code or <code>codex mcp login basyx</code>.
+          {{ t('download.trust') }} <code>/mcp</code> {{ t('download.or') }}
+          <code>codex mcp login basyx</code>.
         </p>
       </v-alert>
     </template>
@@ -59,31 +62,29 @@ SPDX-License-Identifier: MIT
       append-icon="mdi-download"
       color="success"
       @click="downloadAsZip()"
-      >Download BaSyx Setup</v-btn
+      >{{ t('download.button') }}</v-btn
     >
 
     <v-alert v-if="downloadError" class="mb-8" type="error" variant="tonal">
-      {{ downloadError }}
+      {{ downloadError() }}
     </v-alert>
 
     <v-divider class="mb-8" />
-    <h2 class="text-header">Share Current Configuration</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      Copy the current configuration link to reproduce setups, report issues, or share your
-      configuration with teammates.
-    </p>
+    <h2 class="text-header">{{ t('download.share') }}</h2>
+    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('download.shareHint') }}</p>
     <v-text-field
       v-model="shareConfigLink"
       class="mb-3"
       variant="solo-filled"
       readonly
-      label="Current configuration URL"
+      :label="t('download.url')"
       hide-details
     >
       <template #append-inner>
         <v-btn
           variant="plain"
           :icon="copyConfigLinkIcon"
+          :aria-label="t('download.copyLink')"
           color="normalText"
           @click.stop="copyConfigLinkToClipboard()"
         />
@@ -95,7 +96,7 @@ SPDX-License-Identifier: MIT
         variant="tonal"
         prepend-icon="mdi-arrow-left"
         to="/get-started/deployment/access-control"
-        >Back</v-btn
+        >{{ t('common.back') }}</v-btn
       >
     </v-card-actions>
   </v-container>
@@ -104,6 +105,7 @@ SPDX-License-Identifier: MIT
 <script setup lang="ts">
 import JSZip from 'jszip';
 import { computed, onMounted, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { addAasSuiteAssets } from '@/utils/aasSuiteAssets';
 import { readServiceEnvironment } from '@/utils/dockerEnvironment';
@@ -119,28 +121,30 @@ import {
   validateThirdPartyServices,
 } from '@/utils/thirdPartyServices';
 
+const t = useTranslations();
+
 defineOptions({
   name: 'Download',
 });
 
 useSeoMeta({
-  title: 'Download | Eclipse BaSyx™',
-  ogTitle: 'Download | Eclipse BaSyx™',
+  title: () => t('nav.download') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.download') + ' | Eclipse BaSyx™',
 });
 
 const appStore = useAppStore();
 
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'Download BaSyx', to: '/get-started/download' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.downloadBasyx'), to: '/get-started/download' },
 ]);
 
 const readmeFile = ref('');
 const copyIcon = ref('mdi-clipboard-outline');
 const shareConfigLink = ref('');
 const copyConfigLinkIcon = ref('mdi-link-variant');
-const downloadError = ref('');
+const downloadError = ref<() => string>();
 
 const isTimeSeriesDataEnabled = computed(() => appStore.getTimeSeriesData);
 const logoLightStore = computed(() => appStore.getLogoLight);
@@ -191,12 +195,11 @@ function createReadme(): void {
 }
 
 async function downloadAsZip(): Promise<void> {
-  downloadError.value = '';
+  downloadError.value = undefined;
   const composeServices = getComposeServices() || {};
   const composeEnvironment = readServiceEnvironment(appStore.getDockerComposeConfig?.value);
   if (!composeServices.db && !composeEnvironment.POSTGRES_PASSWORD?.trim()) {
-    downloadError.value =
-      'Enter the external PostgreSQL password on the Persistence Backend page before downloading.';
+    downloadError.value = () => t('download.postgres');
     return;
   }
   if (
@@ -205,20 +208,17 @@ async function downloadAsZip(): Promise<void> {
     composeEnvironment.BASYX_EVENTING_AMQP_USERNAME?.trim() &&
     !composeEnvironment.BASYX_EVENTING_AMQP_PASSWORD
   ) {
-    downloadError.value =
-      'Enter the external AMQP password on the Eventing page before downloading, or clear the username for anonymous access.';
+    downloadError.value = () => t('download.amqp');
     return;
   }
   if (composeServices.telegraf && !telegrafConfigStore.value) {
-    downloadError.value =
-      'Configure a valid Telegraf TOML file on the Time Series Data page before downloading.';
+    downloadError.value = () => t('download.telegraf');
     return;
   }
   if (isTimeSeriesDataEnabled.value && !composeServices.influxdb) {
     const { url, token } = appStore.getExternalInfluxSettings;
     if (!url.trim() || !token.trim()) {
-      downloadError.value =
-        'Enter the external InfluxDB URL and API token on the Time Series Data page before downloading.';
+      downloadError.value = () => t('download.influx');
       return;
     }
   }
@@ -238,7 +238,7 @@ async function downloadAsZip(): Promise<void> {
       ),
     ];
     if (additionalErrors.length) {
-      downloadError.value = `Review Additional Services and Container Config before downloading: ${additionalErrors.join(' ')}`;
+      downloadError.value = () => t('download.review', additionalErrors.join(' '));
       return;
     }
     const privateKeyPem = await generateRsaPrivateKeyPem();
@@ -333,8 +333,7 @@ async function downloadAsZip(): Promise<void> {
     URL.revokeObjectURL(url);
   } catch (error) {
     console.error('Could not generate setup archive', error);
-    downloadError.value =
-      'Could not generate a unique signing key. Download the setup from a modern browser over HTTPS or localhost.';
+    downloadError.value = () => t('download.key');
   }
 }
 

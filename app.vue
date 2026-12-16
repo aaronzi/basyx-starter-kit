@@ -11,25 +11,37 @@ SPDX-License-Identifier: MIT
     </v-app>
   </NuxtLayout>
   <!-- Cookies Panel -->
-  <v-snackbar v-model="showConsentSnackbar" :timeout="-1" theme="dark">
-    <div>We collect anonymous analytics data to improve our service.</div>
-    <div>By clicking "Accept", you agree to our use of cookies.</div>
+  <v-snackbar
+    v-model="showConsentSnackbar"
+    :timeout="-1"
+    theme="dark"
+    min-width="0"
+    :vertical="$vuetify.display.xs"
+  >
+    <div>{{ t('consent.analytics') }}</div>
+    <div>{{ t('consent.explanation') }}</div>
     <template #actions>
-      <v-btn variant="outlined" color="grey-darken-3" class="mr-2" @click="acceptConsent(false)"
-        >Decline</v-btn
-      >
-      <v-btn variant="elevated" color="grey-darken-3" @click="acceptConsent(true)">Accept</v-btn>
+      <v-btn variant="outlined" color="grey-darken-3" class="mr-2" @click="acceptConsent(false)">{{
+        t('consent.decline')
+      }}</v-btn>
+      <v-btn variant="elevated" color="grey-darken-3" @click="acceptConsent(true)">{{
+        t('consent.accept')
+      }}</v-btn>
     </template>
   </v-snackbar>
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { useLocale } from 'vuetify';
+import { useTranslations } from '@/i18n/language';
 
 defineOptions({
   name: 'App',
 });
 
+const t = useTranslations();
+const { current } = useLocale();
 // Set up SEO meta tags
 useSeoMeta({
   title: 'Eclipse BaSyx™',
@@ -61,6 +73,7 @@ const canonicalUrl = computed(() => {
 });
 
 useHead(() => ({
+  htmlAttrs: { lang: current.value },
   link: [{ rel: 'canonical', href: canonicalUrl.value }],
   meta: [{ property: 'og:url', content: canonicalUrl.value }],
 }));

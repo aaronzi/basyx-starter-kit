@@ -7,22 +7,16 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">Logging and OpenTelemetry</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      BaSyx Go writes logs to standard error and can export traces and PostgreSQL pool metrics with
-      OpenTelemetry. Trace and metric export are independently configurable.
-    </p>
+    <h1 class="mb-8 text-header">{{ t('logs.title') }}</h1>
+    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('logs.description') }}</p>
 
     <v-alert color="alertCard" class="mb-8">
-      <div class="font-weight-medium text-header">Ready-to-run observability</div>
-      <p class="text-subheader font-weight-medium mt-2 mb-0">
-        Selecting OTLP can add a collector, Tempo, and Prometheus to the generated stack. Expert
-        users can connect an existing backend instead.
-      </p>
+      <div class="font-weight-medium text-header">{{ t('logs.ready') }}</div>
+      <p class="text-subheader font-weight-medium mt-2 mb-0">{{ t('logs.otlp') }}</p>
     </v-alert>
 
     <v-divider class="mb-8" />
-    <h2 class="text-header">Logging</h2>
+    <h2 class="text-header">{{ t('logs.logging') }}</h2>
     <v-row class="mt-4" density="compact">
       <v-col cols="12" md="6">
         <v-select
@@ -45,8 +39,8 @@ SPDX-License-Identifier: MIT
     <v-switch
       v-model="collectLogs"
       color="primary"
-      label="Collect container logs with Loki and Alloy"
-      hint="Requires Docker socket access for Alloy. Leave off when an external log collector is used."
+      :label="t('logs.loki')"
+      :hint="t('logs.socket')"
       persistent-hint
       @update:model-value="onLogCollectionSelected"
     />
@@ -55,13 +49,13 @@ SPDX-License-Identifier: MIT
       v-if="usesOtlp || collectLogs"
       v-model="includeLocalStack"
       color="primary"
-      label="Include local observability containers"
-      hint="Turn off to connect to existing telemetry and logging services."
+      :label="t('logs.local')"
+      :hint="t('logs.external')"
       persistent-hint
     />
 
     <v-divider class="mt-8 mb-8" />
-    <h2 class="text-header">OpenTelemetry Export</h2>
+    <h2 class="text-header">{{ t('logs.export') }}</h2>
     <v-row class="mt-4" density="compact">
       <v-col cols="12" md="6">
         <v-select
@@ -87,7 +81,7 @@ SPDX-License-Identifier: MIT
             v-model="otlpEndpoint"
             label="OTEL_EXPORTER_OTLP_ENDPOINT"
             variant="solo-filled"
-            hint="For example http://otel-collector:4318."
+            :hint="t('logs.example')"
             persistent-hint
           />
         </v-col>
@@ -106,7 +100,7 @@ SPDX-License-Identifier: MIT
       v-if="tracesExporter !== 'none' || metricsExporter !== 'none'"
       class="setup-config-panels mb-6"
     >
-      <v-expansion-panel title="Expert: service identity and trace sampling">
+      <v-expansion-panel :title="t('logs.advanced')">
         <v-expansion-panel-text>
           <v-row density="compact">
             <v-col cols="12" md="6">
@@ -114,7 +108,7 @@ SPDX-License-Identifier: MIT
                 v-model="serviceName"
                 label="OTEL_SERVICE_NAME"
                 variant="solo-filled"
-                hint="Logical service name shown in the observability backend."
+                :hint="t('logs.service')"
                 persistent-hint
               />
             </v-col>
@@ -123,7 +117,7 @@ SPDX-License-Identifier: MIT
                 v-model="resourceAttributes"
                 label="OTEL_RESOURCE_ATTRIBUTES"
                 variant="solo-filled"
-                hint="Comma-separated key=value attributes, for example deployment.environment=local."
+                :hint="t('logs.attributes')"
                 persistent-hint
               />
             </v-col>
@@ -152,7 +146,7 @@ SPDX-License-Identifier: MIT
     </v-expansion-panels>
 
     <v-alert v-if="usesOtlp && !otlpEndpoint.trim()" type="error" variant="tonal" class="mb-6">
-      An OTLP endpoint is required when either exporter uses OTLP.
+      {{ t('logs.required') }}
     </v-alert>
 
     <v-btn
@@ -162,10 +156,10 @@ SPDX-License-Identifier: MIT
       :disabled="usesOtlp && !otlpEndpoint.trim()"
       @click="applySettings"
     >
-      Apply Observability Settings
+      {{ t('logs.apply') }}
     </v-btn>
     <v-btn class="mb-8" block color="secondary" variant="text" @click="resetToDefaults">
-      Reset To Defaults
+      {{ t('common.reset') }}
     </v-btn>
 
     <v-card-actions class="px-0 mb-8">
@@ -173,7 +167,7 @@ SPDX-License-Identifier: MIT
         variant="tonal"
         prepend-icon="mdi-arrow-left"
         to="/get-started/deployment/container-config"
-        >Back</v-btn
+        >{{ t('common.back') }}</v-btn
       >
       <v-spacer />
       <v-btn
@@ -182,7 +176,7 @@ SPDX-License-Identifier: MIT
         append-icon="mdi-arrow-right"
         :disabled="usesOtlp && !otlpEndpoint.trim()"
         @click="goNext"
-        >Next</v-btn
+        >{{ t('common.next') }}</v-btn
       >
     </v-card-actions>
   </v-container>
@@ -190,6 +184,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { envNumber, readServiceEnvironment } from '@/utils/dockerEnvironment';
 import { localObservabilityServices } from '@/utils/localStacks';
@@ -199,11 +194,13 @@ import {
   updateOptionalServices,
 } from '@/utils/optionalServices';
 
+const t = useTranslations();
+
 defineOptions({ name: 'ObservabilityConfiguration' });
 
 useSeoMeta({
-  title: 'Logging and OpenTelemetry | Eclipse BaSyx™',
-  ogTitle: 'Logging and OpenTelemetry | Eclipse BaSyx™',
+  title: () => t('logs.title') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('logs.title') + ' | Eclipse BaSyx™',
 });
 
 const DEFAULTS = {
@@ -221,10 +218,10 @@ const DEFAULTS = {
 
 const appStore = useAppStore();
 const compose = computed(() => appStore.getDockerComposeConfig?.value);
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'Logging and OpenTelemetry', to: '/get-started/deployment/observability' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('logs.title'), to: '/get-started/deployment/observability' },
 ]);
 const logFormats = ['text', 'json'];
 const logLevels = ['debug', 'info', 'warn', 'error'];

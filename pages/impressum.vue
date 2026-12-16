@@ -5,7 +5,7 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="legal-page py-10 px-6">
+  <v-container lang="de" class="legal-page py-10 px-6">
     <h1>Impressum</h1>
 
     <p>

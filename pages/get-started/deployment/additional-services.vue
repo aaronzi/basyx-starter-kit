@@ -7,25 +7,22 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-3 text-header">Additional Services</h1>
-    <p class="text-normalText mb-6">
-      Add optional services to extend your BaSyx deployment, then configure the settings specific to
-      each application.
-    </p>
+    <h1 class="mb-3 text-header">{{ t('nav.services') }}</h1>
+    <p class="text-normalText mb-6">{{ t('services.description') }}</p>
 
     <v-alert variant="tonal" type="info" class="mb-8">
-      Configure ports, images, and other container settings on the
+      {{ t('services.containerHint') }}
       <NuxtLink
         class="text-primary font-weight-medium"
         to="/get-started/deployment/container-config"
       >
-        Container Config
+        {{ t('nav.containers') }}
       </NuxtLink>
-      page. This page is for application-specific settings only.
+      {{ t('services.scope') }}
     </v-alert>
 
     <div class="mb-8">
-      <div id="cpu-architecture-label" class="text-subtitle-2 mb-2">CPU architecture</div>
+      <div id="cpu-architecture-label" class="text-subtitle-2 mb-2">{{ t('services.cpu') }}</div>
       <v-btn-toggle
         :model-value="architecture"
         mandatory
@@ -41,19 +38,19 @@ SPDX-License-Identifier: MIT
       <p class="text-caption text-medium-emphasis mt-2 mb-0">
         {{
           detectedArchitecture === 'unknown'
-            ? 'Browser architecture unavailable.'
-            : `Browser detected: ${detectedArchitecture.toUpperCase()}.`
+            ? t('services.unknown')
+            : t('services.detected', detectedArchitecture.toUpperCase())
         }}
-        Select the CPU architecture of the machine that will run these services.
+        {{ t('services.choose') }}
       </p>
     </div>
 
-    <v-alert v-if="loadError" type="error" variant="tonal" class="mb-8">{{ loadError }}</v-alert>
+    <v-alert v-if="loadError" type="error" variant="tonal" class="mb-8">{{ loadError() }}</v-alert>
 
     <template v-else>
       <v-text-field
         v-model="search"
-        label="Filter services"
+        :label="t('services.filter')"
         prepend-inner-icon="mdi-magnify"
         variant="solo-filled"
         hide-details
@@ -61,47 +58,45 @@ SPDX-License-Identifier: MIT
       />
 
       <v-alert v-if="portConflicts.length" type="warning" variant="tonal" class="mb-6">
-        {{ portConflicts.join(' ') }} Choose a different host port in Container Config before
-        downloading this setup.
+        {{ portConflicts.join(' ') }} {{ t('services.conflict') }}
       </v-alert>
 
       <v-alert v-if="referenceResolution.errors.length" type="error" variant="tonal" class="mb-6">
-        <div class="font-weight-medium">Fix service references before continuing.</div>
+        <div class="font-weight-medium">{{ t('services.references') }}</div>
         <ul class="mt-2 pl-4">
           <li v-for="error in referenceResolution.errors" :key="error">{{ error }}</li>
         </ul>
       </v-alert>
 
       <v-alert v-if="missingRequiredFields.length" type="warning" variant="tonal" class="mb-6">
-        <div class="font-weight-medium">Complete required settings before continuing.</div>
+        <div class="font-weight-medium">{{ t('services.required') }}</div>
         <ul class="mt-2 pl-4">
           <li
             v-for="issue in missingRequiredFields"
             :key="`${issue.service.id}.${issue.field.key}`"
           >
-            {{ issue.service.name }}: {{ issue.field.label }} —
+            {{ issue.service.name }}: {{ localize(issue.field.label) }} —
             {{ fieldError(issue.service.id, issue.field) }}
           </li>
         </ul>
       </v-alert>
 
       <v-alert v-if="unavailableSelections.length" type="warning" variant="tonal" class="mb-6">
-        Remove unavailable services or choose a supported CPU architecture before continuing. Your
-        service settings are preserved while switching architectures.
+        {{ t('services.unavailable') }}
       </v-alert>
 
-      <h2 class="text-header mb-4">Available services</h2>
-      <v-list class="bg-background border rounded-lg mb-8" lines="three">
+      <h2 class="text-header mb-4">{{ t('services.available') }}</h2>
+      <v-list class="bg-background border rounded-lg mb-8" :lines="false">
         <v-list-item
           v-for="service in filteredServices"
           :key="service.id"
           class="py-3 service-catalogue-item"
         >
-          <v-list-item-title class="text-subtitle-1 font-weight-medium">
+          <v-list-item-title class="text-wrap text-subtitle-1 font-weight-medium">
             {{ service.name }}
           </v-list-item-title>
           <v-list-item-subtitle class="text-body-2 text-medium-emphasis mt-1">
-            {{ service.description }}
+            {{ localize(service.description) }}
           </v-list-item-subtitle>
           <div class="d-flex flex-wrap ga-1 mt-3">
             <v-chip v-for="tag in service.tags" :key="tag" size="small" variant="tonal">
@@ -121,10 +116,10 @@ SPDX-License-Identifier: MIT
             >
               {{
                 isSelected(service.id)
-                  ? 'Remove'
+                  ? t('services.remove')
                   : architectureError(service)
-                    ? 'Unavailable'
-                    : 'Add'
+                    ? t('services.disabled')
+                    : t('services.add')
               }}
             </v-btn>
           </template>
@@ -132,7 +127,7 @@ SPDX-License-Identifier: MIT
       </v-list>
 
       <template v-if="configuredServices.length">
-        <h2 class="text-header mb-4">Added services</h2>
+        <h2 class="text-header mb-4">{{ t('services.added') }}</h2>
         <v-expansion-panels v-model="expanded" multiple class="setup-config-panels mb-8">
           <v-expansion-panel
             v-for="service in configuredServices"
@@ -141,11 +136,10 @@ SPDX-License-Identifier: MIT
           >
             <v-expansion-panel-title>{{ service.name }}</v-expansion-panel-title>
             <v-expansion-panel-text>
-              <div class="text-subtitle-2 mb-4">Service configuration</div>
+              <div class="text-subtitle-2 mb-4">{{ t('services.settings') }}</div>
               <p class="text-caption text-medium-emphasis mb-4">
-                Text settings can reference selected services, for example
-                <code v-pre>{{ services.redis.host }}</code> or
-                <code v-pre>{{ services.redis.config.database }}</code>.
+                {{ t('services.example') }} <code v-pre>{{ services.redis.host }}</code>
+                {{ t('common.or') }} <code v-pre>{{ services.redis.config.database }}</code>.
               </p>
               <v-row density="compact">
                 <v-col
@@ -158,7 +152,7 @@ SPDX-License-Identifier: MIT
                     v-if="field.type === 'switch'"
                     :id="configurationFieldId(service.id, field.key)"
                     v-model="valuesFor(service.id)[field.key]"
-                    :label="field.label"
+                    :label="localize(field.label)"
                     color="primary"
                     :error="Boolean(fieldError(service.id, field))"
                     :error-messages="fieldError(service.id, field)"
@@ -171,22 +165,22 @@ SPDX-License-Identifier: MIT
                     :items="field.options || []"
                     item-title="title"
                     item-value="value"
-                    :label="field.label"
+                    :label="localize(field.label)"
                     variant="solo-filled"
                     :error="Boolean(fieldError(service.id, field))"
                     :error-messages="fieldError(service.id, field)"
-                    :hint="field.description"
+                    :hint="field.description && localize(field.description)"
                     :persistent-hint="Boolean(field.description)"
                   />
                   <v-number-input
                     v-else-if="field.type === 'number'"
                     :id="configurationFieldId(service.id, field.key)"
                     :model-value="numberValueFor(service.id, field.key)"
-                    :label="field.label"
+                    :label="localize(field.label)"
                     variant="solo-filled"
                     :error="Boolean(fieldError(service.id, field))"
                     :error-messages="fieldError(service.id, field)"
-                    :hint="field.description"
+                    :hint="field.description && localize(field.description)"
                     :persistent-hint="Boolean(field.description)"
                     @update:model-value="setValue(service.id, field.key, $event)"
                   />
@@ -194,12 +188,12 @@ SPDX-License-Identifier: MIT
                     v-else
                     :id="configurationFieldId(service.id, field.key)"
                     v-model="valuesFor(service.id)[field.key]"
-                    :label="field.label"
+                    :label="localize(field.label)"
                     :type="field.type === 'password' ? 'password' : 'text'"
                     variant="solo-filled"
                     :error="Boolean(fieldError(service.id, field))"
                     :error-messages="fieldError(service.id, field)"
-                    :hint="field.description"
+                    :hint="field.description && localize(field.description)"
                     :persistent-hint="Boolean(field.description)"
                   >
                     <template v-if="field.type === 'text'" #append-inner>
@@ -210,17 +204,17 @@ SPDX-License-Identifier: MIT
                         <template #activator="{ props }">
                           <v-btn
                             v-bind="props"
-                            aria-label="Available placeholders"
-                            title="Available placeholders"
+                            :aria-label="t('services.placeholders')"
+                            :title="t('services.placeholders')"
                             icon="mdi-help-circle-outline"
                             size="small"
                             variant="text"
                           />
                         </template>
                         <v-list density="compact" min-width="300">
-                          <v-list-subheader>Available placeholders</v-list-subheader>
+                          <v-list-subheader>{{ t('services.placeholders') }}</v-list-subheader>
                           <v-list-item-subtitle class="px-4 pb-2 text-wrap">
-                            Select a placeholder to insert it into this setting.
+                            {{ t('services.insert') }}
                           </v-list-item-subtitle>
                           <template v-if="referenceOptions(service.id).length">
                             <v-list-item
@@ -233,8 +227,8 @@ SPDX-License-Identifier: MIT
                           </template>
                           <v-list-item
                             v-else
-                            title="No placeholders available"
-                            subtitle="Add another service to reference its connection details."
+                            :title="t('services.empty')"
+                            :subtitle="t('services.addHint')"
                           />
                         </v-list>
                       </v-menu>
@@ -248,13 +242,16 @@ SPDX-License-Identifier: MIT
       </template>
 
       <v-alert v-if="!filteredServices.length" variant="tonal" class="mb-8">
-        No services match this filter.
+        {{ t('services.noMatches') }}
       </v-alert>
     </template>
 
     <v-card-actions class="px-0 mb-8">
-      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/deployment/integration"
-        >Back</v-btn
+      <v-btn
+        variant="tonal"
+        prepend-icon="mdi-arrow-left"
+        to="/get-started/deployment/integration"
+        >{{ t('common.back') }}</v-btn
       >
       <v-spacer />
       <v-btn
@@ -263,7 +260,7 @@ SPDX-License-Identifier: MIT
         append-icon="mdi-arrow-right"
         :disabled="!isConfigurationComplete"
         @click="goNext"
-        >Next</v-btn
+        >{{ t('common.next') }}</v-btn
       >
     </v-card-actions>
   </v-container>
@@ -272,6 +269,8 @@ SPDX-License-Identifier: MIT
 <script setup lang="ts">
 import type { ComposeService } from '@/utils/optionalServices';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
+import { catalogue } from '@/i18n/locales/en.json';
 import { type ThirdPartyServiceSelection, useAppStore } from '@/stores/app';
 import { type ClientArchitecture, detectClientArchitecture } from '@/utils/clientArchitecture';
 import { findComposePortConflicts } from '@/utils/composePorts';
@@ -290,10 +289,12 @@ import {
   thirdPartyValuesForArchitecture,
 } from '@/utils/thirdPartyServices';
 
+const t = useTranslations();
+
 defineOptions({ name: 'AdditionalServices' });
 useSeoMeta({
-  title: 'Additional Services | Eclipse BaSyx™',
-  ogTitle: 'Additional Services | Eclipse BaSyx™',
+  title: () => t('nav.services') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.services') + ' | Eclipse BaSyx™',
 });
 
 type FieldValues = Record<string, string | number | boolean | undefined>;
@@ -307,18 +308,31 @@ const selected = ref<Record<string, FieldValues>>({});
 const expanded = ref<string[]>([]);
 const referenceMenus = ref<Record<string, boolean>>({});
 const search = ref('');
-const loadError = ref('');
-const breadcrumbs = [
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'Additional Services', to: '/get-started/deployment/additional-services' },
-];
+const loadError = ref<() => string>();
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.services'), to: '/get-started/deployment/additional-services' },
+]);
+
+// The YAML catalogue can also contain custom entries. Keep unrecognised text as supplied.
+const catalogueText = computed(() => {
+  const keys = Object.keys(catalogue) as (keyof typeof catalogue)[];
+  return new Map(keys.map(key => [catalogue[key], t(`catalogue.${key}`)]));
+});
+
+function localize(text: string): string {
+  return catalogueText.value.get(text) ?? text;
+}
 
 const filteredServices = computed(() => {
   const query = search.value.trim().toLowerCase();
   return services.value
     .filter(service =>
-      [service.name, service.description, ...service.tags].join(' ').toLowerCase().includes(query)
+      [service.name, service.description, localize(service.description), ...service.tags]
+        .join(' ')
+        .toLowerCase()
+        .includes(query)
     )
     .sort((a, b) => Number(Boolean(architectureError(a))) - Number(Boolean(architectureError(b))));
 });
@@ -371,10 +385,14 @@ function numberValueFor(serviceId: string, key: string): number | undefined {
 }
 
 function fieldError(serviceId: string, field: ThirdPartyServiceField): string | undefined {
-  return thirdPartyFieldError(
+  const error = thirdPartyFieldError(
     field,
     referenceResolution.value.values[serviceId]?.[field.key] ?? valuesFor(serviceId)[field.key]
   );
+  if (field.minLength && error === `Use at least ${field.minLength} characters.`) {
+    return t('services.minLength', String(field.minLength));
+  }
+  return error && localize(error);
 }
 
 function configurationFieldId(serviceId: string, fieldKey: string): string {
@@ -416,8 +434,7 @@ function addService(service: ThirdPartyService): void {
   try {
     selected.value[service.id] = initializeThirdPartyValues(service, {}, architecture.value);
   } catch (error) {
-    loadError.value =
-      error instanceof Error ? error.message : 'Could not generate service credentials.';
+    loadError.value = () => (error instanceof Error ? error.message : t('services.credentials'));
     return;
   }
   if (service.configuration.length && !expanded.value.includes(service.id)) {
@@ -455,7 +472,7 @@ function referenceOptions(sourceServiceId: string): ReferenceOption[] {
       ...service.configuration
         .filter(field => field.type !== 'password')
         .map(field => ({
-          title: `${service.name}: ${field.label}`,
+          title: `${service.name}: ${localize(field.label)}`,
           value: `{{ services.${service.id}.config.${field.key} }}`,
         })),
     ];
@@ -473,16 +490,28 @@ function metadataReferenceOptions(
   const port = ports[0]?.split(':').at(-1);
   const externalPort = ports[0]?.split(':').at(-2);
   return [
-    { title: `${serviceName}: host`, value: `{{ ${prefix}.host }}` },
-    ...(port ? [{ title: `${serviceName}: internal port`, value: `{{ ${prefix}.port }}` }] : []),
+    { title: `${serviceName}: ${t('catalogue.host')}`, value: `{{ ${prefix}.host }}` },
+    ...(port
+      ? [{ title: `${serviceName}: ${t('catalogue.internal')}`, value: `{{ ${prefix}.port }}` }]
+      : []),
     ...(externalPort
-      ? [{ title: `${serviceName}: external port`, value: `{{ ${prefix}.externalPort }}` }]
+      ? [
+          {
+            title: `${serviceName}: ${t('catalogue.external')}`,
+            value: `{{ ${prefix}.externalPort }}`,
+          },
+        ]
       : []),
     ...(typeof service?.container_name === 'string'
-      ? [{ title: `${serviceName}: container name`, value: `{{ ${prefix}.containerName }}` }]
+      ? [
+          {
+            title: `${serviceName}: ${t('catalogue.container')}`,
+            value: `{{ ${prefix}.containerName }}`,
+          },
+        ]
       : []),
     ...(typeof service?.image === 'string'
-      ? [{ title: `${serviceName}: image`, value: `{{ ${prefix}.image }}` }]
+      ? [{ title: `${serviceName}: ${t('catalogue.image')}`, value: `{{ ${prefix}.image }}` }]
       : []),
   ];
 }
@@ -599,16 +628,22 @@ onMounted(async () => {
       }
     });
   } catch (error) {
-    loadError.value =
-      error instanceof Error
-        ? `Could not load additional services: ${error.message}`
-        : 'Could not load additional services.';
+    loadError.value = () =>
+      error instanceof Error ? t('services.error') + ' ' + error.message : t('services.error');
   }
 });
 </script>
 
 <style scoped>
-.service-catalogue-item :deep(.v-list-item__append) {
-  align-self: center;
+@media (max-width: 599px) {
+  .service-catalogue-item {
+    grid-template-areas: 'content' 'append';
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 12px;
+  }
+
+  .service-catalogue-item :deep(.v-list-item__append) {
+    justify-self: end;
+  }
 }
 </style>

@@ -16,9 +16,9 @@ SPDX-License-Identifier: MIT
         borderColor: error ? 'rgb(var(--v-theme-error))' : undefined,
       }"
     />
-    <v-progress-linear v-if="loading" aria-label="Loading Telegraf editor" indeterminate />
+    <v-progress-linear v-if="loading" :aria-label="t('editor.loadingTelegraf')" indeterminate />
     <v-alert v-if="loadError" class="mt-2" role="alert" type="error" variant="tonal">
-      {{ loadError }}
+      {{ t('editor.telegrafError', loadError) }}
     </v-alert>
   </div>
 </template>
@@ -28,8 +28,11 @@ import type * as MonacoRuntime from '@/utils/monacoRuntime';
 import type { editor, IDisposable } from 'monaco-editor';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useTheme } from 'vuetify';
+import { useTranslations } from '@/i18n/language';
 import { validateTelegrafConfig } from '@/utils/telegrafConfig';
 import { registerTelegrafLanguage } from '@/utils/telegrafMonaco';
+
+const t = useTranslations();
 
 defineProps<{ error?: boolean }>();
 const value = defineModel<string>({ required: true });
@@ -45,7 +48,7 @@ const options = computed<editor.IStandaloneEditorConstructionOptions>(() => ({
   scrollBeyondLastLine: false,
   tabSize: 2,
   quickSuggestions: true,
-  ariaLabel: 'Telegraf configuration TOML',
+  ariaLabel: t('timeSeries.toml'),
   theme: theme.global.current.value.dark ? 'vs-dark' : 'vs',
 }));
 
@@ -110,8 +113,7 @@ onMounted(async () => {
     markErrors();
   } catch (error) {
     disposeEditor();
-    if (!unmounted)
-      loadError.value = `Unable to load the Telegraf editor: ${error instanceof Error ? error.message : String(error)}`;
+    if (!unmounted) loadError.value = error instanceof Error ? error.message : String(error);
   } finally {
     if (!unmounted) loading.value = false;
   }

@@ -7,12 +7,10 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">AAS Integration</h1>
+    <h1 class="mb-8 text-header">{{ t('nav.integration') }}</h1>
     <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      During this step, you are able to provide your own Asset Administration Shell files. They will
-      be included automatically when you start BaSyx after you finished this setup process.
-      Supported AAS file formats are <v-kbd>AASX</v-kbd>, <v-kbd>XML</v-kbd> and
-      <v-kbd>JSON</v-kbd>.
+      {{ t('integration.description') }} <v-kbd>AASX</v-kbd>, <v-kbd>XML</v-kbd>
+      {{ t('common.and') }} <v-kbd>JSON</v-kbd>.
     </p>
     <ClientOnly>
       <!-- AAS File Input -->
@@ -21,7 +19,7 @@ SPDX-License-Identifier: MIT
         variant="solo-filled"
         prepend-inner-icon="$file"
         prepend-icon=""
-        label="AAS File Upload"
+        :label="t('integration.files')"
         density="compact"
         multiple
         :accept="['.aasx', '.xml', '.json']"
@@ -34,7 +32,7 @@ SPDX-License-Identifier: MIT
             color="primary"
             style="right: -4px"
             @click.stop="uploadAasFiles()"
-            >Upload</v-btn
+            >{{ t('integration.upload') }}</v-btn
           >
         </template>
       </v-file-input>
@@ -42,9 +40,9 @@ SPDX-License-Identifier: MIT
       <v-table v-if="uploadedAasFiles.length > 0" style="border-radius: 4px">
         <thead>
           <tr class="bg-tableOdd">
-            <th class="text-subtitle-1">Name</th>
-            <th class="text-subtitle-1">Format</th>
-            <th style="text-align: right" class="text-subtitle-1">Size</th>
+            <th class="text-subtitle-1">{{ t('integration.name') }}</th>
+            <th class="text-subtitle-1">{{ t('integration.format') }}</th>
+            <th style="text-align: right" class="text-subtitle-1">{{ t('integration.size') }}</th>
             <th style="text-align: right" />
           </tr>
         </thead>
@@ -73,18 +71,14 @@ SPDX-License-Identifier: MIT
       </v-table>
       <template #fallback>
         <v-alert color="primary" variant="outlined" class="bg-alertCard mt-8 mb-8">
-          Loading AAS upload settings...
+          {{ t('integration.loading') }}
         </v-alert>
       </template>
     </ClientOnly>
     <v-divider class="mt-12 mb-8" />
     <!-- BaSyx Component Integrations -->
-    <h2 class="text-header">BaSyx Component Integrations</h2>
-    <p class="text-normalText mt-8 mb-8 text-subtitle-1">
-      One advantage of BaSyx is the integration of components with each other. This includes but is
-      not limited to the automatic registration of Digital Twins after they are added to the
-      environment.
-    </p>
+    <h2 class="text-header">{{ t('integration.components') }}</h2>
+    <p class="text-normalText mt-8 mb-8 text-subtitle-1">{{ t('integration.benefits') }}</p>
     <!-- Alert for Integrations -->
     <v-alert color="alertCard" class="mb-8">
       <v-row align="center">
@@ -92,12 +86,11 @@ SPDX-License-Identifier: MIT
           <v-icon color="subheader">mdi-alert-circle-outline</v-icon>
         </v-col>
         <v-col>
-          <div class="font-weight-medium text-header">Important note</div>
+          <div class="font-weight-medium text-header">{{ t('integration.note') }}</div>
         </v-col>
       </v-row>
       <p class="text-subheader font-weight-medium ms-0 ms-sm-12 mt-2">
-        Registry and discovery integrations are configured in the Application step and are enabled
-        by default (opt-out). This page focuses on preloading your AAS files.
+        {{ t('integration.defaults') }}
       </p>
     </v-alert>
     <!-- Navigation to previous and next page -->
@@ -106,7 +99,7 @@ SPDX-License-Identifier: MIT
         variant="tonal"
         prepend-icon="mdi-arrow-left"
         to="/get-started/visualization/corporate-design"
-        >Back</v-btn
+        >{{ t('common.back') }}</v-btn
       >
       <v-spacer />
       <v-btn
@@ -114,7 +107,7 @@ SPDX-License-Identifier: MIT
         color="primary"
         append-icon="mdi-arrow-right"
         to="/get-started/deployment/additional-services"
-        >Next</v-btn
+        >{{ t('common.next') }}</v-btn
       >
     </v-card-actions>
   </v-container>
@@ -122,23 +115,26 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
+
+const t = useTranslations();
 
 defineOptions({
   name: 'Integration',
 });
 
 useSeoMeta({
-  title: 'AAS Integration | Eclipse BaSyx™',
-  ogTitle: 'AAS Integration | Eclipse BaSyx™',
+  title: () => t('nav.integration') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.integration') + ' | Eclipse BaSyx™',
 });
 
 const appStore = useAppStore();
 
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'AAS Integration', to: '/get-started/deployment/integration' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.integration'), to: '/get-started/deployment/integration' },
 ]);
 
 const aasFilesInput = ref<File[] | undefined>(undefined);

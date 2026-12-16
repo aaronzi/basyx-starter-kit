@@ -7,22 +7,18 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">History and Audit</h1>
+    <h1 class="mb-8 text-header">{{ t('nav.history') }}</h1>
     <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      BaSyx Go can retain earlier AAS and Submodel states. History is stored in PostgreSQL and can
-      be queried through the standardized <code>$history</code> endpoints.
+      {{ t('history.description') }} <code>$history</code> {{ t('history.endpoints') }}
     </p>
 
     <v-alert color="alertCard" class="mb-8">
-      <div class="font-weight-medium text-header">Choose the required guarantee</div>
+      <div class="font-weight-medium text-header">{{ t('history.guarantee') }}</div>
       <ul class="text-subheader font-weight-medium mt-2 ms-6">
-        <li><code>off</code> disables PostgreSQL history.</li>
-        <li><code>api</code> records versions for history API queries.</li>
-        <li><code>audit</code> additionally records request identity information.</li>
-        <li>
-          <code>postgres_guarded</code> prevents ordinary database operations from bypassing
-          history.
-        </li>
+        <li><code>off</code> {{ t('history.off') }}</li>
+        <li><code>api</code> {{ t('history.api') }}</li>
+        <li><code>audit</code> {{ t('history.audit') }}</li>
+        <li><code>postgres_guarded</code> {{ t('history.guard') }}</li>
       </ul>
     </v-alert>
 
@@ -33,7 +29,7 @@ SPDX-License-Identifier: MIT
           :items="historyModes"
           label="BASYX_HISTORY_MODE"
           variant="solo-filled"
-          hint="History is disabled by default."
+          :hint="t('history.default')"
           persistent-hint
         />
       </v-col>
@@ -43,7 +39,7 @@ SPDX-License-Identifier: MIT
           label="BASYX_HISTORY_FULL_SNAPSHOT_INTERVAL"
           :min="1"
           variant="solo-filled"
-          hint="1 stores every version as a complete snapshot; higher values use intermediate diffs."
+          :hint="t('history.interval')"
           persistent-hint
         />
       </v-col>
@@ -53,7 +49,7 @@ SPDX-License-Identifier: MIT
           :items="immutabilityModes"
           label="BASYX_HISTORY_IMMUTABILITY"
           variant="solo-filled"
-          hint="The guarded mode is database-wide and should be enabled deliberately."
+          :hint="t('history.immutability')"
           persistent-hint
         />
       </v-col>
@@ -64,60 +60,55 @@ SPDX-License-Identifier: MIT
           label="BASYX_AUDIT_IDENTITY_MODE"
           variant="solo-filled"
           :disabled="historyMode !== 'audit'"
-          hint="Controls how much authenticated request identity is retained."
+          :hint="t('history.identity')"
           persistent-hint
         />
       </v-col>
     </v-row>
 
     <v-alert v-if="immutability === 'postgres_guarded'" type="warning" variant="tonal" class="my-6">
-      The PostgreSQL guard persists in the database. Switching this field back to
-      <code>none</code> later is not sufficient to disable an existing guard.
+      {{ t('history.persistent') }} <code>none</code> {{ t('history.removal') }}
     </v-alert>
 
     <v-divider class="mt-12 mb-8" />
-    <h2 class="text-header">Optional WORM Evidence</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      Evidence writes an immutable mutation chain to an existing S3-compatible object store. The
-      Starter Kit configures the connection but does not deploy an object store or create the
-      bucket.
-    </p>
+    <h2 class="text-header">{{ t('history.evidence') }}</h2>
+    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('history.evidenceHint') }}</p>
     <v-switch
       v-model="evidenceEnabled"
       color="primary"
-      label="Enable S3-compatible history evidence"
+      :label="t('history.enableEvidence')"
       hide-details
       class="mb-4"
     />
 
     <v-row v-if="evidenceEnabled" density="compact">
       <v-col cols="12" md="6">
-        <v-text-field v-model="evidenceEndpoint" label="Evidence endpoint" variant="solo-filled" />
-      </v-col>
-      <v-col cols="12" md="6">
-        <v-text-field v-model="evidenceBucket" label="Evidence bucket" variant="solo-filled" />
-      </v-col>
-      <v-col cols="12" md="6">
-        <v-text-field v-model="evidenceRegion" label="Evidence region" variant="solo-filled" />
-      </v-col>
-      <v-col cols="12" md="6">
         <v-text-field
-          v-model="evidencePrefix"
-          label="Evidence object prefix"
+          v-model="evidenceEndpoint"
+          :label="t('history.endpoint')"
           variant="solo-filled"
         />
       </v-col>
       <v-col cols="12" md="6">
+        <v-text-field v-model="evidenceBucket" :label="t('history.bucket')" variant="solo-filled" />
+      </v-col>
+      <v-col cols="12" md="6">
+        <v-text-field v-model="evidenceRegion" :label="t('history.region')" variant="solo-filled" />
+      </v-col>
+      <v-col cols="12" md="6">
+        <v-text-field v-model="evidencePrefix" :label="t('history.prefix')" variant="solo-filled" />
+      </v-col>
+      <v-col cols="12" md="6">
         <v-text-field
           v-model="evidenceAccessKey"
-          label="Evidence access key ID"
+          :label="t('history.keyId')"
           variant="solo-filled"
         />
       </v-col>
       <v-col cols="12" md="6">
         <v-text-field
           v-model="evidenceSecretKey"
-          label="Evidence secret access key"
+          :label="t('history.secret')"
           type="password"
           variant="solo-filled"
         />
@@ -126,38 +117,40 @@ SPDX-License-Identifier: MIT
         <v-select
           v-model="evidenceRetentionMode"
           :items="retentionModes"
-          label="Object-lock retention mode"
+          :label="t('history.mode')"
           variant="solo-filled"
         />
       </v-col>
       <v-col cols="12" md="4">
         <v-number-input
           v-model="evidenceRetentionDays"
-          label="Evidence retention days"
+          :label="t('history.days')"
           :min="1"
           variant="solo-filled"
         />
       </v-col>
       <v-col cols="12" md="4">
-        <v-switch v-model="evidencePathStyle" label="Use path-style S3 URLs" color="primary" />
+        <v-switch v-model="evidencePathStyle" :label="t('history.path')" color="primary" />
       </v-col>
     </v-row>
 
     <v-alert v-if="evidenceEnabled && !evidenceComplete" type="error" variant="tonal" class="mb-6">
-      A bucket, retention mode, positive retention period, and a complete optional access-key pair
-      are required when evidence is enabled.
+      {{ t('history.required') }}
     </v-alert>
 
     <v-btn class="mb-2" block variant="tonal" :disabled="!evidenceComplete" @click="applySettings">
-      Apply History Settings
+      {{ t('history.apply') }}
     </v-btn>
     <v-btn class="mb-8" block color="secondary" variant="text" @click="resetToDefaults">
-      Reset To Defaults
+      {{ t('common.reset') }}
     </v-btn>
 
     <v-card-actions class="px-0 mb-8">
-      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/persistence"
-        >Back</v-btn
+      <v-btn
+        variant="tonal"
+        prepend-icon="mdi-arrow-left"
+        to="/get-started/behaviour/persistence"
+        >{{ t('common.back') }}</v-btn
       >
       <v-spacer />
       <v-btn
@@ -166,7 +159,7 @@ SPDX-License-Identifier: MIT
         append-icon="mdi-arrow-right"
         :disabled="!evidenceComplete"
         @click="goNext"
-        >Next</v-btn
+        >{{ t('common.next') }}</v-btn
       >
     </v-card-actions>
   </v-container>
@@ -174,14 +167,17 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { envBoolean, envNumber, readServiceEnvironment } from '@/utils/dockerEnvironment';
+
+const t = useTranslations();
 
 defineOptions({ name: 'HistoryConfiguration' });
 
 useSeoMeta({
-  title: 'History and Audit | Eclipse BaSyx™',
-  ogTitle: 'History and Audit | Eclipse BaSyx™',
+  title: () => t('nav.history') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.history') + ' | Eclipse BaSyx™',
 });
 
 const DEFAULTS = {
@@ -199,10 +195,10 @@ const DEFAULTS = {
 
 const appStore = useAppStore();
 const compose = computed(() => appStore.getDockerComposeConfig?.value);
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'History and Audit', to: '/get-started/behaviour/history' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.history'), to: '/get-started/behaviour/history' },
 ]);
 const historyModes = ['off', 'api', 'audit'];
 const immutabilityModes = ['none', 'postgres_guarded'];

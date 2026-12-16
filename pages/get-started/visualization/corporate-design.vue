@@ -7,29 +7,27 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">Corporate Design</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      Configure branding for the AAS Web UI including light/dark primary colors and logos.
-    </p>
+    <h1 class="mb-8 text-header">{{ t('nav.branding') }}</h1>
+    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('branding.description') }}</p>
 
     <ClientOnly>
       <v-switch
         v-model="syncBranding"
         class="mb-2"
         color="primary"
-        label="Sync light and dark branding"
-        hint="Use one color and one logo file for both themes."
+        :label="t('branding.sync')"
+        :hint="t('branding.shared')"
         persistent-hint
         hide-details="auto"
       />
 
       <v-divider class="mt-12 mb-8" />
-      <h2 class="text-header">Theme Colors</h2>
+      <h2 class="text-header">{{ t('branding.colors') }}</h2>
       <v-row class="mt-4" density="compact">
         <v-col cols="12" :md="syncBranding ? 12 : 6">
           <v-card variant="tonal" class="pa-4">
             <div class="text-subtitle-1 font-weight-medium mb-3">
-              {{ syncBranding ? 'Shared Color' : 'PRIMARY_LIGHT_COLOR' }}
+              {{ syncBranding ? t('branding.sharedColor') : 'PRIMARY_LIGHT_COLOR' }}
             </div>
             <v-color-picker
               v-model="lightPrimaryColor"
@@ -44,8 +42,8 @@ SPDX-License-Identifier: MIT
               class="mt-4"
               :label="syncBranding ? 'PRIMARY_COLOR' : 'PRIMARY_LIGHT_COLOR'"
               variant="solo-filled"
-              :rules="[hexColorRule]"
-              hint="Hex only: #RGB or #RRGGBB"
+              :error-messages="lightColorError"
+              :hint="t('branding.hex')"
               persistent-hint
               hide-details="auto"
               @update:model-value="onLightColorInput"
@@ -68,8 +66,8 @@ SPDX-License-Identifier: MIT
               class="mt-4"
               label="PRIMARY_DARK_COLOR"
               variant="solo-filled"
-              :rules="[hexColorRule]"
-              hint="Hex only: #RGB or #RRGGBB"
+              :error-messages="darkColorError"
+              :hint="t('branding.hex')"
               persistent-hint
               hide-details="auto"
               @update:model-value="onDarkColorInput"
@@ -79,14 +77,14 @@ SPDX-License-Identifier: MIT
       </v-row>
 
       <v-divider class="mt-12 mb-8" />
-      <h2 class="text-header">Branding Assets</h2>
+      <h2 class="text-header">{{ t('branding.assets') }}</h2>
       <v-file-input
         v-model="iconFile"
         class="mt-8"
         variant="solo-filled"
         prepend-inner-icon="$file"
         prepend-icon=""
-        label="Application Icon (favicon.ico)"
+        :label="t('branding.icon')"
         density="compact"
         accept="image/x-icon"
         @update:model-value="addIcon"
@@ -96,7 +94,7 @@ SPDX-License-Identifier: MIT
         variant="solo-filled"
         prepend-inner-icon="$file"
         prepend-icon=""
-        :label="syncBranding ? 'Logo (light + dark)' : 'Logo Light (LOGO_LIGHT_PATH)'"
+        :label="syncBranding ? t('branding.both') : t('branding.light')"
         density="compact"
         accept="image/*"
         @update:model-value="addLogoLight"
@@ -107,19 +105,19 @@ SPDX-License-Identifier: MIT
         variant="solo-filled"
         prepend-inner-icon="$file"
         prepend-icon=""
-        label="Logo Dark (LOGO_DARK_PATH)"
+        :label="t('branding.dark')"
         density="compact"
         accept="image/*"
         @update:model-value="addLogoDark"
       />
       <template #fallback>
         <v-alert color="primary" variant="outlined" class="bg-alertCard mt-8 mb-8">
-          Loading branding settings...
+          {{ t('branding.loading') }}
         </v-alert>
       </template>
     </ClientOnly>
 
-    <h2 class="text-header mt-12">Apply</h2>
+    <h2 class="text-header mt-12">{{ t('common.apply') }}</h2>
     <v-btn
       class="mt-8"
       block
@@ -127,7 +125,7 @@ SPDX-License-Identifier: MIT
       :disabled="hasColorValidationError"
       @click="updateConfig()"
     >
-      Apply Branding
+      {{ t('branding.apply') }}
     </v-btn>
     <v-btn
       color="error"
@@ -137,13 +135,13 @@ SPDX-License-Identifier: MIT
       class="mt-3 mb-8"
       @click="updateConfig(true)"
     >
-      Clear custom branding
+      {{ t('branding.clear') }}
     </v-btn>
 
     <v-card-actions class="px-0 mb-8">
-      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/visualization/ui"
-        >Back</v-btn
-      >
+      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/visualization/ui">{{
+        t('common.back')
+      }}</v-btn>
       <v-spacer />
       <v-btn
         variant="tonal"
@@ -151,7 +149,7 @@ SPDX-License-Identifier: MIT
         append-icon="mdi-arrow-right"
         to="/get-started/deployment/integration"
       >
-        Next
+        {{ t('common.next') }}
       </v-btn>
     </v-card-actions>
   </v-container>
@@ -159,7 +157,10 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
+
+const t = useTranslations();
 
 interface DockerService {
   environment?: Record<string, string>;
@@ -173,16 +174,16 @@ defineOptions({
 });
 
 useSeoMeta({
-  title: 'Corporate Design | Eclipse BaSyx™',
-  ogTitle: 'Corporate Design | Eclipse BaSyx™',
+  title: () => t('nav.branding') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.branding') + ' | Eclipse BaSyx™',
 });
 
 const appStore = useAppStore();
 
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'Corporate Design', to: '/get-started/visualization/corporate-design' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.branding'), to: '/get-started/visualization/corporate-design' },
 ]);
 
 const lightPrimaryColor = ref('');
@@ -199,18 +200,16 @@ const syncBranding = computed({
 
 const dockerComposeConfigObject = computed(() => appStore.getDockerComposeConfig);
 
-const hasColorValidationError = computed(() => {
-  const hasLight = lightPrimaryColor.value.trim().length > 0;
-  const hasDark = darkPrimaryColor.value.trim().length > 0;
+function colorError(value: string): string {
+  const color = value.trim();
+  return color && !HEX_COLOR_PATTERN.test(color) ? t('branding.invalid') : '';
+}
 
-  if (hasLight && !HEX_COLOR_PATTERN.test(lightPrimaryColor.value.trim())) {
-    return true;
-  }
-  if (hasDark && !HEX_COLOR_PATTERN.test(darkPrimaryColor.value.trim())) {
-    return true;
-  }
-  return false;
-});
+const lightColorError = computed(() => colorError(lightPrimaryColor.value));
+const darkColorError = computed(() => colorError(darkPrimaryColor.value));
+const hasColorValidationError = computed(() =>
+  Boolean(lightColorError.value || darkColorError.value)
+);
 
 function sanitizeHexColor(value: string | null | undefined): string {
   const normalized = (value || '').trim();
@@ -231,14 +230,6 @@ function sanitizeHexColor(value: string | null | undefined): string {
   }
   return normalized.toUpperCase();
 }
-
-const hexColorRule = (value: string): true | string => {
-  const normalized = (value || '').trim();
-  if (!normalized || HEX_COLOR_PATTERN.test(normalized)) {
-    return true;
-  }
-  return 'Use hex color format #RGB or #RRGGBB.';
-};
 
 watch(
   () => appStore.getPrimaryLightColor,

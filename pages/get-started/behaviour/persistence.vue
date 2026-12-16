@@ -7,20 +7,15 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">Persistence Backend</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      The Go-based setup uses PostgreSQL as the persistence backend for BaSyx core services.
-    </p>
-    <p class="text-normalText mt-3 mb-2 text-subtitle-1">
-      Configure the PostgreSQL connection and pool settings below. These values are written to the
-      AAS Environment and Configuration Service environment variables.
-    </p>
+    <h1 class="mb-8 text-header">{{ t('nav.persistence') }}</h1>
+    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('persistence.description') }}</p>
+    <p class="text-normalText mt-3 mb-2 text-subtitle-1">{{ t('persistence.settingsHint') }}</p>
 
     <v-switch
       v-model="includeLocalDatabase"
       color="primary"
-      label="Include a local PostgreSQL container"
-      hint="Turn off to use an existing PostgreSQL server. The connection fields below remain available."
+      :label="t('persistence.local')"
+      :hint="t('persistence.localHint')"
       persistent-hint
       @update:model-value="onDatabaseModeChanged"
     />
@@ -31,30 +26,26 @@ SPDX-License-Identifier: MIT
           <v-icon color="subheader">mdi-database-cog</v-icon>
         </v-col>
         <v-col>
-          <div class="font-weight-medium text-header">What these settings control</div>
+          <div class="font-weight-medium text-header">{{ t('common.settings') }}</div>
         </v-col>
       </v-row>
       <ul class="text-subheader font-weight-medium mt-2 ms-6">
         <li>
-          <v-kbd>POSTGRES_HOST</v-kbd> and <v-kbd>POSTGRES_PORT</v-kbd> define the database
-          endpoint.
+          <v-kbd>POSTGRES_HOST</v-kbd> {{ t('common.and') }} <v-kbd>POSTGRES_PORT</v-kbd>
+          {{ t('persistence.endpoint') }}
         </li>
         <li>
-          <v-kbd>POSTGRES_DBNAME</v-kbd>, <v-kbd>POSTGRES_USER</v-kbd>, and
-          <v-kbd>POSTGRES_PASSWORD</v-kbd> define credentials.
+          <v-kbd>POSTGRES_DBNAME</v-kbd>, <v-kbd>POSTGRES_USER</v-kbd> {{ t('common.and') }}
+          <v-kbd>POSTGRES_PASSWORD</v-kbd> {{ t('persistence.credentials') }}
         </li>
-        <li><v-kbd>POSTGRES_MAXOPENCONNECTIONS</v-kbd> limits total open DB connections.</li>
-        <li>
-          <v-kbd>POSTGRES_MAXIDLECONNECTIONS</v-kbd> controls how many idle connections are kept.
-        </li>
-        <li>
-          <v-kbd>POSTGRES_CONNMAXLIFETIMEMINUTES</v-kbd> sets how long a connection can be reused.
-        </li>
+        <li><v-kbd>POSTGRES_MAXOPENCONNECTIONS</v-kbd> {{ t('persistence.open') }}</li>
+        <li><v-kbd>POSTGRES_MAXIDLECONNECTIONS</v-kbd> {{ t('persistence.idle') }}</li>
+        <li><v-kbd>POSTGRES_CONNMAXLIFETIMEMINUTES</v-kbd> {{ t('persistence.reuse') }}</li>
       </ul>
     </v-alert>
 
     <v-divider class="mt-12 mb-8" />
-    <h2 class="text-header">PostgreSQL Settings</h2>
+    <h2 class="text-header">{{ t('persistence.settings') }}</h2>
     <v-row class="mt-4" density="compact">
       <v-col cols="12" md="6">
         <v-text-field
@@ -63,7 +54,7 @@ SPDX-License-Identifier: MIT
           label="POSTGRES_HOST"
           :disabled="includeLocalDatabase"
           hide-details="auto"
-          hint="Hostname of the PostgreSQL service (usually db)."
+          :hint="t('persistence.host')"
           persistent-hint
         />
       </v-col>
@@ -74,7 +65,7 @@ SPDX-License-Identifier: MIT
           label="POSTGRES_PORT"
           :disabled="includeLocalDatabase"
           hide-details="auto"
-          hint="PostgreSQL port used by BaSyx components."
+          :hint="t('persistence.port')"
           persistent-hint
         />
       </v-col>
@@ -84,7 +75,7 @@ SPDX-License-Identifier: MIT
           variant="solo-filled"
           label="POSTGRES_DBNAME"
           hide-details="auto"
-          hint="Database name used by BaSyx."
+          :hint="t('persistence.name')"
           persistent-hint
         />
       </v-col>
@@ -94,7 +85,7 @@ SPDX-License-Identifier: MIT
           variant="solo-filled"
           label="POSTGRES_USER"
           hide-details="auto"
-          hint="Database user account."
+          :hint="t('persistence.user')"
           persistent-hint
         />
       </v-col>
@@ -106,7 +97,7 @@ SPDX-License-Identifier: MIT
           :type="showPostgresPassword ? 'text' : 'password'"
           :append-inner-icon="showPostgresPassword ? 'mdi-eye-off' : 'mdi-eye'"
           hide-details="auto"
-          hint="Password for the configured database user."
+          :hint="t('persistence.password')"
           persistent-hint
           @click:append-inner="showPostgresPassword = !showPostgresPassword"
         />
@@ -114,7 +105,7 @@ SPDX-License-Identifier: MIT
     </v-row>
 
     <v-expansion-panels class="setup-config-panels mt-6">
-      <v-expansion-panel title="Expert: connection pool, TLS, and schema">
+      <v-expansion-panel :title="t('persistence.advanced')">
         <v-expansion-panel-text>
           <v-row density="compact">
             <v-col cols="12" md="4">
@@ -123,7 +114,7 @@ SPDX-License-Identifier: MIT
                 variant="solo-filled"
                 label="POSTGRES_MAXOPENCONNECTIONS"
                 hide-details="auto"
-                hint="Upper limit for concurrent open DB connections."
+                :hint="t('persistence.maxOpen')"
                 persistent-hint
               />
             </v-col>
@@ -133,7 +124,7 @@ SPDX-License-Identifier: MIT
                 variant="solo-filled"
                 label="POSTGRES_MAXIDLECONNECTIONS"
                 hide-details="auto"
-                hint="How many idle connections stay pooled."
+                :hint="t('persistence.maxIdle')"
                 persistent-hint
               />
             </v-col>
@@ -143,7 +134,7 @@ SPDX-License-Identifier: MIT
                 variant="solo-filled"
                 label="POSTGRES_CONNMAXLIFETIMEMINUTES"
                 hide-details="auto"
-                hint="Maximum connection lifetime in minutes."
+                :hint="t('persistence.lifetime')"
                 persistent-hint
               />
             </v-col>
@@ -154,7 +145,7 @@ SPDX-License-Identifier: MIT
                 variant="solo-filled"
                 label="POSTGRES_SSLMODE"
                 hide-details="auto"
-                hint="Use verify-full for production TLS with hostname verification."
+                :hint="t('persistence.tls')"
                 persistent-hint
               />
             </v-col>
@@ -165,7 +156,7 @@ SPDX-License-Identifier: MIT
                 label="POSTGRES_CONNECTTIMEOUTSECONDS"
                 :min="0"
                 hide-details="auto"
-                hint="0 uses the PostgreSQL driver default."
+                :hint="t('persistence.timeout')"
                 persistent-hint
               />
             </v-col>
@@ -176,7 +167,7 @@ SPDX-License-Identifier: MIT
                 label="POSTGRES_CONNMAXIDLETIMEMINUTES"
                 :min="0"
                 hide-details="auto"
-                hint="0 disables idle-time recycling."
+                :hint="t('persistence.idleTime')"
                 persistent-hint
               />
             </v-col>
@@ -186,7 +177,7 @@ SPDX-License-Identifier: MIT
                 variant="solo-filled"
                 label="POSTGRES_SEARCHPATH"
                 hide-details="auto"
-                hint="Optional PostgreSQL schema search path."
+                :hint="t('persistence.schema')"
                 persistent-hint
               />
             </v-col>
@@ -196,7 +187,7 @@ SPDX-License-Identifier: MIT
                 variant="solo-filled"
                 label="POSTGRES_TIMEZONE"
                 hide-details="auto"
-                hint="Optional session timezone, for example UTC."
+                :hint="t('persistence.timezone')"
                 persistent-hint
               />
             </v-col>
@@ -212,19 +203,19 @@ SPDX-License-Identifier: MIT
       :disabled="!externalPasswordValid"
       @click="applyPersistenceSettings()"
     >
-      Apply Persistence Settings
+      {{ t('persistence.apply') }}
     </v-btn>
     <v-alert v-if="!externalPasswordValid" type="error" variant="tonal" class="mb-6">
-      Enter the external PostgreSQL password before applying these settings.
+      {{ t('persistence.required') }}
     </v-alert>
     <v-btn class="mb-8" block color="secondary" variant="text" @click="resetToDefaults()">
-      Reset To Defaults
+      {{ t('common.reset') }}
     </v-btn>
 
     <v-card-actions class="px-0 mb-8">
-      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/runtime"
-        >Back</v-btn
-      >
+      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/runtime">{{
+        t('common.back')
+      }}</v-btn>
       <v-spacer />
       <v-btn
         variant="tonal"
@@ -233,7 +224,7 @@ SPDX-License-Identifier: MIT
         :disabled="!externalPasswordValid"
         @click="goNext"
       >
-        Next
+        {{ t('common.next') }}
       </v-btn>
     </v-card-actions>
   </v-container>
@@ -241,8 +232,11 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { localPostgresService, postgresHealthcheck } from '@/utils/localStacks';
+
+const t = useTranslations();
 
 interface DockerService {
   environment?: Record<string, string> | string[];
@@ -254,8 +248,8 @@ defineOptions({
 });
 
 useSeoMeta({
-  title: 'Persistence Backend | Eclipse BaSyx™',
-  ogTitle: 'Persistence Backend | Eclipse BaSyx™',
+  title: () => t('nav.persistence') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.persistence') + ' | Eclipse BaSyx™',
 });
 
 const DEFAULTS = {
@@ -276,10 +270,10 @@ const DEFAULTS = {
 
 const appStore = useAppStore();
 
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'Persistence Backend', to: '/get-started/behaviour/persistence' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.persistence'), to: '/get-started/behaviour/persistence' },
 ]);
 
 const dockerComposeConfigObject = computed(() => appStore.getDockerComposeConfig);

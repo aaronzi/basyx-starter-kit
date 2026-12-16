@@ -7,51 +7,48 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">AAS Web User Interface</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      Configure how the BaSyx AAS Web UI behaves at runtime.
-    </p>
+    <h1 class="mb-8 text-header">{{ t('ui.title') }}</h1>
+    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('ui.description') }}</p>
     <p class="text-normalText mt-3 mb-2 text-subtitle-1">
-      The UI reads backend endpoints from <code>basyx-infra.yml</code> and behavior flags from
-      Docker environment variables.
+      {{ t('ui.endpoints') }} <code>basyx-infra.yml</code> {{ t('ui.environment') }}
     </p>
 
     <v-divider class="mt-8 mb-8" />
-    <h2 class="text-header">What users can do</h2>
+    <h2 class="text-header">{{ t('ui.actions') }}</h2>
     <v-alert color="primary" variant="outlined" class="bg-alertCard mt-4 mb-8">
       <v-switch
         v-model="allowEditing"
         color="primary"
-        label="Allow AAS and Submodel editing"
-        hint="Enables editor actions in the Web UI; backend permissions still apply."
+        :label="t('ui.edit')"
+        :hint="t('ui.editHint')"
         persistent-hint
         @update:model-value="applyBehaviorSettings"
       />
       <v-switch
         v-model="allowUploading"
         color="primary"
-        label="Allow AAS file uploads"
-        hint="Shows upload actions when the backend accepts AAS packages."
+        :label="t('ui.upload')"
+        :hint="t('ui.uploadHint')"
         persistent-hint
         @update:model-value="applyBehaviorSettings"
       />
       <v-switch
         v-model="smViewerEditor"
         color="primary"
-        label="Show standalone Submodel Viewer and Editor"
-        hint="Controls the separate Submodel workspace in the UI."
+        :label="t('ui.viewer')"
+        :hint="t('ui.workspace')"
         persistent-hint
         @update:model-value="applyBehaviorSettings"
       />
     </v-alert>
 
-    <h2 class="text-header">Navigation and sign-in</h2>
+    <h2 class="text-header">{{ t('ui.navigation') }}</h2>
     <v-alert color="primary" variant="outlined" class="bg-alertCard mt-4 mb-8">
       <v-switch
         v-model="allowLogout"
         color="primary"
-        label="Show logout action"
-        hint="Useful when an OIDC provider is configured."
+        :label="t('ui.logout')"
+        :hint="t('ui.logoutHint')"
         persistent-hint
         @update:model-value="applyBehaviorSettings"
       />
@@ -60,40 +57,35 @@ SPDX-License-Identifier: MIT
         class="mt-6"
         variant="solo-filled"
         :items="['AASViewer', 'AASEditor']"
-        label="Start page"
-        hint="AASViewer is a good default for browsing; AASEditor opens the editing view."
+        :label="t('ui.start')"
+        :hint="t('ui.startHint')"
         persistent-hint
         @update:model-value="applyBehaviorSettings"
       />
     </v-alert>
 
     <v-expansion-panels class="mb-8">
-      <v-expansion-panel title="Expert: infrastructure endpoint management">
+      <v-expansion-panel :title="t('ui.advanced')">
         <v-expansion-panel-text>
           <p class="text-normalText mb-3">
-            Let Web UI users add, change, or remove backend endpoint definitions at runtime. Leave
-            this off when the downloaded <code>basyx-infra.yml</code> should be authoritative.
+            {{ t('ui.manage') }} <code>basyx-infra.yml</code> {{ t('ui.authoritative') }}
           </p>
           <v-switch
             v-model="endpointConfigAvailable"
             color="primary"
-            label="Allow endpoint configuration in the UI"
+            :label="t('ui.allow')"
             @update:model-value="applyBehaviorSettings"
           />
           <v-divider class="my-6" />
           <v-textarea
             v-model="trustedOriginsText"
             variant="solo-filled"
-            label="Additional trusted origins"
-            hint="One HTTP(S) origin per line, without a path, query, or fragment."
+            :label="t('ui.origins')"
+            :hint="t('ui.originHint')"
             persistent-hint
-            :rules="[trustedOriginsRule]"
+            :error-messages="trustedOriginsAreValid ? [] : t('ui.invalid')"
           />
-          <p class="text-normalText mt-3 mb-3 text-body-2">
-            Relative requests, the deployed BaSyx Web UI's origin, and configured component origins
-            are trusted automatically. Additional origins may receive the selected infrastructure's
-            credentials.
-          </p>
+          <p class="text-normalText mt-3 mb-3 text-body-2">{{ t('ui.trust') }}</p>
           <v-alert
             v-if="isTimeSeriesDataEnabled"
             color="secondary"
@@ -101,21 +93,15 @@ SPDX-License-Identifier: MIT
             class="mt-4 mb-3"
           >
             <template v-if="hasLocalInfluxDb && configuredInfluxOrigin">
-              The Starter Kit prefills <code>{{ configuredInfluxOrigin }}</code> for the local
-              InfluxDB container and updates it when the deployment hostname or port changes. The
-              container uses HTTP. If you use an HTTPS reverse proxy, replace this entry with its
-              browser-accessible origin.
+              {{ t('ui.prefill') }} <code>{{ configuredInfluxOrigin }}</code> {{ t('ui.update') }}
             </template>
             <template v-else-if="configuredInfluxOrigin">
-              The configured InfluxDB origin is <code>{{ configuredInfluxOrigin }}</code>. Add it
-              below if it is also reachable from the browser; otherwise enter the browser-accessible
-              origin above. <code>INFLUXDB_TOKEN</code> authenticates LinkedSegment requests, but
-              does not make their destination trusted.
+              {{ t('ui.configured') }} <code>{{ configuredInfluxOrigin }}</code>{{
+                t('ui.browser')
+              }}
+              <code>INFLUXDB_TOKEN</code> {{ t('ui.token') }}
             </template>
-            <template v-else>
-              Enter the browser-accessible InfluxDB origin above. It may differ from the URL that
-              Telegraf uses inside Docker.
-            </template>
+            <template v-else> {{ t('ui.external') }} </template>
           </v-alert>
           <v-btn
             v-if="configuredInfluxOrigin && (!hasLocalInfluxDb || !configuredInfluxOriginTrusted)"
@@ -125,11 +111,7 @@ SPDX-License-Identifier: MIT
             :disabled="configuredInfluxOriginTrusted || !trustedOriginsAreValid"
             @click="addConfiguredInfluxOrigin"
           >
-            {{
-              configuredInfluxOriginTrusted
-                ? 'Configured InfluxDB origin added'
-                : 'Add configured InfluxDB origin'
-            }}
+            {{ configuredInfluxOriginTrusted ? t('ui.added') : t('ui.add') }}
           </v-btn>
           <v-btn
             variant="tonal"
@@ -137,15 +119,18 @@ SPDX-License-Identifier: MIT
             :disabled="!trustedOriginsAreValid"
             @click="applyTrustedOrigins"
           >
-            Apply trusted origins
+            {{ t('ui.apply') }}
           </v-btn>
         </v-expansion-panel-text>
       </v-expansion-panel>
     </v-expansion-panels>
 
     <v-card-actions class="px-0 mb-8">
-      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/time-series"
-        >Back</v-btn
+      <v-btn
+        variant="tonal"
+        prepend-icon="mdi-arrow-left"
+        to="/get-started/behaviour/time-series"
+        >{{ t('common.back') }}</v-btn
       >
       <v-spacer />
       <v-btn
@@ -153,7 +138,7 @@ SPDX-License-Identifier: MIT
         color="primary"
         append-icon="mdi-arrow-right"
         to="/get-started/visualization/corporate-design"
-        >Next</v-btn
+        >{{ t('common.next') }}</v-btn
       >
     </v-card-actions>
   </v-container>
@@ -161,9 +146,12 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { getComposeServices } from '@/utils/optionalServices';
 import { parseTrustedOriginsText } from '@/utils/trustedOrigins';
+
+const t = useTranslations();
 
 interface BasyxConfigItem {
   id: string;
@@ -188,16 +176,16 @@ defineOptions({
 });
 
 useSeoMeta({
-  title: 'AAS User Interface | Eclipse BaSyx™',
-  ogTitle: 'AAS User Interface | Eclipse BaSyx™',
+  title: () => t('nav.ui') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.ui') + ' | Eclipse BaSyx™',
 });
 
 const appStore = useAppStore();
 
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'AAS User Interface', to: '/get-started/visualization/ui' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.ui'), to: '/get-started/visualization/ui' },
 ]);
 
 const endpointConfigAvailable = ref(false);
@@ -278,12 +266,6 @@ function syncTrustedOriginsFromInfra(): void {
   trustedOriginsText.value = Array.isArray(trustedOrigins)
     ? trustedOrigins.filter(origin => typeof origin === 'string').join('\n')
     : '';
-}
-
-function trustedOriginsRule(value: string): true | string {
-  return parseTrustedOriginsText(value) !== null
-    ? true
-    : 'Enter one HTTP(S) origin per line, without credentials, a path, query, or fragment.';
 }
 
 function applyTrustedOrigins(): void {

@@ -11,11 +11,11 @@ SPDX-License-Identifier: MIT
       <a
         href="https://eclipse.dev/basyx/"
         target="_blank"
-        title="BaSyx Website"
+        :title="t('links.website')"
         class="mr-2"
         style="width: 24px; height: 24px"
       >
-        <img src="@/assets/Icon_BaSyx.svg" width="24" height="24" alt="BaSyx Icon" />
+        <img src="@/assets/Icon_BaSyx.svg" width="24" height="24" :alt="t('links.icon')" />
       </a>
 
       <!-- Footer Links -->
@@ -24,7 +24,7 @@ SPDX-License-Identifier: MIT
         size="x-small"
         variant="plain"
         href="mailto:basyx-dev@eclipse.org"
-        aria-label="Send email to the BaSyx developers"
+        :aria-label="t('links.email')"
       />
       <v-btn
         icon="mdi-github"
@@ -32,7 +32,7 @@ SPDX-License-Identifier: MIT
         variant="plain"
         href="https://github.com/eclipse-basyx"
         target="_blank"
-        aria-label="Open BaSyx GitHub page"
+        :aria-label="t('links.github')"
       />
       <v-btn
         icon="mdi-docker"
@@ -40,7 +40,7 @@ SPDX-License-Identifier: MIT
         variant="plain"
         href="https://hub.docker.com/u/eclipsebasyx"
         target="_blank"
-        aria-label="Open BaSyx DockerHub page"
+        :aria-label="t('links.docker')"
       />
       <v-btn
         icon="mdi-book-open-variant"
@@ -48,13 +48,13 @@ SPDX-License-Identifier: MIT
         variant="plain"
         href="https://wiki.basyx.org/"
         target="_blank"
-        aria-label="Go to BaSyx documentation"
+        :aria-label="t('links.docs')"
       />
       <v-btn
         icon="mdi-cookie"
         size="x-small"
         variant="plain"
-        aria-label="Open cookie policy page"
+        :aria-label="t('links.cookies')"
         @click="cookieDialog = true"
       />
       <v-btn
@@ -62,19 +62,19 @@ SPDX-License-Identifier: MIT
         size="x-small"
         variant="plain"
         to="/impressum"
-        aria-label="Open imprint page"
+        :aria-label="t('links.imprint')"
       />
       <v-btn
         icon="mdi-shield-account-outline"
         size="x-small"
         variant="plain"
         to="/datenschutz"
-        aria-label="Open privacy policy page"
+        :aria-label="t('links.privacy')"
       />
     </div>
 
     <div
-      v-if="mdAndUp"
+      v-if="width >= 1200"
       class="text-caption text-disabled text-footerText"
       style="position: absolute; left: 50%; transform: translateX(-50%)"
     >
@@ -87,12 +87,16 @@ SPDX-License-Identifier: MIT
         rel="noopener noreferrer"
         target="_blank"
       >
-        MIT License
+        {{ t('links.license') }}
       </a>
       <span class="mx-1">·</span>
-      <NuxtLink class="text-decoration-none on-surface" to="/impressum">Impressum</NuxtLink>
+      <NuxtLink class="text-decoration-none on-surface" to="/impressum">{{
+        t('links.imprintTitle')
+      }}</NuxtLink>
       <span class="mx-1">·</span>
-      <NuxtLink class="text-decoration-none on-surface" to="/datenschutz">Datenschutz</NuxtLink>
+      <NuxtLink class="text-decoration-none on-surface" to="/datenschutz">{{
+        t('links.privacyTitle')
+      }}</NuxtLink>
     </div>
 
     <div v-if="mdAndUp" style="position: absolute; right: 16px; display: flex; align-items: center">
@@ -109,14 +113,14 @@ SPDX-License-Identifier: MIT
           src="@/assets/Logo_IESE_Dark.svg"
           width="87.67"
           height="25"
-          alt="Fraunhofer IESE Logo"
+          :alt="t('links.ieseLogo')"
         />
         <img
           v-else
           src="@/assets/Logo_IESE_Light.svg"
           width="87.67"
           height="25"
-          alt="HTW Berlin Logo"
+          :alt="t('links.ieseLogo')"
         />
       </a>
       <!-- HTW Logo -->
@@ -131,14 +135,14 @@ SPDX-License-Identifier: MIT
           src="@/assets/Logo_HTW_Dark.svg"
           width="130"
           height="16.36"
-          alt="HTW Berlin Logo"
+          :alt="t('links.htwLogo')"
         />
         <img
           v-else
           src="@/assets/Logo_HTW_Light.svg"
           width="130"
           height="16.36"
-          alt="HTW Berlin Logo"
+          :alt="t('links.htwLogo')"
         />
       </a>
     </div>
@@ -146,38 +150,46 @@ SPDX-License-Identifier: MIT
   <!-- Cookie Dialog -->
   <v-dialog v-model="cookieDialog" width="640px" height="auto">
     <v-card>
-      <v-card-title>
+      <v-card-title class="text-wrap text-break">
         <v-row align="center">
           <v-col>
-            <span class="text-header">Cookie Policy</span>
+            <span class="text-header">{{ t('consent.policy') }}</span>
           </v-col>
-          <v-spacer />
           <v-col cols="auto">
-            <v-btn icon="mdi-close" variant="plain" @click="cookieDialog = false" />
+            <v-btn
+              icon="mdi-close"
+              :aria-label="t('common.close')"
+              variant="plain"
+              @click="cookieDialog = false"
+            />
           </v-col>
         </v-row>
       </v-card-title>
       <v-divider />
       <v-card-text>
-        <div class="text-normalText">
-          We collect anonymous analytics data to improve our service.
-        </div>
-        <div class="text-normalText">You can always change or withdraw your consent later.</div>
+        <div class="text-normalText">{{ t('consent.analytics') }}</div>
+        <div class="text-normalText">{{ t('consent.change') }}</div>
         <v-divider class="mt-3 mb-2" />
         <v-row align="center" class="my-0">
-          <v-col>
+          <v-col cols="12" sm="6">
             <v-switch
               v-model="consent"
               hide-details
               class="mr-2"
               :label="
-                'Cookies: ' + (indeterminate ? 'not set' : currentConsent ? 'accepted' : 'denied')
+                indeterminate
+                  ? t('consent.unset')
+                  : currentConsent
+                    ? t('consent.accepted')
+                    : t('consent.denied')
               "
               :indeterminate="indeterminate"
             />
           </v-col>
-          <v-col>
-            <v-btn variant="tonal" @click="updateConsent()">Update Consent</v-btn>
+          <v-col cols="12" sm="6">
+            <v-btn class="px-2 px-sm-4" variant="tonal" @click="updateConsent()">{{
+              t('consent.update')
+            }}</v-btn>
           </v-col>
         </v-row>
       </v-card-text>
@@ -188,13 +200,16 @@ SPDX-License-Identifier: MIT
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
 import { useDisplay, useTheme } from 'vuetify';
+import { useTranslations } from '@/i18n/language';
+
+const t = useTranslations();
 
 defineOptions({
   name: 'AppFooter',
 });
 
 const theme = useTheme();
-const { mdAndUp } = useDisplay();
+const { mdAndUp, width } = useDisplay();
 
 const cookieDialog = ref(false);
 const currentConsent = ref(false);

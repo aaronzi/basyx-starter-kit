@@ -17,7 +17,7 @@ SPDX-License-Identifier: MIT
               prepend-icon="mdi-menu"
               @click="mobileNavOpen = true"
             >
-              Navigation
+              {{ t('nav.navigation') }}
             </v-btn>
           </v-col>
           <v-col cols="12" sm="6" class="pa-0">
@@ -28,7 +28,7 @@ SPDX-License-Identifier: MIT
               prepend-icon="mdi-file-tree"
               @click="mobileOutputOpen = true"
             >
-              Components
+              {{ t('nav.components') }}
             </v-btn>
           </v-col>
         </v-row>
@@ -77,7 +77,10 @@ SPDX-License-Identifier: MIT
 <script setup lang="ts">
 import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
+
+const t = useTranslations();
 
 defineOptions({
   name: 'GetStarted',
@@ -99,8 +102,8 @@ watch(
 );
 
 useSeoMeta({
-  title: 'Get Started | Eclipse BaSyx™',
-  ogTitle: 'Get Started | Eclipse BaSyx™',
+  title: () => t('nav.getStarted') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.getStarted') + ' | Eclipse BaSyx™',
   description:
     'Start a new project with BaSyx. Access detailed documentation or use the BaSyx Starter Kit to easily configure your own BaSyx setup.',
   ogDescription:
@@ -118,6 +121,11 @@ useSeoMeta({
 .get-started-page-content {
   width: 100%;
   margin-left: 0;
+}
+
+.get-started-page-content :deep(.v-breadcrumbs) {
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .get-started-desktop-nav,

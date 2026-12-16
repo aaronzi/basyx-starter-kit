@@ -9,6 +9,7 @@ version = 1
 path = [
   ".prettierrc",
   "package.json",
+  "i18n/locales/*.json",
   "tsconfig.json",
   "server/tsconfig.json",
   "pnpm-lock.yaml",

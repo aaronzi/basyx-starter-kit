@@ -7,30 +7,24 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">Application</h1>
+    <h1 class="mb-8 text-header">{{ t('nav.application') }}</h1>
     <v-alert color="alertCard">
       <v-row align="center">
         <v-col cols="auto" class="pr-0">
           <v-icon color="subheader">mdi-alert-circle-outline</v-icon>
         </v-col>
         <v-col>
-          <div class="font-weight-medium text-header">
-            AAS Environment bundles all standardized AAS Components
-          </div>
+          <div class="font-weight-medium text-header">{{ t('application.bundle') }}</div>
         </v-col>
       </v-row>
       <p class="text-subheader font-weight-medium ms-0 ms-sm-12 mt-2">
-        In BaSyx Go, the AAS Environment includes AAS Discovery, AAS Registry, Submodel Registry,
-        AAS Repository, Submodel Repository, and Concept Description Repository on one service.
+        {{ t('application.description') }}
       </p>
     </v-alert>
 
     <v-divider class="mt-12 mb-8" />
-    <h2 class="text-header">External Access</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      Configure the public AAS Environment endpoint used by browsers and generated UI infrastructure
-      files.
-    </p>
+    <h2 class="text-header">{{ t('application.external') }}</h2>
+    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('application.endpoint') }}</p>
 
     <v-row class="mt-4 mb-8" density="compact">
       <v-col cols="12" sm="4" md="4">
@@ -38,7 +32,7 @@ SPDX-License-Identifier: MIT
           v-model="externalUrlProtocol"
           variant="solo-filled"
           :items="externalUrlProtocolItems"
-          label="Protocol"
+          :label="t('application.protocol')"
           hide-details="auto"
         />
       </v-col>
@@ -46,10 +40,10 @@ SPDX-License-Identifier: MIT
         <v-text-field
           v-model="externalUrlHostInput"
           variant="solo-filled"
-          label="Host or IP"
+          :label="t('application.host')"
           prepend-inner-icon="mdi-web"
           hide-details="auto"
-          hint="Reachable by browsers opening the AAS Web UI."
+          :hint="t('application.reachable')"
           persistent-hint
         />
       </v-col>
@@ -57,13 +51,13 @@ SPDX-License-Identifier: MIT
         <v-number-input
           v-model="externalUrlPortInput"
           variant="solo-filled"
-          label="AAS Environment Port"
+          :label="t('application.port')"
           :disabled="!externalUrlUsesPort"
           :min="1"
           :max="65535"
           :step="1"
           hide-details="auto"
-          hint="Synced with the AAS Environment Docker port."
+          :hint="t('application.portHint')"
           persistent-hint
         />
       </v-col>
@@ -71,7 +65,7 @@ SPDX-License-Identifier: MIT
         <v-checkbox
           v-model="externalUrlUsesPort"
           color="primary"
-          label="Include explicit port"
+          :label="t('application.explicitPort')"
           hide-details
         />
       </v-col>
@@ -79,11 +73,11 @@ SPDX-License-Identifier: MIT
         <v-text-field
           v-model="externalUrlContextPathInput"
           variant="solo-filled"
-          label="AAS Context Path"
+          :label="t('application.path')"
           prepend-inner-icon="mdi-folder-network-outline"
           clearable
           hide-details="auto"
-          hint="Optional SERVER_CONTEXTPATH, for example /api/aas."
+          :hint="t('application.pathHint')"
           persistent-hint
         />
       </v-col>
@@ -95,14 +89,14 @@ SPDX-License-Identifier: MIT
           <v-icon color="subheader">mdi-link-variant</v-icon>
         </v-col>
         <v-col>
-          <div class="font-weight-medium text-header">Effective Result</div>
+          <div class="font-weight-medium text-header">{{ t('application.result') }}</div>
         </v-col>
       </v-row>
       <div class="ms-0 mt-2">
         <div
           class="d-flex flex-wrap align-start overflow-x-auto mt-5"
           style="padding: 4px 0 2px"
-          aria-label="AAS Shells API URL preview"
+          :aria-label="t('application.preview')"
           data-test="external-url-preview"
         >
           <span
@@ -203,29 +197,20 @@ SPDX-License-Identifier: MIT
     </v-alert>
 
     <v-divider class="mt-12 mb-8" />
-    <h2 class="text-header">Integration Options</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      Repository-to-registry integration and registry-to-discovery integration are enabled by
-      default. You can opt out below.
-    </p>
+    <h2 class="text-header">{{ t('application.integration') }}</h2>
+    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('application.defaults') }}</p>
 
     <v-row class="mt-4 mb-2" density="compact">
       <v-col cols="12" md="6">
         <v-alert color="primary" variant="tonal" class="h-100">
-          <div class="font-weight-medium text-header mb-2">Registry Integration</div>
-          <p class="text-subheader mb-0">
-            Automatically creates and updates AAS and Submodel descriptors in the registries when
-            data is written to repositories.
-          </p>
+          <div class="font-weight-medium text-header mb-2">{{ t('application.registry') }}</div>
+          <p class="text-subheader mb-0">{{ t('application.registryHint') }}</p>
         </v-alert>
       </v-col>
       <v-col cols="12" md="6">
         <v-alert color="primary" variant="tonal" class="h-100">
-          <div class="font-weight-medium text-header mb-2">Discovery Integration</div>
-          <p class="text-subheader mb-0">
-            Automatically publishes shell-to-asset links to Discovery whenever shell descriptors are
-            registered in the AAS Registry.
-          </p>
+          <div class="font-weight-medium text-header mb-2">{{ t('application.discovery') }}</div>
+          <p class="text-subheader mb-0">{{ t('application.discoveryHint') }}</p>
         </v-alert>
       </v-col>
     </v-row>
@@ -234,35 +219,36 @@ SPDX-License-Identifier: MIT
       <v-switch
         v-model="registryIntegration"
         color="primary"
-        label="Enable Registry Integration"
+        :label="t('application.enableRegistry')"
         hide-details
       />
       <p class="text-subheader ml-2 mb-4">
-        Controls <v-kbd>GENERAL_AASREGISTRYINTEGRATION</v-kbd> and
-        <v-kbd>GENERAL_SUBMODELREGISTRYINTEGRATION</v-kbd>.
+        {{ t('application.controls') }} <v-kbd>GENERAL_AASREGISTRYINTEGRATION</v-kbd>
+        {{ t('common.and') }} <v-kbd>GENERAL_SUBMODELREGISTRYINTEGRATION</v-kbd>.
       </p>
       <v-switch
         v-model="discoveryIntegration"
         color="primary"
-        label="Enable Discovery Integration"
+        :label="t('application.enableDiscovery')"
         hide-details
       />
       <p class="text-subheader ml-2 mb-0">
-        Controls <v-kbd>GENERAL_DISCOVERYINTEGRATION</v-kbd> in the AAS Environment.
+        {{ t('application.controls') }} <v-kbd>GENERAL_DISCOVERYINTEGRATION</v-kbd>
+        {{ t('application.inEnvironment') }}
       </p>
     </v-alert>
 
     <v-card-actions class="px-0 mb-8">
-      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/introduction"
-        >Back</v-btn
-      >
+      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/introduction">{{
+        t('common.back')
+      }}</v-btn>
       <v-spacer />
       <v-btn
         variant="tonal"
         color="primary"
         append-icon="mdi-arrow-right"
         to="/get-started/behaviour/runtime"
-        >Next</v-btn
+        >{{ t('common.next') }}</v-btn
       >
     </v-card-actions>
   </v-container>
@@ -270,6 +256,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import {
   buildExternalBaseUrl,
@@ -279,21 +266,23 @@ import {
   parseExternalBaseUrl,
 } from '@/utils/externalUrls';
 
+const t = useTranslations();
+
 defineOptions({
   name: 'Application',
 });
 
 useSeoMeta({
-  title: 'Application | Eclipse BaSyx™',
-  ogTitle: 'Application | Eclipse BaSyx™',
+  title: () => t('nav.application') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.application') + ' | Eclipse BaSyx™',
 });
 
 const appStore = useAppStore();
 
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'Application', to: '/get-started/application' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.application'), to: '/get-started/application' },
 ]);
 
 const registryIntegration = computed({
@@ -359,12 +348,12 @@ const externalUrlPreviewParts = computed<ExternalUrlPreviewPart[]>(() => {
   const previewParts: ExternalUrlPreviewPart[] = [
     {
       id: 'protocol',
-      label: 'scheme',
+      label: t('application.scheme'),
       value: `${parts.protocol}://`,
     },
     {
       id: 'host',
-      label: 'host',
+      label: t('application.hostLabel'),
       value: parts.host,
     },
   ];
@@ -372,7 +361,7 @@ const externalUrlPreviewParts = computed<ExternalUrlPreviewPart[]>(() => {
   if (parts.port) {
     previewParts.push({
       id: 'port',
-      label: 'port',
+      label: t('application.portLabel'),
       value: `:${parts.port}`,
     });
   }
@@ -380,14 +369,14 @@ const externalUrlPreviewParts = computed<ExternalUrlPreviewPart[]>(() => {
   if (parts.contextPath) {
     previewParts.push({
       id: 'context-path',
-      label: 'context path',
+      label: t('application.context'),
       value: parts.contextPath,
     });
   }
 
   previewParts.push({
     id: 'shells',
-    label: 'API endpoint',
+    label: t('application.api'),
     value: '/shells',
   });
 

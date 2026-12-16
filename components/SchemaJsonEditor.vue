@@ -16,9 +16,9 @@ SPDX-License-Identifier: MIT
         borderColor: error ? 'rgb(var(--v-theme-error))' : undefined,
       }"
     />
-    <v-progress-linear v-if="loading" :aria-label="`Loading ${label}`" indeterminate />
+    <v-progress-linear v-if="loading" :aria-label="t('editor.loading', label)" indeterminate />
     <v-alert v-if="loadError" class="mt-2" type="error" variant="tonal" role="alert">
-      {{ loadError }}
+      {{ t('editor.jsonError', loadError) }}
     </v-alert>
   </div>
 </template>
@@ -29,6 +29,9 @@ import type * as MonacoRuntime from '@/utils/monacoRuntime';
 import type { editor, IDisposable } from 'monaco-editor';
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useTheme } from 'vuetify';
+import { useTranslations } from '@/i18n/language';
+
+const t = useTranslations();
 
 const props = withDefaults(
   defineProps<{
@@ -97,8 +100,7 @@ onMounted(async () => {
     });
   } catch (error) {
     disposeEditor();
-    if (!unmounted)
-      loadError.value = `Unable to load the JSON editor: ${error instanceof Error ? error.message : String(error)}`;
+    if (!unmounted) loadError.value = error instanceof Error ? error.message : String(error);
   } finally {
     if (!unmounted) loading.value = false;
   }

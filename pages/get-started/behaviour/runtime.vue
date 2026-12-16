@@ -7,23 +7,18 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">BaSyx Go Runtime</h1>
+    <h1 class="mb-8 text-header">{{ t('runtime.title') }}</h1>
     <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      Configure HTTP behavior, model verification, CORS, and resource limits for the BaSyx Go AAS
-      Environment. The selected values are rendered as environment variables in
-      <code>docker-compose.yml</code>.
+      {{ t('runtime.description') }} <code>docker-compose.yml</code>.
     </p>
 
     <v-alert color="alertCard" class="mb-8">
-      <div class="font-weight-medium text-header">Safe starting point</div>
-      <p class="text-subheader font-weight-medium mt-2 mb-0">
-        Timeouts and limits follow the BaSyx Go defaults. CORS follows the official local minimal
-        example so the generated Web UI can connect. Restrict CORS before exposing the setup.
-      </p>
+      <div class="font-weight-medium text-header">{{ t('runtime.safe') }}</div>
+      <p class="text-subheader font-weight-medium mt-2 mb-0">{{ t('runtime.defaults') }}</p>
     </v-alert>
 
     <v-expansion-panels class="setup-config-panels mb-8" multiple :model-value="[0]">
-      <v-expansion-panel title="HTTP server and verification">
+      <v-expansion-panel :title="t('runtime.http')">
         <v-expansion-panel-text>
           <v-row density="compact" class="runtime-field-row">
             <v-col cols="12" md="6">
@@ -32,26 +27,23 @@ SPDX-License-Identifier: MIT
                 :items="verificationModes"
                 label="SERVER_STRICTVERIFICATION"
                 variant="solo-filled"
-                hint="permissive validates when possible; strict rejects unverifiable models."
+                :hint="t('runtime.verification')"
                 persistent-hint
               >
-                <template #append-inner
-                  ><HelpTooltip
-                    text="Permissive accepts models that cannot be fully verified; strict rejects them. Use strict after checking your AAS data."
-                /></template>
+                <template #append-inner><HelpTooltip :text="t('runtime.strict')" /></template>
               </v-select>
             </v-col>
             <v-col cols="12" md="6" class="runtime-field-stack">
               <v-switch
                 v-model="verificationEndpointAvailable"
                 color="primary"
-                label="Expose verification endpoint"
+                :label="t('runtime.endpoint')"
                 hide-details
               />
               <v-switch
                 v-model="cacheEnabled"
                 color="primary"
-                label="Enable response cache"
+                :label="t('runtime.cache')"
                 hide-details
               />
             </v-col>
@@ -59,7 +51,7 @@ SPDX-License-Identifier: MIT
         </v-expansion-panel-text>
       </v-expansion-panel>
 
-      <v-expansion-panel title="Advanced HTTP timeouts">
+      <v-expansion-panel :title="t('runtime.timeouts')">
         <v-expansion-panel-text>
           <v-row density="compact" class="runtime-field-row">
             <v-col
@@ -90,13 +82,10 @@ SPDX-License-Identifier: MIT
                 v-model="corsOrigins"
                 label="CORS_ALLOWEDORIGINS"
                 variant="solo-filled"
-                hint="Comma-separated origins. Use * only for local or intentionally public setups."
+                :hint="t('runtime.origins')"
                 persistent-hint
               >
-                <template #append-inner
-                  ><HelpTooltip
-                    text="Set exact browser origins in production. Wildcard origins are only suitable for local or deliberately public setups."
-                /></template>
+                <template #append-inner><HelpTooltip :text="t('runtime.corsHint')" /></template>
               </v-text-field>
             </v-col>
             <v-col cols="12" md="6">
@@ -104,7 +93,7 @@ SPDX-License-Identifier: MIT
                 v-model="corsMethods"
                 label="CORS_ALLOWEDMETHODS"
                 variant="solo-filled"
-                hint="Comma-separated HTTP methods."
+                :hint="t('runtime.methods')"
                 persistent-hint
               />
             </v-col>
@@ -113,7 +102,7 @@ SPDX-License-Identifier: MIT
                 v-model="corsHeaders"
                 label="CORS_ALLOWEDHEADERS"
                 variant="solo-filled"
-                hint="Comma-separated headers."
+                :hint="t('runtime.headers')"
                 persistent-hint
               />
             </v-col>
@@ -121,7 +110,7 @@ SPDX-License-Identifier: MIT
               <v-switch
                 v-model="corsAllowCredentials"
                 color="primary"
-                label="Allow credentials in cross-origin requests"
+                :label="t('runtime.credentials')"
                 hide-details
               />
             </v-col>
@@ -129,38 +118,38 @@ SPDX-License-Identifier: MIT
         </v-expansion-panel-text>
       </v-expansion-panel>
 
-      <v-expansion-panel title="Model and upload limits">
+      <v-expansion-panel :title="t('runtime.limits')">
         <v-expansion-panel-text>
           <v-row density="compact" class="runtime-field-row runtime-limits-row">
             <v-col cols="12" md="6" class="runtime-field-stack runtime-limit-main">
               <v-switch
                 v-model="enableImplicitCasts"
                 color="primary"
-                label="Enable implicit value casts"
+                :label="t('runtime.casts')"
                 hide-details
               />
               <v-switch
                 v-model="enableDescriptorDebug"
                 color="primary"
-                label="Enable descriptor query diagnostics"
+                :label="t('runtime.diagnostics')"
                 hide-details
               />
               <v-switch
                 v-model="enableCustomHeaderInjection"
                 color="primary"
-                label="Enable custom middleware header injection"
+                :label="t('runtime.middleware')"
                 hide-details
               />
               <v-switch
                 v-model="singularSupplementalSemanticId"
                 color="primary"
-                label="Use singular supplementalSemanticId"
+                :label="t('runtime.singular')"
                 hide-details
               />
               <v-switch
                 v-model="trustProxyHeaders"
                 color="primary"
-                label="Trust forwarded proxy headers"
+                :label="t('runtime.proxy')"
                 hide-details
               />
               <v-text-field
@@ -168,61 +157,61 @@ SPDX-License-Identifier: MIT
                 v-model="trustedProxyCidrs"
                 label="GENERAL_TRUSTEDPROXYCIDRS"
                 variant="solo-filled"
-                hint="Comma-separated CIDRs whose forwarded headers may be trusted."
+                :hint="t('runtime.cidrs')"
                 persistent-hint
               />
             </v-col>
             <v-col cols="12" md="6" class="runtime-field-stack runtime-limit-main">
               <v-number-input
                 v-model="bulkBatchLimit"
-                label="Bulk batch limit"
+                :label="t('runtime.batch')"
                 :min="1"
                 variant="solo-filled"
                 control-variant="stacked"
-                hint="Rows per generated bulk SQL statement."
+                :hint="t('runtime.rows')"
                 persistent-hint
               />
               <v-number-input
                 v-model="paginationDefaultLimit"
-                label="Default page size"
+                :label="t('runtime.pageSize')"
                 :min="1"
                 variant="solo-filled"
                 control-variant="stacked"
-                hint="Page size when a request omits limit (SERVER_PAGINATION_DEFAULT_LIMIT)."
+                :hint="t('runtime.pageHint')"
                 persistent-hint
               />
               <v-number-input
                 v-model="paginationMaxLimit"
-                label="Maximum page size"
+                :label="t('runtime.maxPage')"
                 :min="1"
                 variant="solo-filled"
                 control-variant="stacked"
-                hint="Larger limits are rejected with HTTP 400, including the Event Feed (SERVER_PAGINATION_MAX_LIMIT)."
+                :hint="t('runtime.maxPageHint')"
                 persistent-hint
               />
               <v-number-input
                 v-model="uploadMaxMiB"
-                label="Maximum upload size (MiB)"
+                :label="t('runtime.upload')"
                 :min="1"
                 variant="solo-filled"
                 control-variant="stacked"
-                hint="Saved to Compose as bytes."
+                :hint="t('runtime.bytes')"
                 persistent-hint
               />
               <v-number-input
                 v-model="delegatedResponseMaxMiB"
-                label="Delegated operation response limit (MiB)"
+                :label="t('runtime.response')"
                 :min="1"
                 variant="solo-filled"
                 control-variant="stacked"
-                hint="Limits JSON returned by delegated Submodel operations. Larger values use more memory."
+                :hint="t('runtime.responseHint')"
                 persistent-hint
               />
             </v-col>
             <v-col cols="12" md="6">
               <v-number-input
                 v-model="aasxMaxPartCount"
-                label="AASX part count limit"
+                :label="t('runtime.parts')"
                 :min="1"
                 variant="solo-filled"
                 control-variant="stacked"
@@ -232,18 +221,18 @@ SPDX-License-Identifier: MIT
             <v-col cols="12" md="6">
               <v-number-input
                 v-model="aasxMaxTotalMiB"
-                label="Expanded AASX limit (MiB)"
+                :label="t('runtime.expanded')"
                 :min="1"
                 variant="solo-filled"
                 control-variant="stacked"
-                hint="Must be at least as large as the configured per-part limit."
+                :hint="t('runtime.minExpanded')"
                 persistent-hint
               />
             </v-col>
             <v-col cols="12" md="4" class="runtime-limit-small">
               <v-number-input
                 v-model="aasxMetadataMiB"
-                label="OPC metadata limit (MiB)"
+                :label="t('runtime.metadata')"
                 :min="1"
                 variant="solo-filled"
                 control-variant="stacked"
@@ -253,7 +242,7 @@ SPDX-License-Identifier: MIT
             <v-col cols="12" md="4" class="runtime-limit-small">
               <v-number-input
                 v-model="aasxPartMiB"
-                label="Expanded part limit (MiB)"
+                :label="t('runtime.part')"
                 :min="1"
                 variant="solo-filled"
                 control-variant="stacked"
@@ -263,7 +252,7 @@ SPDX-License-Identifier: MIT
             <v-col cols="12" md="4" class="runtime-limit-small">
               <v-number-input
                 v-model="aasxThumbnailMiB"
-                label="Thumbnail limit (MiB)"
+                :label="t('runtime.thumbnail')"
                 :min="1"
                 variant="solo-filled"
                 control-variant="stacked"
@@ -276,22 +265,20 @@ SPDX-License-Identifier: MIT
 
       <v-expansion-panel>
         <v-expansion-panel-title>
-          MCP endpoint
-          <v-chip class="ml-2" size="x-small" color="warning" variant="tonal">Experimental</v-chip>
+          {{ t('runtime.mcp') }}
+          <v-chip class="ml-2" size="x-small" color="warning" variant="tonal">{{
+            t('runtime.experimental')
+          }}</v-chip>
         </v-expansion-panel-title>
         <v-expansion-panel-text>
-          <p class="text-normalText mb-4">
-            Serve a Model Context Protocol endpoint next to the REST API so that MCP clients such as
-            Claude Code or Codex can read and change shells, submodels and submodel elements. Tool
-            calls use the REST API with the caller's token, so access control applies as usual.
-          </p>
+          <p class="text-normalText mb-4">{{ t('runtime.mcpHint') }}</p>
           <v-row density="compact" class="runtime-field-row">
             <v-col cols="12" md="6">
               <v-switch
                 v-model="mcpEnabled"
                 color="primary"
-                label="Enable MCP endpoint"
-                hint="Requires BaSyx Go 1.1.3 or newer (MCP_ENABLED)."
+                :label="t('runtime.enableMcp')"
+                :hint="t('runtime.version')"
                 persistent-hint
               />
             </v-col>
@@ -299,61 +286,62 @@ SPDX-License-Identifier: MIT
               <v-switch
                 v-model="mcpWritesEnabled"
                 color="primary"
-                label="Offer MCP write tools"
+                :label="t('runtime.writes')"
                 :disabled="!mcpEnabled"
-                hint="Lets clients create, change and delete data (MCP_WRITESENABLED)."
+                :hint="t('runtime.writesHint')"
                 persistent-hint
               />
             </v-col>
           </v-row>
           <template v-if="mcpEnabled">
             <p class="text-normalText mt-4 mb-2">
-              Endpoint: <code>{{ mcpUrl }}</code>
+              {{ t('runtime.endpointLabel') }} <code>{{ mcpUrl }}</code>
             </p>
             <div v-for="item in mcpCommands" :key="item.client" class="mb-2">
               <span class="text-caption text-medium-emphasis">{{ item.client }}</span>
               <code class="d-block mcp-command">{{ item.command }}</code>
             </div>
             <v-alert type="info" variant="tonal" density="compact" class="mt-4">
-              With access control and the local Keycloak, Keycloak serves HTTPS on
-              keycloak.localhost (port 8443 unless changed under Container Config) with a generated
-              certificate, because MCP clients only sign in over HTTPS. The Web UI then signs in
-              there as well. Without access control, the endpoint has no authentication; do not
-              expose it.
+              {{ t('runtime.security') }}
             </v-alert>
           </template>
         </v-expansion-panel-text>
       </v-expansion-panel>
     </v-expansion-panels>
 
-    <v-btn class="mb-2" block variant="tonal" @click="applySettings">Apply Runtime Settings</v-btn>
+    <v-btn class="mb-2" block variant="tonal" @click="applySettings">{{
+      t('runtime.apply')
+    }}</v-btn>
     <v-btn class="mb-8" block color="secondary" variant="text" @click="resetToDefaults">
-      Reset To Defaults
+      {{ t('common.reset') }}
     </v-btn>
 
     <v-card-actions class="px-0 mb-8">
-      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/application"
-        >Back</v-btn
-      >
+      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/application">{{
+        t('common.back')
+      }}</v-btn>
       <v-spacer />
-      <v-btn variant="tonal" color="primary" append-icon="mdi-arrow-right" @click="goNext"
-        >Next</v-btn
-      >
+      <v-btn variant="tonal" color="primary" append-icon="mdi-arrow-right" @click="goNext">{{
+        t('common.next')
+      }}</v-btn>
     </v-card-actions>
   </v-container>
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { envBoolean, envNumber, readServiceEnvironment } from '@/utils/dockerEnvironment';
 import { mcpClientCommands, readMcpSettings } from '@/utils/mcp';
 
+const t = useTranslations();
+
 defineOptions({ name: 'RuntimeConfiguration' });
 
 useSeoMeta({
-  title: 'BaSyx Go Runtime | Eclipse BaSyx™',
-  ogTitle: 'BaSyx Go Runtime | Eclipse BaSyx™',
+  title: () => t('runtime.title') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('runtime.title') + ' | Eclipse BaSyx™',
 });
 
 const MIB = 1024 * 1024;
@@ -392,10 +380,10 @@ const DEFAULTS = {
 
 const appStore = useAppStore();
 const compose = computed(() => appStore.getDockerComposeConfig?.value);
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'BaSyx Go Runtime', to: '/get-started/behaviour/runtime' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('runtime.title'), to: '/get-started/behaviour/runtime' },
 ]);
 const verificationModes = ['off', 'permissive', 'strict'];
 
@@ -432,25 +420,25 @@ const mcpWritesEnabled = ref(DEFAULTS.mcpWritesEnabled);
 const mcpUrl = computed(() => readMcpSettings(readServiceEnvironment(compose.value), {}).url);
 const mcpCommands = computed(() => mcpClientCommands(mcpUrl.value));
 
-const timeoutFields = [
+const timeoutFields = computed(() => [
   {
     key: 'SERVER_READ_HEADER_TIMEOUT_SECONDS',
     model: readHeaderTimeout,
-    hint: 'Header read timeout.',
+    hint: t('runtime.header'),
   },
   {
     key: 'SERVER_READ_TIMEOUT_SECONDS',
     model: readTimeout,
-    hint: 'Complete request read timeout.',
+    hint: t('runtime.read'),
   },
-  { key: 'SERVER_WRITE_TIMEOUT_SECONDS', model: writeTimeout, hint: 'Response write timeout.' },
-  { key: 'SERVER_IDLE_TIMEOUT_SECONDS', model: idleTimeout, hint: 'Keep-alive idle timeout.' },
+  { key: 'SERVER_WRITE_TIMEOUT_SECONDS', model: writeTimeout, hint: t('runtime.write') },
+  { key: 'SERVER_IDLE_TIMEOUT_SECONDS', model: idleTimeout, hint: t('runtime.idle') },
   {
     key: 'SERVER_SHUTDOWN_TIMEOUT_SECONDS',
     model: shutdownTimeout,
-    hint: 'Graceful shutdown timeout.',
+    hint: t('runtime.shutdown'),
   },
-];
+]);
 
 function syncFromCompose(): void {
   const env = readServiceEnvironment(compose.value);

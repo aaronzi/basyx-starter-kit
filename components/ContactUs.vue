@@ -10,24 +10,22 @@ SPDX-License-Identifier: MIT
       <v-card border class="d-flex flex-column h-100">
         <template #text>
           <div class="text-h6 d-flex align-center text-success">
-            Get Commercial Support
+            {{ t('contact.support') }}
             <v-chip
               class="text-none ms-3"
               size="x-small"
               variant="outlined"
               prepend-icon="mdi-face-agent"
             >
-              <span class="text-medium-emphasis">Help</span>
+              <span class="text-medium-emphasis">{{ t('contact.help') }}</span>
             </v-chip>
           </div>
 
           <div class="mt-4">
-            <p class="text-caption text-medium-emphasis mb-2">
-              Need help with your own project using Ecipse BaSyx and the Asset Administration Shell?
-            </p>
+            <p class="text-caption text-medium-emphasis mb-2">{{ t('contact.supportQuestion') }}</p>
 
             <strong class="text-body-2 d-inline-block">
-              Our team of experts is here to help you advance your project to the next level!
+              {{ t('contact.supportDescription') }}
             </strong>
           </div>
         </template>
@@ -37,7 +35,7 @@ SPDX-License-Identifier: MIT
             class="text-none ms-2 text-buttonText ma-2"
             color="success"
             rounded="lg"
-            text="Contact us!"
+            :text="t('contact.contact')"
             variant="flat"
             :href="mailtoSupport"
           />
@@ -48,25 +46,24 @@ SPDX-License-Identifier: MIT
       <v-card border class="d-flex flex-column h-100">
         <template #text>
           <div class="text-h6 d-flex align-center text-primary">
-            Research Collaboration
+            {{ t('contact.research') }}
             <v-chip
               class="text-none ms-3"
               size="x-small"
               variant="outlined"
               prepend-icon="mdi-school"
             >
-              <span class="text-medium-emphasis">Open</span>
+              <span class="text-medium-emphasis">{{ t('contact.open') }}</span>
             </v-chip>
           </div>
 
           <div class="mt-4">
             <p class="text-caption text-medium-emphasis mb-2">
-              Exploring AAS, Digital Twins, or Dataspaces?
+              {{ t('contact.researchQuestion') }}
             </p>
 
             <strong class="text-body-2 d-inline-block">
-              Our researchers can enhance your project with cutting-edge insights and hands-on
-              expertise. Let's partner to make your research a success!
+              {{ t('contact.researchDescription') }}
             </strong>
           </div>
         </template>
@@ -76,7 +73,7 @@ SPDX-License-Identifier: MIT
             class="text-none ms-2 text-buttonText ma-2"
             color="primary"
             rounded="lg"
-            text="Connect with us!"
+            :text="t('contact.connect')"
             variant="flat"
             :href="mailtoResearch"
           />
@@ -88,6 +85,9 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { ref } from 'vue';
+import { useTranslations } from '@/i18n/language';
+
+const t = useTranslations();
 
 const mailtoSupport = ref(
   `mailto:anfrage@iese.fraunhofer.de,frank.schnicke@iese.fraunhofer.de` +

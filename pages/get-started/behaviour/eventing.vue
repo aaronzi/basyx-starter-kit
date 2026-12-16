@@ -7,34 +7,28 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">Eventing</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
-      BaSyx Go can expose recent changes through a REST event feed or publish CloudEvents through
-      MQTT, Kafka, or AMQP 1.0. Broker delivery uses a PostgreSQL outbox and is at least once.
-    </p>
+    <h1 class="mb-8 text-header">{{ t('nav.eventing') }}</h1>
+    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('eventing.description') }}</p>
 
-    <v-alert type="warning" variant="tonal" class="mb-8">
-      Broker eventing is experimental. The broker destination must exist before the AAS Environment
-      starts, and consumers must deduplicate events by CloudEvent ID.
-    </v-alert>
+    <v-alert type="warning" variant="tonal" class="mb-8"> {{ t('eventing.warning') }} </v-alert>
 
     <v-divider class="mb-8" />
-    <h2 class="text-header">REST Event Feed</h2>
+    <h2 class="text-header">{{ t('eventing.feed') }}</h2>
     <v-switch
       v-model="feedEnabled"
       color="primary"
-      label="Enable the REST event feed"
+      :label="t('eventing.enableFeed')"
       hide-details
       class="my-4"
     />
     <v-expansion-panels v-if="feedEnabled" class="setup-config-panels mb-6">
-      <v-expansion-panel title="Advanced feed retention">
+      <v-expansion-panel :title="t('eventing.retention')">
         <v-expansion-panel-text>
           <v-row density="compact">
             <v-col cols="12" md="6">
               <v-number-input
                 v-model="feedMaxAgeDays"
-                label="Visible age (days)"
+                :label="t('eventing.visible')"
                 :min="1"
                 variant="solo-filled"
               />
@@ -42,7 +36,7 @@ SPDX-License-Identifier: MIT
             <v-col cols="12" md="6">
               <v-number-input
                 v-model="feedGraceDays"
-                label="Hard-delete grace (days)"
+                :label="t('eventing.grace')"
                 :min="0"
                 variant="solo-filled"
               />
@@ -53,42 +47,47 @@ SPDX-License-Identifier: MIT
     </v-expansion-panels>
 
     <v-divider class="mt-8 mb-8" />
-    <h2 class="text-header">Message Broker</h2>
+    <h2 class="text-header">{{ t('eventing.broker') }}</h2>
     <v-select
       v-model="sink"
       :items="sinkOptions"
-      label="Event sink"
+      :label="t('eventing.sink')"
       variant="solo-filled"
-      hint="Select none to disable broker publication."
+      :hint="t('eventing.noneHint')"
       persistent-hint
       class="mt-4 mb-6"
       @update:model-value="chooseSink"
     >
-      <template #append-inner
-        ><HelpTooltip
-          text="Broker delivery uses a PostgreSQL outbox and is at least once. Consumers should deduplicate by CloudEvent ID."
-      /></template>
+      <template #append-inner><HelpTooltip :text="t('eventing.delivery')" /></template>
     </v-select>
 
     <v-switch
       v-if="sink !== 'none'"
       v-model="includeLocalBroker"
       color="primary"
-      label="Include a local broker container"
-      hint="Turn this off to connect to an existing broker instead. Configure its address below."
+      :label="t('eventing.local')"
+      :hint="t('eventing.localHint')"
       persistent-hint
       @update:model-value="chooseBrokerMode"
     />
 
     <v-expansion-panels v-if="sink !== 'none'" class="setup-config-panels mb-6">
-      <v-expansion-panel title="Advanced broker settings">
+      <v-expansion-panel :title="t('eventing.advanced')">
         <v-expansion-panel-text>
           <v-row v-if="sink === 'mqtt'" density="compact">
             <v-col cols="12" md="6">
-              <v-text-field v-model="mqttBroker" label="MQTT broker URL" variant="solo-filled" />
+              <v-text-field
+                v-model="mqttBroker"
+                :label="t('eventing.mqttUrl')"
+                variant="solo-filled"
+              />
             </v-col>
             <v-col cols="12" md="6">
-              <v-text-field v-model="mqttClientId" label="MQTT client ID" variant="solo-filled" />
+              <v-text-field
+                v-model="mqttClientId"
+                :label="t('eventing.mqttClient')"
+                variant="solo-filled"
+              />
             </v-col>
             <v-col cols="12" md="6">
               <v-select
@@ -99,7 +98,7 @@ SPDX-License-Identifier: MIT
               />
             </v-col>
             <v-col cols="12" md="6">
-              <v-switch v-model="mqttRetained" color="primary" label="Publish retained messages" />
+              <v-switch v-model="mqttRetained" color="primary" :label="t('eventing.retained')" />
             </v-col>
           </v-row>
 
@@ -107,38 +106,50 @@ SPDX-License-Identifier: MIT
             <v-col cols="12" md="6">
               <v-text-field
                 v-model="kafkaBrokers"
-                label="Kafka bootstrap brokers"
+                :label="t('eventing.kafkaBrokers')"
                 variant="solo-filled"
-                hint="Comma-separated host:port values."
+                :hint="t('eventing.brokersHint')"
                 persistent-hint
               />
             </v-col>
             <v-col cols="12" md="6">
-              <v-text-field v-model="kafkaTopic" label="Kafka topic" variant="solo-filled" />
+              <v-text-field
+                v-model="kafkaTopic"
+                :label="t('eventing.kafkaTopic')"
+                variant="solo-filled"
+              />
             </v-col>
             <v-col cols="12" md="6">
-              <v-text-field v-model="kafkaClientId" label="Kafka client ID" variant="solo-filled" />
+              <v-text-field
+                v-model="kafkaClientId"
+                :label="t('eventing.kafkaClient')"
+                variant="solo-filled"
+              />
             </v-col>
             <v-col cols="12" md="6">
-              <v-switch v-model="kafkaTls" color="primary" label="Enable Kafka TLS" />
+              <v-switch v-model="kafkaTls" color="primary" :label="t('eventing.kafkaTls')" />
             </v-col>
           </v-row>
 
           <v-row v-if="sink === 'amqp'" density="compact">
             <v-col cols="12" md="6">
-              <v-text-field v-model="amqpBroker" label="AMQP broker URL" variant="solo-filled" />
+              <v-text-field
+                v-model="amqpBroker"
+                :label="t('eventing.amqpUrl')"
+                variant="solo-filled"
+              />
             </v-col>
             <v-col cols="12" md="6">
               <v-text-field
                 v-model="amqpAddress"
-                label="AMQP target address"
+                :label="t('eventing.amqpTarget')"
                 variant="solo-filled"
               />
             </v-col>
             <v-col cols="12" md="6">
               <v-text-field
                 v-model="amqpUsername"
-                label="AMQP username"
+                :label="t('eventing.amqpUser')"
                 :disabled="includeLocalBroker"
                 variant="solo-filled"
               />
@@ -146,7 +157,7 @@ SPDX-License-Identifier: MIT
             <v-col cols="12" md="6">
               <v-text-field
                 v-model="amqpPassword"
-                label="AMQP password"
+                :label="t('eventing.amqpPassword')"
                 :disabled="includeLocalBroker"
                 type="password"
                 variant="solo-filled"
@@ -158,7 +169,7 @@ SPDX-License-Identifier: MIT
             v-model="topicPrefix"
             label="BASYX_EVENTING_TOPIC_PREFIX"
             variant="solo-filled"
-            hint="Prefix used for generated event topics."
+            :hint="t('eventing.prefix')"
             persistent-hint
           />
         </v-expansion-panel-text>
@@ -166,8 +177,7 @@ SPDX-License-Identifier: MIT
     </v-expansion-panels>
 
     <v-alert v-if="!brokerSettingsComplete" type="error" variant="tonal" class="mb-6">
-      Complete the required broker fields. For authenticated external AMQP, enter the password;
-      clear the username if the broker allows anonymous access.
+      {{ t('eventing.required') }}
     </v-alert>
 
     <v-btn
@@ -177,16 +187,16 @@ SPDX-License-Identifier: MIT
       :disabled="!brokerSettingsComplete"
       @click="applySettings"
     >
-      Apply Eventing Settings
+      {{ t('eventing.apply') }}
     </v-btn>
     <v-btn class="mb-8" block color="secondary" variant="text" @click="resetToDefaults">
-      Reset To Defaults
+      {{ t('common.reset') }}
     </v-btn>
 
     <v-card-actions class="px-0 mb-8">
-      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/history"
-        >Back</v-btn
-      >
+      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/history">{{
+        t('common.back')
+      }}</v-btn>
       <v-spacer />
       <v-btn
         variant="tonal"
@@ -194,7 +204,7 @@ SPDX-License-Identifier: MIT
         append-icon="mdi-arrow-right"
         :disabled="!brokerSettingsComplete"
         @click="goNext"
-        >Next</v-btn
+        >{{ t('common.next') }}</v-btn
       >
     </v-card-actions>
   </v-container>
@@ -202,6 +212,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
+import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { envBoolean, envNumber, readServiceEnvironment } from '@/utils/dockerEnvironment';
 import { BROKER_SERVICE_NAMES, localBrokerServices } from '@/utils/localStacks';
@@ -211,28 +222,30 @@ import {
   updateOptionalServices,
 } from '@/utils/optionalServices';
 
+const t = useTranslations();
+
 defineOptions({ name: 'Eventing' });
 
 useSeoMeta({
-  title: 'Eventing | Eclipse BaSyx™',
-  ogTitle: 'Eventing | Eclipse BaSyx™',
+  title: () => t('nav.eventing') + ' | Eclipse BaSyx™',
+  ogTitle: () => t('nav.eventing') + ' | Eclipse BaSyx™',
 });
 
 type EventSink = 'none' | 'mqtt' | 'kafka' | 'amqp';
 
 const appStore = useAppStore();
 const compose = computed(() => appStore.getDockerComposeConfig?.value);
-const breadcrumbs = ref([
-  { title: 'Home', to: '/' },
-  { title: 'Get Started', to: '/get-started/introduction' },
-  { title: 'Eventing', to: '/get-started/behaviour/eventing' },
+const breadcrumbs = computed(() => [
+  { title: t('nav.home'), to: '/' },
+  { title: t('nav.getStarted'), to: '/get-started/introduction' },
+  { title: t('nav.eventing'), to: '/get-started/behaviour/eventing' },
 ]);
-const sinkOptions = [
-  { title: 'No message broker', value: 'none' },
+const sinkOptions = computed(() => [
+  { title: t('eventing.none'), value: 'none' },
   { title: 'MQTT 5', value: 'mqtt' },
   { title: 'Kafka', value: 'kafka' },
   { title: 'AMQP 1.0', value: 'amqp' },
-];
+]);
 
 const feedEnabled = ref(false);
 const feedMaxAgeDays = ref(30);

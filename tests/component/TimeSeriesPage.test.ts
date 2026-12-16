@@ -45,12 +45,10 @@ const stubs = {
   'v-spacer': { template: '<span />' },
 };
 
-function services(store: ReturnType<typeof useAppStore>) {
-  return (
-    store.getDockerComposeConfig?.value as {
-      services: Record<string, { environment?: string[]; depends_on?: string[] }>;
-    }
-  ).services;
+type Services = Record<string, { environment?: string[]; depends_on?: string[] }>;
+
+function services(store: ReturnType<typeof useAppStore>): Services {
+  return (store.getDockerComposeConfig?.value as { services: Services }).services;
 }
 
 describe('Time Series page', () => {

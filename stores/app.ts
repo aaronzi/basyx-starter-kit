@@ -104,15 +104,12 @@ interface DockerComposeService {
 
 type Environment = Record<string, string> | string[];
 
-export interface SerializableStarterState {
+interface StarterSettings {
   registryIntegration: boolean;
   discoveryIntegration: boolean;
   externalBaseUrl: string;
   mqtt: boolean;
   timeSeriesData: boolean;
-  includeTelegraf?: boolean;
-  includeLocalInfluxDb?: boolean;
-  externalInfluxSettings?: ExternalInfluxSettings;
   userInterface: boolean;
   dashboard: boolean;
   aasDiscovery: boolean;
@@ -124,6 +121,12 @@ export interface SerializableStarterState {
   containerNames: ContainerName[];
   contextPathes: ContextPath[];
   basyxConfig: BasyxConfigItem[];
+}
+
+export interface SerializableStarterState extends StarterSettings {
+  includeTelegraf?: boolean;
+  includeLocalInfluxDb?: boolean;
+  externalInfluxSettings?: ExternalInfluxSettings;
   dockerComposeConfig?: ConfigObject;
   basyxInfraConfig?: ConfigObject;
   managedInfluxDbOrigin?: ManagedInfluxDbOrigin;
@@ -899,7 +902,36 @@ function createDefaultInfraConfig(
   };
 }
 
-function initialState() {
+interface AppState extends StarterSettings {
+  includeTelegraf: boolean;
+  includeLocalInfluxDb: boolean;
+  externalInfluxSettings: ExternalInfluxSettings;
+  appIcon: File | undefined;
+  logo: File | undefined;
+  logoLight: File | undefined;
+  logoDark: File | undefined;
+  telegrafConf: File | undefined;
+  aasFiles: File[] | undefined;
+  accessPolicyJson: string;
+  trustListJson: string;
+  selectedOutput: BasyxConfigItem | undefined;
+  selectedOutputConfig: ConfigObject | undefined;
+  dockerComposeConfig: ConfigObject | undefined;
+  basyxInfraConfig: ConfigObject | undefined;
+  managedInfluxDbOrigin: ManagedInfluxDbOrigin | undefined;
+  localInfluxDbOriginOptOutKey: string | undefined;
+  localInfluxDbWasPresent: boolean;
+  thirdPartyServices: ThirdPartyServiceSelection[];
+  thirdPartyServiceDefaults: Record<string, DockerComposeService>;
+  thirdPartyArchitecture: 'amd64' | 'arm64' | undefined;
+  aasEnvConfig: ConfigObject | undefined;
+  aasRegistryConfig: ConfigObject | undefined;
+  submodelRegistryConfig: ConfigObject | undefined;
+  aasDiscoveryConfig: ConfigObject | undefined;
+  dashboardConfig: ConfigObject | undefined;
+}
+
+function initialState(): AppState {
   return {
     // feature toggles
     registryIntegration: true,
@@ -914,7 +946,7 @@ function initialState() {
       org: 'basyx',
       bucket: 'basyx',
       token: '',
-    } as ExternalInfluxSettings,
+    },
     userInterface: true,
     dashboard: false,
     aasDiscovery: true,
@@ -924,33 +956,33 @@ function initialState() {
     customColor: '',
     lightPrimaryColor: '',
     darkPrimaryColor: '',
-    appIcon: undefined as File | undefined,
-    logo: undefined as File | undefined,
-    logoLight: undefined as File | undefined,
-    logoDark: undefined as File | undefined,
-    telegrafConf: undefined as File | undefined,
-    aasFiles: undefined as File[] | undefined,
+    appIcon: undefined,
+    logo: undefined,
+    logoLight: undefined,
+    logoDark: undefined,
+    telegrafConf: undefined,
+    aasFiles: undefined,
     accessPolicyJson: DEFAULT_POLICY,
     trustListJson: defaultTrustList(),
 
     // editable docker settings
     containerPorts: [
-      { id: 'aas-environment', port: DEFAULT_AAS_ENVIRONMENT_EXTERNAL_PORT as number | undefined },
-      { id: 'aas-ui', port: DEFAULT_AAS_UI_EXTERNAL_PORT as number | undefined },
-      { id: 'influxdb', port: 8086 as number | undefined },
-    ] as ContainerPort[],
+      { id: 'aas-environment', port: DEFAULT_AAS_ENVIRONMENT_EXTERNAL_PORT },
+      { id: 'aas-ui', port: DEFAULT_AAS_UI_EXTERNAL_PORT },
+      { id: 'influxdb', port: 8086 },
+    ],
     containerNames: [
-      { id: 'aas-environment', name: 'aas-environment' as string | undefined },
-      { id: 'db', name: 'postgres_db' as string | undefined },
-      { id: 'basyx_configuration', name: 'basyx_configuration' as string | undefined },
-      { id: 'aas-ui', name: 'aas-web-ui' as string | undefined },
-      { id: 'influxdb', name: 'influxdb' as string | undefined },
-      { id: 'telegraf', name: 'telegraf' as string | undefined },
-    ] as ContainerName[],
+      { id: 'aas-environment', name: 'aas-environment' },
+      { id: 'db', name: 'postgres_db' },
+      { id: 'basyx_configuration', name: 'basyx_configuration' },
+      { id: 'aas-ui', name: 'aas-web-ui' },
+      { id: 'influxdb', name: 'influxdb' },
+      { id: 'telegraf', name: 'telegraf' },
+    ],
     contextPathes: [
-      { id: 'aas-environment', contextPath: undefined as string | undefined },
-      { id: 'aas-ui', contextPath: undefined as string | undefined },
-    ] as ContextPath[],
+      { id: 'aas-environment', contextPath: undefined },
+      { id: 'aas-ui', contextPath: undefined },
+    ],
 
     // right-side output tree
     basyxConfig: [
@@ -1031,27 +1063,27 @@ function initialState() {
           { id: 'cfg-basyx-infra', title: 'Infrastructure Config', type: 'config' },
         ],
       },
-    ] as BasyxConfigItem[],
+    ],
 
-    selectedOutput: undefined as BasyxConfigItem | undefined,
-    selectedOutputConfig: undefined as ConfigObject | undefined,
+    selectedOutput: undefined,
+    selectedOutputConfig: undefined,
 
     // generated files
-    dockerComposeConfig: undefined as ConfigObject | undefined,
-    basyxInfraConfig: undefined as ConfigObject | undefined,
-    managedInfluxDbOrigin: undefined as ManagedInfluxDbOrigin | undefined,
-    localInfluxDbOriginOptOutKey: undefined as string | undefined,
+    dockerComposeConfig: undefined,
+    basyxInfraConfig: undefined,
+    managedInfluxDbOrigin: undefined,
+    localInfluxDbOriginOptOutKey: undefined,
     localInfluxDbWasPresent: false,
-    thirdPartyServices: [] as ThirdPartyServiceSelection[],
-    thirdPartyServiceDefaults: {} as Record<string, DockerComposeService>,
-    thirdPartyArchitecture: undefined as 'amd64' | 'arm64' | undefined,
+    thirdPartyServices: [],
+    thirdPartyServiceDefaults: {},
+    thirdPartyArchitecture: undefined,
 
     // legacy config slots (kept to avoid breakage while migrating pages)
-    aasEnvConfig: undefined as ConfigObject | undefined,
-    aasRegistryConfig: undefined as ConfigObject | undefined,
-    submodelRegistryConfig: undefined as ConfigObject | undefined,
-    aasDiscoveryConfig: undefined as ConfigObject | undefined,
-    dashboardConfig: undefined as ConfigObject | undefined,
+    aasEnvConfig: undefined,
+    aasRegistryConfig: undefined,
+    submodelRegistryConfig: undefined,
+    aasDiscoveryConfig: undefined,
+    dashboardConfig: undefined,
   };
 }
 

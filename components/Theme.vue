@@ -55,7 +55,7 @@ onMounted(() => {
   }
 });
 
-function toggleTheme() {
+function toggleTheme(): void {
   theme.change(isDarkTheme.value ? 'dark' : 'light');
   // save theme in local storage
   localStorage.setItem('theme', theme.global.name.value);

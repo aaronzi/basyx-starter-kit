@@ -237,7 +237,7 @@ watch(
   { immediate: true, deep: true }
 );
 
-function syncBehaviorSettingsFromCompose() {
+function syncBehaviorSettingsFromCompose(): void {
   const compose = dockerComposeConfigObject.value?.value;
   if (compose && typeof compose === 'object' && 'services' in compose) {
     const services = compose.services as Record<string, DockerService>;
@@ -332,7 +332,7 @@ function readTelegrafInfluxToken(service: DockerService | undefined): string | u
   return service.environment.INFLUX_TOKEN;
 }
 
-function ensureUIService() {
+function ensureUIService(): void {
   if (
     dockerComposeConfigObject.value?.value &&
     typeof dockerComposeConfigObject.value.value === 'object'
@@ -402,7 +402,7 @@ function ensureUIService() {
   }
 }
 
-function applyBehaviorSettings() {
+function applyBehaviorSettings(): void {
   if (
     !dockerComposeConfigObject.value?.value ||
     typeof dockerComposeConfigObject.value.value !== 'object'

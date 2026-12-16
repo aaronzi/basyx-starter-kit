@@ -203,7 +203,7 @@ const indeterminate = ref(false);
 
 const isDarkTheme = computed(() => theme.global.current.value.dark);
 
-function getCookieStatus() {
+function getCookieStatus(): void {
   const consentCookie = useCookie('consent', { maxAge: 31536000 }); // 1 year
   if (consentCookie.value === 'granted') {
     consent.value = true;
@@ -218,7 +218,7 @@ function getCookieStatus() {
   }
 }
 
-function updateConsent() {
+function updateConsent(): void {
   const { gtag } = useGtag();
   if (typeof gtag !== 'function') {
     return;

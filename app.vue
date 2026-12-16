@@ -72,7 +72,7 @@ const showConsentSnackbar = ref(
   consentCookie.value !== 'granted' && consentCookie.value !== 'denied'
 );
 
-function acceptConsent(consent: boolean) {
+function acceptConsent(consent: boolean): void {
   showConsentSnackbar.value = false;
 
   if (typeof gtag === 'function') {

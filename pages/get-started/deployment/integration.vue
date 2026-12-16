@@ -194,7 +194,7 @@ watch(
   { immediate: true }
 );
 
-function uploadAasFiles() {
+function uploadAasFiles(): void {
   if (aasFilesInput.value) {
     uploadedAasFiles.value.push(...aasFilesInput.value);
     aasFilesInput.value = undefined;

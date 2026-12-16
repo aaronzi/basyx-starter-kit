@@ -173,7 +173,7 @@ const links = ref<Link[]>([
 
 const isDark = computed(() => theme.global.name.value === 'dark');
 
-function resetStore() {
+function resetStore(): void {
   appStore.reset();
 }
 </script>

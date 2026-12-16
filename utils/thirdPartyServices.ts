@@ -52,6 +52,7 @@ const RESERVED_SERVICE_IDS = new Set([
   'aas-ui',
   'influxdb',
   'telegraf',
+  'datalink',
 ]);
 
 function isRecord(value: unknown): value is Record<string, unknown> {

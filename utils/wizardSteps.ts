@@ -10,6 +10,7 @@ export const wizardSteps = [
   { title: 'nav.history', path: '/get-started/behaviour/history' },
   { title: 'nav.eventing', path: '/get-started/behaviour/eventing' },
   { title: 'nav.timeSeries', path: '/get-started/behaviour/time-series' },
+  { title: 'nav.datalink', path: '/get-started/behaviour/datalink' },
   { group: 'nav.visualisation', title: 'nav.ui', path: '/get-started/visualization/ui' },
   { title: 'nav.branding', path: '/get-started/visualization/corporate-design' },
   {

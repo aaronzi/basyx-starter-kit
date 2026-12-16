@@ -33,12 +33,12 @@ describe('MenuList component', () => {
 
     expect(wrapper.attributes('role')).toBe('navigation');
     const links = wrapper.findAll('a');
-    expect(links).toHaveLength(15);
+    expect(links).toHaveLength(16);
     const active = wrapper.get('[aria-current="step"]');
     expect(active.text()).toBe(title);
     expect(active.attributes('href')).toBe(shared);
-    expect(links[14]!.attributes('href')).toBe('/get-started/download');
-    await links[14]!.trigger('click.prevent');
+    expect(links[15]!.attributes('href')).toBe('/get-started/download');
+    await links[15]!.trigger('click.prevent');
     expect(wrapper.emitted('select')).toHaveLength(1);
     const text = wrapper.text();
 
@@ -47,6 +47,7 @@ describe('MenuList component', () => {
     expect(text).toContain('BaSyx Runtime');
     expect(text).toContain('History and Audit');
     expect(text).toContain('Eventing');
+    expect(text).toContain('Asset Connections');
     expect(text).toContain('Corporate Design');
     expect(text).toContain('Logging and Telemetry');
     expect(text).toContain('Access Control');

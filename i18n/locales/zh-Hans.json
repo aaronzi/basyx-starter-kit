@@ -66,12 +66,13 @@
     "gettingStarted": "入门",
     "introduction": "简介",
     "application": "应用",
-    "behaviour": "行为",
+    "behaviour": "运行时与数据",
     "runtime": "BaSyx 运行时",
     "persistence": "持久化存储",
     "history": "历史与审计",
     "eventing": "事件",
     "timeSeries": "时间序列数据",
+    "datalink": "资产连接",
     "visualisation": "可视化",
     "ui": "AAS 用户界面",
     "branding": "品牌外观",
@@ -161,7 +162,8 @@
     "backend": "后端连接",
     "infrastructure": "基础设施配置",
     "container": "容器",
-    "image": "镜像"
+    "image": "镜像",
+    "datalink": "Eclipse BaSyx DataLink，使子模型的值与资产保持同步。"
   },
   "home": {
     "industry": "工业 4.0",
@@ -416,6 +418,20 @@
     "consumers": "供已配置应用使用，并以 INFLUXDB_TOKEN 形式与 BaSyx 界面共享。",
     "inputs": "请启用至少一个 [[inputs.*]] 插件。",
     "outputs": "请启用至少一个 [[outputs.*]] 插件。"
+  },
+  "datalink": {
+    "description": "Eclipse BaSyx DataLink 通过 OPC UA、MQTT、Modbus 和 HTTP 让子模型的值与您的资产保持同步。它遵循 AAS Environment 中的资产接口 (AID) 和映射 (AIMC) 子模型。",
+    "enable": "使用 DataLink 连接资产",
+    "allowlist": "允许的资产",
+    "allowlistHint": "每输入一个网络 (CIDR)、IP 地址或可带端口的主机名后按 Enter。DataLink 不会连接其他任何地址；留空则全部拒绝。",
+    "feed": "DataLink 跟随 AAS Environment 的事件流，立即应用已更改的映射。",
+    "resync": "DataLink 每分钟检查一次 AAS Environment 中已更改的映射。在“事件”中启用事件流即可立即应用。",
+    "token": "下载内容在 datalink/admin-token 中包含为 DataLink 管理 API 生成的令牌。",
+    "access": "启用访问控制时，DataLink 需要身份提供方的客户端才能调用 AAS Environment。下载中的 README 说明了如何添加。",
+    "eventFeed": "事件流",
+    "rescan": "每分钟重新检查",
+    "denyAll": "无，拒绝所有连接",
+    "invalid": "{0}：不是网络、IP 地址或可带端口的主机名。"
   },
   "ui": {
     "advanced": "高级设置：管理基础设施端点",

@@ -106,6 +106,7 @@ import { computed, onMounted, ref, watch } from 'vue';
 import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { addAasSuiteAssets } from '@/utils/aasSuiteAssets';
+import { addDataLinkAssets } from '@/utils/dataLinkAssets';
 import { readServiceEnvironment } from '@/utils/dockerEnvironment';
 import { createMcpReadme, mcpClientCommands, readMcpSettings } from '@/utils/mcp';
 import { getComposeServices } from '@/utils/optionalServices';
@@ -260,6 +261,7 @@ async function downloadAsZip(): Promise<void> {
     const aasSuiteReadme = addAasSuiteAssets(zip, services);
     const supplementalReadme =
       aasSuiteReadme +
+      addDataLinkAssets(zip, services, environment, appStore.getDataLinkAllowlist) +
       addOptionalSetupAssets(zip, {
         services,
         environment,

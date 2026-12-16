@@ -66,12 +66,13 @@
     "gettingStarted": "はじめに",
     "introduction": "概要",
     "application": "アプリケーション",
-    "behaviour": "動作",
+    "behaviour": "ランタイムとデータ",
     "runtime": "BaSyx ランタイム",
     "persistence": "データの永続化",
     "history": "履歴と監査",
     "eventing": "イベント",
     "timeSeries": "時系列データ",
+    "datalink": "アセット接続",
     "visualisation": "可視化",
     "ui": "AAS ユーザー画面",
     "branding": "ブランド設定",
@@ -161,7 +162,8 @@
     "backend": "バックエンド接続",
     "infrastructure": "インフラ設定",
     "container": "コンテナ",
-    "image": "イメージ"
+    "image": "イメージ",
+    "datalink": "サブモデルの値をアセットと同期する Eclipse BaSyx DataLink。"
   },
   "home": {
     "industry": "インダストリー 4.0",
@@ -416,6 +418,20 @@
     "consumers": "設定済みの連携先で使い、INFLUXDB_TOKEN として BaSyx UI と共有します。",
     "inputs": "[[inputs.*]] プラグインを 1 つ以上有効にしてください。",
     "outputs": "[[outputs.*]] プラグインを 1 つ以上有効にしてください。"
+  },
+  "datalink": {
+    "description": "Eclipse BaSyx DataLink は、OPC UA、MQTT、Modbus、HTTP を介してサブモデルの値をアセットと同期します。AAS Environment のアセットインターフェース (AID) とマッピング (AIMC) のサブモデルに従います。",
+    "enable": "DataLink でアセットを接続",
+    "allowlist": "許可するアセット",
+    "allowlistHint": "ネットワーク (CIDR)、IP アドレス、ポート付きまたはポートなしのホスト名を入力するたびに Enter を押してください。DataLink はこれ以外には接続しません。空の場合はすべて拒否します。",
+    "feed": "DataLink は AAS Environment のイベントフィードに従い、変更されたマッピングをすぐに適用します。",
+    "resync": "DataLink は 1 分ごとに AAS Environment の変更されたマッピングを確認します。すぐに適用するには、イベントでイベントフィードを有効にしてください。",
+    "token": "ダウンロードには、DataLink の管理 API 用に生成されたトークンが datalink/admin-token に含まれます。",
+    "access": "アクセス制御を使う場合、DataLink が AAS Environment を呼び出すには ID プロバイダーのクライアントが必要です。追加方法はダウンロード内の README で説明しています。",
+    "eventFeed": "イベントフィード",
+    "rescan": "1 分ごとに再確認",
+    "denyAll": "なし（すべての接続を拒否）",
+    "invalid": "{0}: ネットワーク、IP アドレス、ポート付きまたはポートなしのホスト名ではありません。"
   },
   "ui": {
     "advanced": "詳細設定：インフラのエンドポイント管理",

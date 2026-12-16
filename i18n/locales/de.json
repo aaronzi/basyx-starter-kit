@@ -66,12 +66,13 @@
     "gettingStarted": "Erste Schritte",
     "introduction": "Einführung",
     "application": "Anwendung",
-    "behaviour": "Verhalten",
+    "behaviour": "Laufzeit und Daten",
     "runtime": "BaSyx-Laufzeit",
     "persistence": "Datenspeicherung",
     "history": "Historie und Audit",
     "eventing": "Ereignisse",
     "timeSeries": "Zeitreihendaten",
+    "datalink": "Asset-Anbindung",
     "visualisation": "Visualisierung",
     "ui": "AAS-Oberfläche",
     "branding": "Erscheinungsbild",
@@ -161,7 +162,8 @@
     "backend": "Backend-Verbindungen",
     "infrastructure": "Infrastrukturkonfiguration",
     "container": "Container",
-    "image": "Image"
+    "image": "Image",
+    "datalink": "Eclipse BaSyx DataLink, das Submodellwerte mit den Assets synchron hält."
   },
   "home": {
     "industry": "Industrie 4.0",
@@ -416,6 +418,20 @@
     "consumers": "Für konfigurierte Anwendungen und als INFLUXDB_TOKEN für die BaSyx UI.",
     "inputs": "Mindestens ein [[inputs.*]]-Plugin aktivieren.",
     "outputs": "Mindestens ein [[outputs.*]]-Plugin aktivieren."
+  },
+  "datalink": {
+    "description": "Eclipse BaSyx DataLink hält Submodellwerte über OPC UA, MQTT, Modbus und HTTP mit Ihren Assets synchron. Es folgt den Submodellen für Asset-Schnittstellen (AID) und Mappings (AIMC) im AAS Environment.",
+    "enable": "Assets mit DataLink anbinden",
+    "allowlist": "Erlaubte Assets",
+    "allowlistHint": "Drücken Sie nach jedem Netz (CIDR), jeder IP-Adresse oder jedem Hostnamen mit optionalem Port die Eingabetaste. DataLink verbindet sich mit nichts anderem; leer verbietet alle Verbindungen.",
+    "feed": "DataLink folgt dem Event-Feed des AAS Environment und übernimmt geänderte Mappings sofort.",
+    "resync": "DataLink prüft das AAS Environment jede Minute auf geänderte Mappings. Aktivieren Sie den Event-Feed unter Ereignisse, um sie sofort zu übernehmen.",
+    "token": "Der Download enthält ein generiertes Token für die Admin-API von DataLink in datalink/admin-token.",
+    "access": "Mit Zugriffskontrolle braucht DataLink einen Client des Identity Providers, um das AAS Environment aufzurufen. Die README im Download erklärt, wie Sie ihn hinzufügen.",
+    "eventFeed": "Event-Feed",
+    "rescan": "Abgleich jede Minute",
+    "denyAll": "Keine, alle Verbindungen werden verweigert",
+    "invalid": "{0}: kein Netz, keine IP-Adresse und kein Hostname mit optionalem Port."
   },
   "ui": {
     "advanced": "Erweitert – Infrastrukturendpunkte verwalten",

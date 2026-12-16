@@ -39,7 +39,7 @@ it('adapts navigation in place and keeps the same form and component tree', asyn
   await nextTick();
   const tree = wrapper.get<HTMLElement>('.tree').element;
   await wrapper.get('input').setValue('example.org');
-  expect(wrapper.text()).toContain('Step 2 of 15');
+  expect(wrapper.text()).toContain('Step 2 of 16');
   for (const list of [wrapper.get('nav'), wrapper.get('.tree')]) {
     // Firefox otherwise puts the scrolling panel ahead of the list in the tab order.
     expect(list.element.parentElement?.closest('[tabindex="-1"]')).toBeTruthy();
@@ -49,7 +49,7 @@ it('adapts navigation in place and keeps the same form and component tree', asyn
   }
   route.path = '/Get-Started/deployment/Additional-Services/';
   await nextTick();
-  expect(wrapper.text()).toContain('Step 11 of 15');
+  expect(wrapper.text()).toContain('Step 12 of 16');
   display.mdAndUp = true;
   await nextTick();
   expect(wrapper.find('nav').exists()).toBe(true);

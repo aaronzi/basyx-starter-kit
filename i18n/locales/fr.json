@@ -66,12 +66,13 @@
     "gettingStarted": "Premiers pas",
     "introduction": "Introduction",
     "application": "Application",
-    "behaviour": "Comportement",
+    "behaviour": "Exécution et données",
     "runtime": "Exécution BaSyx",
     "persistence": "Stockage des données",
     "history": "Historique et audit",
     "eventing": "Événements",
     "timeSeries": "Séries temporelles",
+    "datalink": "Connexion des actifs",
     "visualisation": "Visualisation",
     "ui": "Interface AAS",
     "branding": "Identité visuelle",
@@ -161,7 +162,8 @@
     "backend": "Connexions aux services",
     "infrastructure": "Configuration de l’infrastructure",
     "container": "Conteneur",
-    "image": "Image"
+    "image": "Image",
+    "datalink": "Eclipse BaSyx DataLink, qui synchronise les valeurs des sous-modèles avec les actifs."
   },
   "home": {
     "industry": "Industrie 4.0",
@@ -416,6 +418,20 @@
     "consumers": "Utilisé par les applications configurées et transmis à l’interface BaSyx via INFLUXDB_TOKEN.",
     "inputs": "Activez au moins un plugin [[inputs.*]].",
     "outputs": "Activez au moins un plugin [[outputs.*]]."
+  },
+  "datalink": {
+    "description": "Eclipse BaSyx DataLink synchronise les valeurs des sous-modèles avec vos actifs via OPC UA, MQTT, Modbus et HTTP. Il suit les sous-modèles d’interfaces d’actifs (AID) et de mappage (AIMC) de l’AAS Environment.",
+    "enable": "Connecter les actifs avec DataLink",
+    "allowlist": "Actifs autorisés",
+    "allowlistHint": "Appuyez sur Entrée après chaque réseau (CIDR), adresse IP ou nom d’hôte avec port facultatif. DataLink ne se connecte à rien d’autre ; vide, tout est refusé.",
+    "feed": "DataLink suit le flux d’événements de l’AAS Environment et applique aussitôt les mappages modifiés.",
+    "resync": "DataLink vérifie chaque minute les mappages modifiés dans l’AAS Environment. Activez le flux d’événements sous Événements pour les appliquer aussitôt.",
+    "token": "Le téléchargement contient un jeton généré pour l’API d’administration de DataLink dans datalink/admin-token.",
+    "access": "Avec le contrôle d’accès, DataLink a besoin d’un client du fournisseur d’identité pour appeler l’AAS Environment. Le README du téléchargement explique comment l’ajouter.",
+    "eventFeed": "Flux d’événements",
+    "rescan": "Vérification chaque minute",
+    "denyAll": "Aucun, toutes les connexions sont refusées",
+    "invalid": "{0} : ni un réseau, ni une adresse IP, ni un nom d’hôte avec port facultatif."
   },
   "ui": {
     "advanced": "Avancé – gestion des points d’accès",

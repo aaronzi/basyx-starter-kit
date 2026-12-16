@@ -66,12 +66,13 @@
     "gettingStarted": "Getting Started",
     "introduction": "Introduction",
     "application": "Application",
-    "behaviour": "Behaviour",
+    "behaviour": "Runtime and Data",
     "runtime": "BaSyx Runtime",
     "persistence": "Persistence Backend",
     "history": "History and Audit",
     "eventing": "Eventing",
     "timeSeries": "Time Series Data",
+    "datalink": "Asset Connections",
     "visualisation": "Visualisation",
     "ui": "AAS User Interface",
     "branding": "Corporate Design",
@@ -161,7 +162,8 @@
     "backend": "Backend Connections",
     "infrastructure": "Infrastructure Config",
     "container": "Container",
-    "image": "Image"
+    "image": "Image",
+    "datalink": "Eclipse BaSyx DataLink, which keeps submodel values in sync with the assets."
   },
   "home": {
     "industry": "Industry 4.0",
@@ -416,6 +418,20 @@
     "consumers": "Used by configured consumers and shared with BaSyx UI as INFLUXDB_TOKEN.",
     "inputs": "Enable at least one [[inputs.*]] plugin.",
     "outputs": "Enable at least one [[outputs.*]] plugin."
+  },
+  "datalink": {
+    "description": "Eclipse BaSyx DataLink keeps submodel values in sync with your assets over OPC UA, MQTT, Modbus and HTTP. It follows the asset interface (AID) and mapping (AIMC) submodels in the AAS Environment.",
+    "enable": "Connect assets with DataLink",
+    "allowlist": "Allowed assets",
+    "allowlistHint": "Press Enter after each network (CIDR), IP address or host name with an optional port. DataLink connects to nothing else; empty denies all.",
+    "feed": "DataLink follows the event feed of the AAS Environment and applies changed mappings at once.",
+    "resync": "DataLink checks the AAS Environment for changed mappings every minute. Enable the event feed under Eventing to apply them at once.",
+    "token": "The download contains a generated token for DataLink's admin API in datalink/admin-token.",
+    "access": "With access control, DataLink needs a client of the identity provider to call the AAS Environment. The README in the download explains how to add it.",
+    "eventFeed": "Event feed",
+    "rescan": "Rescan every minute",
+    "denyAll": "None, all connections are denied",
+    "invalid": "{0}: not a network, IP address or host name with an optional port."
   },
   "ui": {
     "advanced": "Expert: infrastructure endpoint management",

@@ -9,6 +9,7 @@ import { readFileSync } from 'node:fs';
 import { vi } from 'vitest';
 import DownloadPage from '@/pages/get-started/download.vue';
 import { useAppStore } from '@/stores/app';
+import { dataLinkService } from '@/utils/dataLinkAssets';
 import {
   buildThirdPartyServiceCompose,
   initializeThirdPartyValues,
@@ -264,6 +265,37 @@ describe('download with optional Telegraf', () => {
       MaintenanceDB: 'basyxTestDB',
       Username: 'admin',
     });
+    wrapper.unmount();
+  });
+
+  it('bundles the DataLink configuration and a token when DataLink is added', async () => {
+    const store = useAppStore();
+    store.updateTimeSeriesData(false);
+    const compose = store.getDockerComposeConfig!;
+    const value = compose.value as { services: Record<string, unknown> };
+    Reflect.deleteProperty(value.services, 'telegraf');
+    value.services.datalink = dataLinkService();
+    store.setDockerComposeConfig(compose);
+    store.updateServiceEnvironment('aas-environment', { BASYX_EVENTING_FEED_ENABLED: 'true' }, []);
+    store.setDataLinkAllowlist(['192.168.0.0/16']);
+    store.setContainerPort('datalink', 9100);
+    const generate = vi.spyOn(JSZip.prototype, 'generateAsync').mockResolvedValue(new Blob());
+
+    const wrapper = await download();
+
+    expect(generate).toHaveBeenCalledOnce();
+    const zip = generate.mock.contexts[0] as JSZip;
+    const config = await zip.file('datalink/datalink.yaml')!.async('string');
+    expect(config).toContain('submodelRepository: http://aas-environment:8082');
+    expect(config).toContain('source: feed');
+    expect(config).toContain('allowlist:\n  - 192.168.0.0/16\n');
+    expect(await zip.file('datalink/admin-token')!.async('string')).toMatch(/^[0-9a-f]{64}$/);
+    const composeFile = await zip.file('docker-compose.yml')!.async('string');
+    expect(composeFile).toContain('eclipsebasyx/datalink:0.1.0');
+    expect(composeFile).toContain('127.0.0.1:9100:8081');
+    expect(await zip.file('README.md')!.async('string')).toContain(
+      'http://localhost:9100/mappings'
+    );
     wrapper.unmount();
   });
 });

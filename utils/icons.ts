@@ -65,6 +65,7 @@ export {
   mdiShieldAccountOutline,
   mdiShieldLockOutline,
   mdiTextBoxOutline,
+  mdiTransitConnectionVariant,
   mdiTranslate,
   mdiTuneVariant,
   mdiViewDashboardOutline,

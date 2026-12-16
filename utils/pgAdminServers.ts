@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 export function createPgAdminServersJson(databaseEnvironment?: Record<string, string>): string {
   if (!databaseEnvironment) {
     return JSON.stringify({ Servers: {} }, null, 2);

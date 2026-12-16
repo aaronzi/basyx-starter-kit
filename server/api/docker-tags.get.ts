@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import { createError, defineEventHandler, getQuery } from 'h3';
 import { normalizeTagList, shouldExcludeTag } from '@/utils/dockerTags';
 

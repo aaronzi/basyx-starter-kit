@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 export const DEFAULT_AAS_ENVIRONMENT_EXTERNAL_PORT = 8082;
 export const DEFAULT_AAS_UI_EXTERNAL_PORT = 3000;
 export const DEFAULT_EXTERNAL_BASE_URL = `http://localhost:${DEFAULT_AAS_ENVIRONMENT_EXTERNAL_PORT}`;

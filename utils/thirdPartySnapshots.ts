@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import type { SerializableStarterState } from '@/stores/app';
 import type { ComposeService } from '@/utils/optionalServices';
 import catalogSource from '@/public/third-party-services.yaml?raw';

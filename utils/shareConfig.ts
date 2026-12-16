@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import type { SerializableStarterState } from '@/stores/app';
 import { CONFIG_QUERY_KEY, encodeConfigHash, setQueryParam } from '@/utils/configPersistence';
 

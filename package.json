@@ -1,6 +1,7 @@
 {
   "name": "basyx-starter-kit",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "build": "pnpm lint:check && nuxt build",

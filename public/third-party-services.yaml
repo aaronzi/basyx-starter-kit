@@ -1,3 +1,8 @@
+# SPDX-FileCopyrightText: 2024 Meta-Level Software AG
+# SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+#
+# SPDX-License-Identifier: MIT
+
 # This catalogue is intentionally public: do not place credentials or private image references here.
 # Source: https://github.com/meta-level-public/aas-suite-community
 # Adapted from docker-oss/docker-compose.yml and tools/docker-compose-wizard/lib/common.sh

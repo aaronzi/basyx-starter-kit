@@ -1,4 +1,9 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2024 Meta-Level Software AG
+# SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+#
+# SPDX-License-Identifier: MIT
+
 set -eu
 ROOT_DIR="/usr/share/caddy"
 if [ -d "/usr/share/caddy/browser" ]; then

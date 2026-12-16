@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 // Utilities
 import type { ComposeService } from '@/utils/optionalServices';
 import * as yaml from 'js-yaml';

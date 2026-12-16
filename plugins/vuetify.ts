@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 // import this after install `@mdi/font` package
 import '@mdi/font/css/materialdesignicons.css';
 import 'vuetify/styles';

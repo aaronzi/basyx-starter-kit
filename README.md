@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+
+SPDX-License-Identifier: MIT
+-->
+
 # BaSyx AAS Starter Kit
 
 This repository contains the source code for the BaSyx Starter Kit (Website). The site can be found at [https://basyx.org](https://basyx.org).

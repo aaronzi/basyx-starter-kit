@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+
+SPDX-License-Identifier: MIT
+-->
+
 <template>
   <v-app-bar flat class="bg-appBar border-b-thin" :height="54">
     <v-container class="py-0 pl-7 pr-0" fluid style="max-width: 1300px; display: flex">

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import type { ComposeService } from '@/utils/optionalServices';
 import type JSZip from 'jszip';
 import frontendStart from '@/assets/aas-suite/frontend-start.sh?raw';

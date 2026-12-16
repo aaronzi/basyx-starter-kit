@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import JSZip from 'jszip';
 import { createPinia, setActivePinia } from 'pinia';
 import { useAppStore } from '@/stores/app';

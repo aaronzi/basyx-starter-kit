@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+
+SPDX-License-Identifier: MIT
+-->
+
 <template>
   <v-footer :height="40" app style="z-index: 1004" color="footer">
     <div style="position: absolute; left: 16px; display: flex; align-items: center">

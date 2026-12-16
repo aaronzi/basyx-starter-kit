@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 import type { ComposeService } from '@/utils/optionalServices';
 
 export type BrokerKind = 'mqtt' | 'kafka' | 'amqp' | 'none';

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
 export type ClientArchitecture = 'amd64' | 'arm64' | 'unknown';
 
 interface ArchitectureNavigator {

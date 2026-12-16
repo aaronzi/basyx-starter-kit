@@ -26,11 +26,13 @@ it('offers each language by its own name and lets users resume browser detection
         'v-divider': true,
         'v-img': true,
         'v-spacer': true,
-        'v-btn': true,
+        'v-btn': { template: '<a><slot /></a>' },
         Theme: true,
       },
     },
   });
+  const logo = wrapper.get('a[to="/en"]');
+  expect(logo.attributes('active')).toBe('false');
   const items = wrapper.findAll('button');
   expect(items.map(item => item.text())).toEqual(['Browser language', ...Object.values(languages)]);
   const japanese = wrapper.get('button[lang="ja"]');

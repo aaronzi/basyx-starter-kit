@@ -54,19 +54,11 @@ SPDX-License-Identifier: MIT
           </v-card>
         </v-col>
 
-        <v-col
-          v-for="link in links"
-          :key="link.id"
-          cols="12"
-          xs="12"
-          sm="12"
-          md="6"
-          class="resource-link"
-        >
-          <!-- <v-card v-if="link.id !== 2" append-icon="mdi-open-in-new" class="py-4" color="surface-variant" :href="link.link" target="_blank" :prepend-icon="link.icon" rel="noopener noreferrer" rounded="lg" :subtitle="link.subtitle" :title="link.title" variant="text"> -->
+        <v-col cols="12" class="resource-links">
           <v-card
-            v-if="link.id !== 2"
-            class="py-2"
+            v-for="link in links"
+            :key="link.link"
+            class="py-2 d-flex align-center"
             color="surface-variant"
             :href="link.link"
             target="_blank"
@@ -75,7 +67,7 @@ SPDX-License-Identifier: MIT
             variant="text"
           >
             <v-list-item
-              class="text-left"
+              class="text-left w-100"
               :prepend-icon="link.icon"
               append-icon="mdi-open-in-new"
               :lines="false"
@@ -98,14 +90,6 @@ SPDX-License-Identifier: MIT
               <div>{{ link.subtitle }}</div>
             </v-tooltip>
           </v-card>
-          <!-- Link to the AAS Dataspace -->
-          <!-- <v-card v-else class="py-4" color="surface-variant" :to="link.link" :prepend-icon="link.icon" rounded="lg" :subtitle="link.subtitle" :title="link.title" variant="text">
-                        <v-overlay opacity=".06" class="custom-gradient-overlay" contained model-value persistent />
-                        <v-tooltip activator="parent" :open-delay="600" :location="link.location">
-                            <div class="font-weight-bold">{{ link.title }}</div>
-                            <div>{{ link.subtitle }}</div>
-                        </v-tooltip>
-                    </v-card> -->
         </v-col>
       </v-row>
 
@@ -132,7 +116,6 @@ defineOptions({
 type Anchor = 'start' | 'end';
 
 type Link = {
-  id?: number;
   link: string;
   icon: string;
   title: string;
@@ -146,14 +129,12 @@ const appStore = useAppStore();
 
 const links = computed<Link[]>(() => [
   {
-    id: 1,
     link: 'https://wiki.basyx.org/',
     icon: 'mdi-text-box-outline',
     title: t('home.docs'),
     subtitle: t('home.docsHint'),
     location: 'start',
   },
-  // { id: 2, link: '/aas-dataspace', icon: 'mdi-cloud-braces', title: 'AAS Dataspace', subtitle: 'The industrial dataspace build on BaSyx', location: 'end' as Anchor },
   {
     link: 'https://www.iese.fraunhofer.de/en/solution/dataspace.html',
     icon: 'mdi-cloud-braces',
@@ -162,7 +143,6 @@ const links = computed<Link[]>(() => [
     location: 'end',
   },
   {
-    id: 3,
     link: 'https://hub.docker.com/u/eclipsebasyx',
     icon: 'mdi-widgets-outline',
     title: t('nav.components'),
@@ -170,7 +150,6 @@ const links = computed<Link[]>(() => [
     location: 'start',
   },
   {
-    id: 4,
     link: 'https://github.com/eclipse-basyx',
     icon: 'mdi-account-group-outline',
     title: t('home.community'),
@@ -191,9 +170,6 @@ function resetStore(): void {
   .start-detail {
     display: none;
   }
-  .resource-link {
-    padding-block: 4px;
-  }
 }
 @media (min-width: 960px) {
   .brand-icon {
@@ -202,12 +178,15 @@ function resetStore(): void {
   }
 }
 
-.custom-gradient-overlay .v-overlay__scrim {
-  background: linear-gradient(
-    45deg,
-    rgb(var(--v-theme-gradientStart)),
-    rgb(var(--v-theme-gradientEnd))
-  );
+.resource-links {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: var(--v-col-gap-y) var(--v-col-gap-x);
+}
+@media (min-width: 840px) {
+  .resource-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .v-bg {

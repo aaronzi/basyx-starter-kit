@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
   <v-app-bar flat class="bg-appBar border-b-thin" :height="54">
     <v-container class="d-flex align-center pa-0 px-sm-4" fluid max-width="1600">
       <!-- BaSyx Logo -->
-      <v-btn variant="text" :to="pagePath('/')" height="44" class="px-3">
+      <v-btn variant="text" :to="pagePath('/')" :active="false" height="44" class="px-3">
         <img src="@/assets/Logo_BaSyx_wide.svg" width="120" height="28" :alt="t('links.logo')" />
       </v-btn>
       <v-spacer />

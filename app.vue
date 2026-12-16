@@ -13,10 +13,16 @@ SPDX-License-Identifier: MIT
     </template>
     <template #consent>
       <!-- Cookies Panel -->
-      <v-sheet
+      <v-footer
         v-if="consent !== 'granted' && consent !== 'denied'"
+        :key="mdAndUp ? 'fixed' : 'inline'"
+        :app="mdAndUp"
+        :order="1"
+        tag="aside"
+        :aria-label="t('consent.policy')"
         color="cardHeader"
-        class="border-b"
+        class="border-t flex-grow-0 pa-0"
+        :class="{ 'consent-bar': !mdAndUp }"
       >
         <v-container
           fluid
@@ -39,13 +45,13 @@ SPDX-License-Identifier: MIT
             >{{ t('consent.accept') }}</v-btn
           >
         </v-container>
-      </v-sheet>
+      </v-footer>
     </template>
   </NuxtLayout>
 </template>
 
 <script setup lang="ts">
-import { useLocale } from 'vuetify';
+import { useDisplay, useLocale } from 'vuetify';
 import { useTranslations } from '@/i18n/language';
 import { CONFIG_QUERY_KEY } from '@/utils/configPersistence';
 import { pageHead } from '@/utils/seo';
@@ -56,6 +62,7 @@ defineOptions({
 
 const t = useTranslations();
 const { current } = useLocale();
+const { mdAndUp } = useDisplay();
 const route = useRoute();
 const { siteUrl } = useRuntimeConfig().public;
 const { $consent: consent } = useNuxtApp();
@@ -66,6 +73,12 @@ useHead(() =>
 </script>
 
 <style>
+.consent-bar {
+  position: sticky;
+  bottom: var(--wizard-actions-height, 0px);
+  z-index: 5;
+}
+
 .v-input--disabled .v-input__details {
   opacity: 1;
 }

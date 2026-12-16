@@ -7,6 +7,7 @@ SPDX-License-Identifier: MIT
 <template>
   <v-list
     tag="nav"
+    role="navigation"
     :aria-label="t('nav.navigation')"
     nav
     slim

@@ -22,7 +22,7 @@ SPDX-License-Identifier: MIT
           {{ t('intro.migration') }}
           <a
             class="text-primary"
-            style="text-decoration: none"
+            style="text-decoration: underline"
             href="mailto:basyx-dev@eclipse.org"
             >{{ t('intro.mail') }}</a>.
         </li>
@@ -51,7 +51,7 @@ SPDX-License-Identifier: MIT
       {{ t('intro.interoperability') }}
       <a
         class="text-primary"
-        style="text-decoration: none"
+        style="text-decoration: underline"
         href="https://industrialdigitaltwin.org/en/content-hub/aasspecifications"
         target="_blank"
         >{{ t('intro.aas') }}</a>{{ t('intro.aasHint') }}
@@ -63,7 +63,7 @@ SPDX-License-Identifier: MIT
       {{ t('intro.componentsHint') }}
       <a
         class="text-primary"
-        style="text-decoration: none"
+        style="text-decoration: underline"
         href="https://hub.docker.com/u/eclipsebasyx"
         target="_blank"
         >Docker Hub</a
@@ -84,7 +84,7 @@ SPDX-License-Identifier: MIT
         {{ t('intro.install') }}
         <a
           class="text-primary"
-          style="text-decoration: none"
+          style="text-decoration: underline"
           href="https://docs.docker.com/get-docker/"
           target="_blank"
           >Docker</a

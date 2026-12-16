@@ -113,7 +113,8 @@ SPDX-License-Identifier: MIT
         @update:model-value="addLogoDark"
       />
       <template #fallback>
-        <v-alert color="primary" variant="outlined" class="bg-alertCard my-4">
+        <!-- Reserve space for the picker and uploads so the actions and footer stay below them. -->
+        <v-alert color="primary" variant="outlined" class="bg-alertCard my-4" min-height="900">
           {{ t('branding.loading') }}
         </v-alert>
       </template>

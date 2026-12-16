@@ -44,19 +44,19 @@ identify the copyright holders and licenses for individual files.
 The Starter Kit uses the following packages. [pnpm-lock.yaml](pnpm-lock.yaml) records the exact
 versions and transitive dependencies.
 
-| Package                                                           | License                                    |
-| ----------------------------------------------------------------- | ------------------------------------------ |
-| [@iarna/toml](https://github.com/iarna/iarna-toml)                | ISC                                        |
-| [@mdi/font](https://github.com/Templarian/MaterialDesign-Webfont) | Apache-2.0 for the fonts, MIT for the code |
-| [ajv](https://github.com/ajv-validator/ajv)                       | MIT                                        |
-| [h3](https://github.com/h3js/h3)                                  | MIT                                        |
-| [js-yaml](https://github.com/nodeca/js-yaml)                      | MIT                                        |
-| [jszip](https://github.com/Stuk/jszip)                            | MIT OR GPL-3.0-or-later                    |
-| [lz-string](https://github.com/pieroxy/lz-string)                 | MIT                                        |
-| [monaco-editor](https://github.com/microsoft/monaco-editor)       | MIT                                        |
-| [nuxt](https://github.com/nuxt/nuxt)                              | MIT                                        |
-| [nuxt-gtag](https://github.com/johannschopplich/nuxt-gtag)        | MIT                                        |
-| [pinia and @pinia/nuxt](https://github.com/vuejs/pinia)           | MIT                                        |
-| [vue and @vue/compiler-sfc](https://github.com/vuejs/core)        | MIT                                        |
-| [vue-router](https://github.com/vuejs/router)                     | MIT                                        |
-| [vuetify](https://github.com/vuetifyjs/vuetify)                   | MIT                                        |
+| Package                                                     | License                 |
+| ----------------------------------------------------------- | ----------------------- |
+| [@iarna/toml](https://github.com/iarna/iarna-toml)          | ISC                     |
+| [@mdi/js](https://github.com/Templarian/MaterialDesign-JS)  | Apache-2.0              |
+| [ajv](https://github.com/ajv-validator/ajv)                 | MIT                     |
+| [h3](https://github.com/h3js/h3)                            | MIT                     |
+| [js-yaml](https://github.com/nodeca/js-yaml)                | MIT                     |
+| [jszip](https://github.com/Stuk/jszip)                      | MIT OR GPL-3.0-or-later |
+| [lz-string](https://github.com/pieroxy/lz-string)           | MIT                     |
+| [monaco-editor](https://github.com/microsoft/monaco-editor) | MIT                     |
+| [nuxt](https://github.com/nuxt/nuxt)                        | MIT                     |
+| [nuxt-gtag](https://github.com/johannschopplich/nuxt-gtag)  | MIT                     |
+| [pinia and @pinia/nuxt](https://github.com/vuejs/pinia)     | MIT                     |
+| [vue and @vue/compiler-sfc](https://github.com/vuejs/core)  | MIT                     |
+| [vue-router](https://github.com/vuejs/router)               | MIT                     |
+| [vuetify](https://github.com/vuetifyjs/vuetify)             | MIT                     |

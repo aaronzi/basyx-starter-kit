@@ -58,3 +58,11 @@ jobs:
 
       - name: Build
         run: pnpm build
+
+      - name: Check Lighthouse scores on mobile and desktop
+        run: |
+          HOST=127.0.0.1 node .output/server/index.mjs &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:3000/ -o /dev/null
+          pnpm lighthouse --smoke

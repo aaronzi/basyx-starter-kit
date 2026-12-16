@@ -5,14 +5,10 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container
-    fluid
-    class="wizard d-flex align-start pa-0 mx-auto"
-    :class="{ 'wizard-compact': !mdAndUp, 'flex-column': !mdAndUp }"
-  >
+  <v-container fluid class="wizard d-flex align-start pa-0 mx-auto">
     <div
-      class="wizard-nav bg-background position-sticky"
-      :class="mdAndUp ? 'wizard-sidebar d-flex flex-column border-e' : 'w-100'"
+      class="wizard-nav bg-background position-sticky w-100"
+      :class="{ 'd-flex flex-column border-e': mdAndUp }"
     >
       <div class="d-flex justify-space-between align-center px-1 px-sm-3">
         <v-bottom-sheet
@@ -120,7 +116,7 @@ SPDX-License-Identifier: MIT
       <NuxtPage class="w-100" />
     </div>
 
-    <aside v-show="lgAndUp" ref="output" class="wizard-sidebar wizard-output position-sticky">
+    <aside ref="output" class="wizard-output position-sticky">
       <ClientOnly>
         <!-- Move the existing tree so an open summary survives a resize. -->
         <Teleport v-if="sheetTarget" :to="sheetTarget" :disabled="lgAndUp">
@@ -274,20 +270,29 @@ watch(
 .wizard {
   max-width: 1600px;
 }
-.wizard-sidebar,
+.wizard-output,
 .wizard-nav {
   top: var(--v-layout-top);
 }
 .wizard-nav {
   z-index: 4;
 }
-.wizard-sidebar {
-  flex: 0 0 clamp(224px, 17vw, 260px);
-  max-height: calc(100dvh - var(--v-layout-top) - var(--v-layout-bottom));
-  overflow-y: auto;
+/* Match the app's display thresholds, which differ from Vuetify's CSS utilities. */
+@media (width < 1280px) {
+  .wizard-output {
+    display: none;
+  }
 }
-.wizard-output {
-  flex-basis: clamp(292px, 23vw, 360px);
+@media (min-width: 960px) {
+  .wizard-nav,
+  .wizard-output {
+    flex: 0 0 clamp(224px, 17vw, 260px);
+    max-height: calc(100dvh - var(--v-layout-top) - var(--v-layout-bottom));
+    overflow-y: auto;
+  }
+  .wizard-output {
+    flex-basis: clamp(292px, 23vw, 360px);
+  }
 }
 .wizard-content {
   min-width: 0;
@@ -310,8 +315,8 @@ watch(
   min-height: 44px;
   padding-block: 6px;
 }
-.wizard-compact .wizard-nav :deep(.v-btn__content),
-.wizard-compact :deep(.wizard-actions .v-btn__content),
+.wizard .wizard-nav :deep(.v-btn__content),
+.wizard :deep(.wizard-actions .v-btn__content),
 .wizard-content :deep(.v-btn--block .v-btn__content) {
   overflow-wrap: anywhere;
   min-width: 0;
@@ -344,44 +349,49 @@ watch(
   hyphens: auto;
   overflow-wrap: anywhere;
 }
-.wizard-compact :deep(.v-breadcrumbs) {
-  display: none;
-}
-.wizard-compact .wizard-content {
-  padding-top: 4px;
-  max-width: 800px;
-}
-.wizard-compact :deep(.wizard-actions) {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 4;
-  height: var(--wizard-actions-height);
-  padding: 8px max(12px, (100% - 752px) / 2) calc(8px + env(safe-area-inset-bottom)) !important;
-  margin: 0 !important;
-  background: rgb(var(--v-theme-background));
-  border-top: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
-}
-.wizard-compact :deep(.wizard-actions .v-spacer) {
-  display: none;
-}
-.wizard-compact :deep(.wizard-actions .v-btn) {
-  flex: 1 1 0;
-  min-width: 0;
-  height: 100%;
-  min-height: 46px;
-  border-radius: 8px;
-  padding-inline: 8px;
-  font-size: 1rem;
-}
-.wizard-compact :deep(.wizard-actions .v-btn.text-primary) {
-  background: #0074a6;
-  color: white !important;
-}
 :global(html:has(.wizard)) {
   scroll-padding-block: 78px 64px;
 }
-:global(html:has(.wizard-compact)) {
-  --wizard-actions-height: calc(max(64px, 2.5rem + 18px) + env(safe-area-inset-bottom));
-  scroll-padding-block: 132px calc(var(--wizard-actions-height) + 24px);
+@media (width < 960px) {
+  .wizard {
+    flex-direction: column;
+  }
+  .wizard :deep(.v-breadcrumbs) {
+    display: none;
+  }
+  .wizard .wizard-content {
+    padding-top: 4px;
+    max-width: 800px;
+  }
+  .wizard :deep(.wizard-actions) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 4;
+    height: var(--wizard-actions-height);
+    padding: 8px max(12px, (100% - 752px) / 2) calc(8px + env(safe-area-inset-bottom)) !important;
+    margin: 0 !important;
+    background: rgb(var(--v-theme-background));
+    border-top: thin solid rgba(var(--v-border-color), var(--v-border-opacity));
+  }
+  .wizard :deep(.wizard-actions .v-spacer) {
+    display: none;
+  }
+  .wizard :deep(.wizard-actions .v-btn) {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 100%;
+    min-height: 46px;
+    border-radius: 8px;
+    padding-inline: 8px;
+    font-size: 1rem;
+  }
+  .wizard :deep(.wizard-actions .v-btn.text-primary) {
+    background: #0074a6;
+    color: white !important;
+  }
+  :global(html:has(.wizard)) {
+    --wizard-actions-height: calc(max(64px, 2.5rem + 18px) + env(safe-area-inset-bottom));
+    scroll-padding-block: 132px calc(var(--wizard-actions-height) + 24px);
+  }
 }
 </style>

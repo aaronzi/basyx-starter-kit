@@ -9,6 +9,7 @@ import { languageCodes, localizedPath, publicPaths } from './i18n/routes';
 export default defineNuxtConfig({
   compatibilityDate: '2024-04-03',
   devtools: { enabled: true },
+  nitro: { compressPublicAssets: true },
   experimental: {
     writeEarlyHints: false,
   },
@@ -27,6 +28,7 @@ export default defineNuxtConfig({
     },
   ],
   gtag: {
+    initMode: 'manual',
     id: 'G-JRF51QQK43',
     config: {
       anonymize_ip: true,
@@ -59,6 +61,16 @@ export default defineNuxtConfig({
     },
   },
   hooks: {
+    'build:manifest'(manifest) {
+      // Keep optional editors, their workers and ZIP generation out of SSR prefetch hints.
+      for (const chunk of Object.values(manifest)) {
+        if (chunk.dynamicImports) {
+          chunk.dynamicImports = chunk.dynamicImports.filter(
+            id => !id.includes('monacoRuntime') && !id.includes('jszip')
+          );
+        }
+      }
+    },
     'pages:extend'(pages) {
       for (const page of pages) {
         for (const route of [page, ...(page.children ?? [])]) {

@@ -2,12 +2,13 @@
 //
 // SPDX-License-Identifier: MIT
 
-// import this after install `@mdi/font` package
-import '@mdi/font/css/materialdesignicons.css';
 import 'vuetify/styles';
-import { createVuetify } from 'vuetify';
+import { camelize, h } from 'vue';
+import { createVuetify, type IconProps } from 'vuetify';
+import { aliases, mdi } from 'vuetify/iconsets/mdi-svg';
 import { browserLanguage, isLanguage, type Language, messages } from '@/i18n/language';
 import { basePath, localizedPath, pathLanguage, publicPaths } from '@/i18n/routes';
+import * as icons from '@/utils/icons';
 
 export default defineNuxtPlugin(app => {
   const preference = useCookie<Language | null>('language', { maxAge: 31536000, sameSite: 'lax' });
@@ -47,7 +48,18 @@ export default defineNuxtPlugin(app => {
   const vuetify = createVuetify({
     ssr: true,
     locale: { locale: language.value, messages },
-    components: {},
+    icons: {
+      defaultSet: 'starter',
+      aliases,
+      sets: {
+        starter: {
+          component: (props: IconProps) => {
+            const key = camelize(String(props.icon)) as keyof typeof icons;
+            return h(mdi.component, { ...props, icon: icons[key] });
+          },
+        },
+      },
+    },
     display: {
       thresholds: {
         xs: 0,
@@ -64,7 +76,8 @@ export default defineNuxtPlugin(app => {
         light: {
           dark: false,
           colors: {
-            primary: '#009ee2',
+            primary: '#006a9c',
+            success: '#247139',
             wizardLink: '#006a9c',
             title: '#009ee2',
             header: '#303030',

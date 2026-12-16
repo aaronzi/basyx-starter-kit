@@ -84,7 +84,7 @@ SPDX-License-Identifier: MIT
       <span class="d-none d-sm-inline-block">Eclipse BaSyx™</span>
       —
       <a
-        class="text-decoration-none on-surface"
+        class="text-decoration-underline on-surface"
         href="https://opensource.org/licenses/mit-license.php"
         rel="noopener noreferrer"
         target="_blank"
@@ -92,11 +92,11 @@ SPDX-License-Identifier: MIT
         {{ t('links.license') }}
       </a>
       <span class="mx-1">·</span>
-      <NuxtLink class="text-decoration-none on-surface" to="/impressum">{{
+      <NuxtLink class="text-decoration-underline on-surface" to="/impressum">{{
         t('links.imprintTitle')
       }}</NuxtLink>
       <span class="mx-1">·</span>
-      <NuxtLink class="text-decoration-none on-surface" to="/datenschutz">{{
+      <NuxtLink class="text-decoration-underline on-surface" to="/datenschutz">{{
         t('links.privacyTitle')
       }}</NuxtLink>
     </div>
@@ -178,13 +178,13 @@ SPDX-License-Identifier: MIT
               hide-details
               class="mr-2"
               :label="
-                indeterminate
+                !savedConsent
                   ? t('consent.unset')
-                  : currentConsent
+                  : savedConsent === 'granted'
                     ? t('consent.accepted')
                     : t('consent.denied')
               "
-              :indeterminate="indeterminate"
+              :indeterminate="!savedConsent"
             />
           </v-col>
           <v-col cols="12" sm="6">
@@ -204,7 +204,7 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { useDisplay, useTheme } from 'vuetify';
 import { useTranslations } from '@/i18n/language';
 
@@ -218,62 +218,16 @@ const theme = useTheme();
 const { lgAndUp, mdAndUp, xs } = useDisplay();
 
 const cookieDialog = ref(false);
-const currentConsent = ref(false);
-const consent = ref(true);
-const indeterminate = ref(false);
-
+const { $consent: savedConsent } = useNuxtApp();
+const consent = ref(false);
 const isDarkTheme = computed(() => theme.global.current.value.dark);
 
-function getCookieStatus(): void {
-  const consentCookie = useCookie('consent', { maxAge: 31536000 }); // 1 year
-  if (consentCookie.value === 'granted') {
-    consent.value = true;
-    currentConsent.value = true;
-    indeterminate.value = false;
-  } else if (consentCookie.value === 'denied') {
-    consent.value = false;
-    currentConsent.value = false;
-    indeterminate.value = false;
-  } else {
-    indeterminate.value = true;
-  }
-}
-
 function updateConsent(): void {
-  const { gtag } = useGtag();
-  if (typeof gtag !== 'function') {
-    return;
-  }
-
-  if (!consent.value) {
-    gtag('consent', 'update', {
-      ad_storage: 'denied',
-      analytics_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied',
-    });
-    document.cookie = 'consent=denied; max-age=31536000'; // 1 year
-    currentConsent.value = false;
-  } else {
-    gtag('consent', 'update', {
-      ad_storage: 'granted',
-      analytics_storage: 'granted',
-      ad_user_data: 'granted',
-      ad_personalization: 'granted',
-    });
-    document.cookie = 'consent=granted; max-age=31536000'; // 1 year
-    currentConsent.value = true;
-  }
+  savedConsent.value = consent.value ? 'granted' : 'denied';
 }
 
-onMounted(() => {
-  getCookieStatus();
-});
-
-watch(cookieDialog, newValue => {
-  if (newValue) {
-    getCookieStatus();
-  }
+watch(cookieDialog, open => {
+  if (open) consent.value = savedConsent.value === 'granted';
 });
 </script>
 

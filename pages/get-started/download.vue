@@ -102,7 +102,6 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script setup lang="ts">
-import JSZip from 'jszip';
 import { computed, onMounted, ref, watch } from 'vue';
 import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
@@ -232,6 +231,7 @@ async function downloadAsZip(): Promise<void> {
       return;
     }
     const privateKeyPem = await generateRsaPrivateKeyPem();
+    const { default: JSZip } = await import('jszip');
     const zip = new JSZip();
 
     const aasFolder = zip.folder('aas');

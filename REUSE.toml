@@ -9,6 +9,7 @@ version = 1
 path = [
   ".prettierrc",
   "package.json",
+  "docs/lighthouse.csv",
   "i18n/locales/*.json",
   "tsconfig.json",
   "server/tsconfig.json",

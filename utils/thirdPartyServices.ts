@@ -225,7 +225,11 @@ export function parseThirdPartyServiceCatalog(source: string): ThirdPartyService
 }
 
 export async function loadThirdPartyServiceCatalog(): Promise<ThirdPartyService[]> {
-  const response = await fetch('/third-party-services.yaml');
+  const path = '/third-party-services.yaml';
+  if (import.meta.server) {
+    return parseThirdPartyServiceCatalog(await $fetch(path, { responseType: 'text' }));
+  }
+  const response = await fetch(path);
   if (!response.ok) throw new Error(`Catalogue request failed: ${response.status}`);
   return parseThirdPartyServiceCatalog(await response.text());
 }

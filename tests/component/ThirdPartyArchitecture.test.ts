@@ -145,6 +145,32 @@ describe('third-party CPU architecture switch', () => {
     wrapper.unmount();
   });
 
+  it('waits for legacy hash restoration with an immediately available catalog', async () => {
+    const store = useAppStore();
+    store.initializeStarterDefaults();
+    const snapshot = store.createSerializableSnapshot();
+    snapshot.thirdPartyArchitecture = 'arm64';
+    snapshot.thirdPartyServices = [{ id: 'worker', values: { imageTag: 'saved' } }];
+    let restored!: () => void;
+    const configReady = new Promise<void>(resolve => {
+      restored = resolve;
+    });
+    vi.stubGlobal('useNuxtApp', () => ({ $configReady: configReady }));
+    window.location.hash = '#cfg=v1.example';
+    try {
+      const wrapper = await openPage();
+      store.applySerializableSnapshot(snapshot);
+      restored();
+      await flushPromises();
+      expect(wrapper.find('[data-architecture]').attributes('data-selected')).toBe('arm64');
+      expect(wrapper.text()).toContain('Remove');
+      expect(images().worker?.image).toBe('example/worker:saved');
+      wrapper.unmount();
+    } finally {
+      window.location.hash = '';
+    }
+  });
+
   it('restores a saved target architecture instead of changing it to the browser architecture', async () => {
     const store = useAppStore();
     store.initializeStarterDefaults();

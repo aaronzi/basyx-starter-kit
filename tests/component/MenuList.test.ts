@@ -31,6 +31,7 @@ describe('MenuList component', () => {
       },
     });
 
+    expect(wrapper.attributes('role')).toBe('navigation');
     const links = wrapper.findAll('a');
     expect(links).toHaveLength(15);
     const active = wrapper.get('[aria-current="step"]');

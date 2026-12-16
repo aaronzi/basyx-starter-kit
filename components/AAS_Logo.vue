@@ -14,8 +14,8 @@ SPDX-License-Identifier: MIT
     y="0px"
     viewBox="0 0 245.15 223.11"
     style="enable-background: new 0 0 245.15 223.11"
-    :width="mdAndUp ? '90px' : '60px'"
-    :height="mdAndUp ? '90px' : '60px'"
+    width="60"
+    height="60"
     xml:space="preserve"
   >
     <g>
@@ -207,7 +207,6 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { toRefs } from 'vue';
-import { useDisplay } from 'vuetify';
 
 defineOptions({
   name: 'AasLogo',
@@ -215,7 +214,14 @@ defineOptions({
 
 const props = defineProps<{ fillColor: string }>();
 
-const { mdAndUp } = useDisplay();
-
 const { fillColor } = toRefs(props);
 </script>
+
+<style scoped>
+@media (min-width: 960px) {
+  svg {
+    width: 90px;
+    height: 90px;
+  }
+}
+</style>

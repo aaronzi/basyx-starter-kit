@@ -13,7 +13,11 @@ SPDX-License-Identifier: MIT
     </template>
     <template #consent>
       <!-- Cookies Panel -->
-      <v-sheet v-if="showConsent" color="cardHeader" class="border-b">
+      <v-sheet
+        v-if="consent !== 'granted' && consent !== 'denied'"
+        color="cardHeader"
+        class="border-b"
+      >
         <v-container
           fluid
           max-width="1200"
@@ -23,7 +27,7 @@ SPDX-License-Identifier: MIT
             <div>{{ t('consent.analytics') }}</div>
             <div>{{ t('consent.explanation') }}</div>
           </div>
-          <v-btn variant="outlined" min-height="44" class="px-3" @click="acceptConsent(false)">{{
+          <v-btn variant="outlined" min-height="44" class="px-3" @click="consent = 'denied'">{{
             t('consent.decline')
           }}</v-btn>
           <v-btn
@@ -31,7 +35,7 @@ SPDX-License-Identifier: MIT
             min-height="44"
             color="grey-darken-3"
             class="px-3"
-            @click="acceptConsent(true)"
+            @click="consent = 'granted'"
             >{{ t('consent.accept') }}</v-btn
           >
         </v-container>
@@ -41,7 +45,6 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue';
 import { useLocale } from 'vuetify';
 import { useTranslations } from '@/i18n/language';
 import { CONFIG_QUERY_KEY } from '@/utils/configPersistence';
@@ -55,43 +58,27 @@ const t = useTranslations();
 const { current } = useLocale();
 const route = useRoute();
 const { siteUrl } = useRuntimeConfig().public;
-const { gtag } = useGtag();
+const { $consent: consent } = useNuxtApp();
 
 useHead(() =>
   pageHead(siteUrl, route.path, Object.hasOwn(route.query, CONFIG_QUERY_KEY), current.value, t)
 );
-
-// Cookie consent management
-const consentCookie = useCookie('consent', { maxAge: 31536000 }); // 1 year
-
-const showConsent = ref(consentCookie.value !== 'granted' && consentCookie.value !== 'denied');
-
-function acceptConsent(consent: boolean): void {
-  showConsent.value = false;
-
-  if (typeof gtag === 'function') {
-    if (!consent) {
-      gtag('consent', 'update', {
-        ad_storage: 'denied',
-        analytics_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-      });
-      document.cookie = 'consent=denied; max-age=31536000'; // 1 year
-    } else {
-      gtag('consent', 'update', {
-        ad_storage: 'granted',
-        analytics_storage: 'granted',
-        ad_user_data: 'granted',
-        ad_personalization: 'granted',
-      });
-      document.cookie = 'consent=granted; max-age=31536000'; // 1 year
-    }
-  }
-}
 </script>
 
 <style>
+.v-input--disabled .v-input__details {
+  opacity: 1;
+}
+
+.v-input:not(.v-input--error) .v-messages {
+  color: rgb(var(--v-theme-normalText));
+  opacity: 0.85;
+}
+
+.v-field .v-field-label {
+  --v-medium-emphasis-opacity: 0.72;
+}
+
 div.v-switch__track {
   background-color: #424242 !important;
 }

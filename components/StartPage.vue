@@ -8,12 +8,12 @@ SPDX-License-Identifier: MIT
   <v-container style="min-height: 100%" class="d-flex align-center justify-center">
     <div class="w-100 w-lg-80 w-xl-50 w-xxl-50 text-center">
       <div class="d-flex justify-center mb-4">
-        <v-img
-          :height="mdAndUp ? 150 : 80"
-          :width="mdAndUp ? 150 : 80"
+        <img
+          class="brand-icon"
+          width="80"
+          height="80"
           src="@/assets/Icon_BaSyx.svg"
           :alt="t('links.logo')"
-          aspect-ratio="1"
         />
       </div>
 
@@ -45,7 +45,7 @@ SPDX-License-Identifier: MIT
               }}</v-list-item-title>
               <v-list-item-subtitle class="text-wrap text-subtitle-2 text-md-subtitle-1">
                 <span>{{ t('home.start') }}</span>
-                <span v-if="mdAndUp">
+                <span class="start-detail">
                   - <v-kbd>{{ t('home.twins') }}</v-kbd> {{ t('home.tailored') }}</span
                 >
               </v-list-item-subtitle>
@@ -61,7 +61,7 @@ SPDX-License-Identifier: MIT
           xs="12"
           sm="12"
           md="6"
-          :class="mdAndUp ? '' : 'py-1'"
+          class="resource-link"
         >
           <!-- <v-card v-if="link.id !== 2" append-icon="mdi-open-in-new" class="py-4" color="surface-variant" :href="link.link" target="_blank" :prepend-icon="link.icon" rel="noopener noreferrer" rounded="lg" :subtitle="link.subtitle" :title="link.title" variant="text"> -->
           <v-card
@@ -118,7 +118,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useDisplay, useTheme } from 'vuetify';
+import { useTheme } from 'vuetify';
 import { usePagePath, useTranslations } from '@/i18n/language';
 import { introduction } from '@/i18n/routes';
 import { useAppStore } from '@/stores/app';
@@ -143,7 +143,6 @@ type Link = {
 const pagePath = usePagePath();
 const theme = useTheme();
 const appStore = useAppStore();
-const { mdAndUp } = useDisplay();
 
 const links = computed<Link[]>(() => [
   {
@@ -188,6 +187,21 @@ function resetStore(): void {
 </script>
 
 <style scoped>
+@media (width < 960px) {
+  .start-detail {
+    display: none;
+  }
+  .resource-link {
+    padding-block: 4px;
+  }
+}
+@media (min-width: 960px) {
+  .brand-icon {
+    width: 150px;
+    height: 150px;
+  }
+}
+
 .custom-gradient-overlay .v-overlay__scrim {
   background: linear-gradient(
     45deg,

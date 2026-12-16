@@ -12,7 +12,7 @@ SPDX-License-Identifier: MIT
     <p class="text-normalText mt-3 mb-2 text-subtitle-1">
       <a
         class="text-primary"
-        style="text-decoration: none"
+        style="text-decoration: underline"
         href="https://industrialdigitaltwin.org/wp-content/uploads/2023/03/IDTA-02008-1-1_Submodel_TimeSeriesData.pdf"
         target="_blank"
         >{{ t('nav.timeSeries') }}</a
@@ -23,7 +23,7 @@ SPDX-License-Identifier: MIT
       {{ t('timeSeries.here') }}
       <a
         class="text-primary"
-        style="text-decoration: none"
+        style="text-decoration: underline"
         href="https://www.influxdata.com/"
         target="_blank"
         >InfluxDB</a
@@ -31,7 +31,7 @@ SPDX-License-Identifier: MIT
       {{ t('timeSeries.database') }}
       <a
         class="text-primary"
-        style="text-decoration: none"
+        style="text-decoration: underline"
         href="https://www.influxdata.com/time-series-platform/telegraf/"
         target="_blank"
         >Telegraf</a

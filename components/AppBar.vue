@@ -9,7 +9,7 @@ SPDX-License-Identifier: MIT
     <v-container class="d-flex align-center pa-0 px-sm-4" fluid max-width="1600">
       <!-- BaSyx Logo -->
       <v-btn variant="text" :to="pagePath('/')" height="44" class="px-3">
-        <v-img src="@/assets/Logo_BaSyx_wide.svg" contain :width="120" :alt="t('links.logo')" />
+        <img src="@/assets/Logo_BaSyx_wide.svg" width="120" height="28" :alt="t('links.logo')" />
       </v-btn>
       <v-spacer />
       <v-divider vertical length="24" class="align-self-center mr-2 d-none d-sm-flex" />

@@ -25,6 +25,7 @@ SPDX-License-Identifier: MIT
       <div id="cpu-architecture-label" class="text-subtitle-2 mb-2">{{ t('services.cpu') }}</div>
       <v-btn-toggle
         :model-value="architecture"
+        :disabled="restoring"
         mandatory
         divided
         color="primary"
@@ -108,7 +109,9 @@ SPDX-License-Identifier: MIT
             <v-btn
               class="align-self-end align-self-sm-center"
               min-height="44"
-              :disabled="Boolean(architectureError(service)) && !isSelected(service.id)"
+              :disabled="
+                restoring || (Boolean(architectureError(service)) && !isSelected(service.id))
+              "
               :color="isSelected(service.id) ? 'secondary' : 'primary'"
               :prepend-icon="isSelected(service.id) ? 'mdi-minus' : 'mdi-plus'"
               :variant="isSelected(service.id) ? 'text' : 'tonal'"
@@ -258,7 +261,7 @@ SPDX-License-Identifier: MIT
         variant="tonal"
         color="primary"
         append-icon="mdi-arrow-right"
-        :disabled="!isConfigurationComplete"
+        :disabled="restoring || !isConfigurationComplete"
         @click="goNext"
         >{{ t('common.next') }}</v-btn
       >
@@ -274,7 +277,7 @@ import { catalogue } from '@/i18n/locales/en.json';
 import { type ThirdPartyServiceSelection, useAppStore } from '@/stores/app';
 import { type ClientArchitecture, detectClientArchitecture } from '@/utils/clientArchitecture';
 import { findComposePortConflicts } from '@/utils/composePorts';
-import { isSensitiveKey } from '@/utils/configPersistence';
+import { isSensitiveKey, readConfigHashFromUrl } from '@/utils/configPersistence';
 import {
   buildThirdPartyServiceCompose,
   defaultThirdPartyValues,
@@ -297,7 +300,12 @@ type FieldValues = Record<string, string | number | boolean | undefined>;
 type ReferenceOption = { title: string; value: string };
 
 const appStore = useAppStore();
-const services = ref<ThirdPartyService[]>([]);
+// Render the public catalogue on first paint. Only the browser can restore CPU-specific choices.
+const catalogRequest = useAsyncData('third-party-catalog', () => loadThirdPartyServiceCatalog(), {
+  default: () => [] as ThirdPartyService[],
+});
+const services = catalogRequest.data;
+const restoring = ref(true);
 const architecture = ref<'amd64' | 'arm64'>(appStore.thirdPartyArchitecture || 'amd64');
 const detectedArchitecture = ref<ClientArchitecture>('unknown');
 const selected = ref<Record<string, FieldValues>>({});
@@ -594,15 +602,14 @@ watch(
 
 onMounted(async () => {
   try {
-    const [catalog, detected] = await Promise.all([
-      loadThirdPartyServiceCatalog(),
-      detectClientArchitecture(),
-    ]);
+    // Legacy links restore after hydration, even when the catalog is already available.
+    if (readConfigHashFromUrl(window.location.hash)) await useNuxtApp().$configReady;
+    const [catalog, detected] = await Promise.all([catalogRequest, detectClientArchitecture()]);
+    if (catalog.error.value) throw catalog.error.value;
     detectedArchitecture.value = detected;
     const savedArchitecture = appStore.thirdPartyArchitecture;
     architecture.value = savedArchitecture || (detected === 'arm64' ? 'arm64' : 'amd64');
     appStore.thirdPartyArchitecture = architecture.value;
-    services.value = catalog;
     const restored = new Map(
       appStore.getThirdPartyServices.map(selection => [selection.id, selection.values])
     );
@@ -622,6 +629,8 @@ onMounted(async () => {
   } catch (error) {
     loadError.value = () =>
       error instanceof Error ? t('services.error') + ' ' + error.message : t('services.error');
+  } finally {
+    restoring.value = false;
   }
 });
 </script>

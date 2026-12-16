@@ -49,8 +49,5 @@ SPDX-License-Identifier: MIT
 
   a
     color: rgb(var(--v-theme-primary))
-    text-decoration: none
-
-    &:hover
-      text-decoration: underline
+    text-decoration: underline
 </style>

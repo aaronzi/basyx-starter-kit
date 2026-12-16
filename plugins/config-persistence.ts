@@ -29,7 +29,7 @@ function waitForHydrationFrame(): Promise<void> {
   });
 }
 
-export default defineNuxtPlugin(async () => {
+export default defineNuxtPlugin(() => {
   const appStore = useAppStore();
   const router = useRouter();
   const route = useRoute();
@@ -56,7 +56,7 @@ export default defineNuxtPlugin(async () => {
   let hasWarnedForLongUrl = false;
   let hasBootstrapped = false;
 
-  nuxtApp.hook('app:mounted', async () => {
+  async function bootstrap(): Promise<void> {
     await waitForHydrationFrame();
 
     const initialHashEncoded = readConfigHashFromUrl(window.location.hash);
@@ -81,6 +81,10 @@ export default defineNuxtPlugin(async () => {
     };
     lastCanonicalPayload = canonicalStringify(initialPayload);
     hasBootstrapped = true;
+  }
+
+  const configReady = new Promise<void>(resolve => {
+    nuxtApp.hook('app:mounted', () => bootstrap().finally(resolve));
   });
 
   watch(
@@ -132,4 +136,6 @@ export default defineNuxtPlugin(async () => {
     },
     { deep: true, flush: 'post' }
   );
+
+  return { provide: { configReady } };
 });

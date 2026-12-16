@@ -269,7 +269,7 @@ SPDX-License-Identifier: MIT
 <script setup lang="ts">
 import type { ComposeService } from '@/utils/optionalServices';
 import { computed, nextTick, onMounted, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { catalogue } from '@/i18n/locales/en.json';
 import { type ThirdPartyServiceSelection, useAppStore } from '@/stores/app';
 import { type ClientArchitecture, detectClientArchitecture } from '@/utils/clientArchitecture';
@@ -292,10 +292,6 @@ import {
 const t = useTranslations();
 
 defineOptions({ name: 'AdditionalServices' });
-useSeoMeta({
-  title: () => t('nav.services') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.services') + ' | Eclipse BaSyx™',
-});
 
 type FieldValues = Record<string, string | number | boolean | undefined>;
 type ReferenceOption = { title: string; value: string };
@@ -309,11 +305,7 @@ const expanded = ref<string[]>([]);
 const referenceMenus = ref<Record<string, boolean>>({});
 const search = ref('');
 const loadError = ref<() => string>();
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.services'), to: '/get-started/deployment/additional-services' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.services');
 
 // The YAML catalogue can also contain custom entries. Keep unrecognised text as supplied.
 const catalogueText = computed(() => {

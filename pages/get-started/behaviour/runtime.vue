@@ -332,7 +332,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { envBoolean, envNumber, readServiceEnvironment } from '@/utils/dockerEnvironment';
 import { mcpClientCommands, readMcpSettings } from '@/utils/mcp';
@@ -340,11 +340,6 @@ import { mcpClientCommands, readMcpSettings } from '@/utils/mcp';
 const t = useTranslations();
 
 defineOptions({ name: 'RuntimeConfiguration' });
-
-useSeoMeta({
-  title: () => t('runtime.title') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('runtime.title') + ' | Eclipse BaSyx™',
-});
 
 const MIB = 1024 * 1024;
 const DEFAULTS = {
@@ -382,11 +377,7 @@ const DEFAULTS = {
 
 const appStore = useAppStore();
 const compose = computed(() => appStore.getDockerComposeConfig?.value);
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('runtime.title'), to: '/get-started/behaviour/runtime' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('runtime.title');
 const verificationModes = ['off', 'permissive', 'strict'];
 
 const strictVerification = ref(DEFAULTS.strictVerification);

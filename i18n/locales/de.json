@@ -164,6 +164,10 @@
     "image": "Image"
   },
   "home": {
+    "industry": "Industrie 4.0",
+    "preview": "Erstellen Sie digitale Zwillinge mit Verwaltungsschalen (AAS).",
+    "title": "Digitale Zwillinge mit Verwaltungsschalen",
+    "description": "Erstellen Sie digitale Zwillinge für die Industrie 4.0 mit Verwaltungsschalen (Asset Administration Shells, AAS). Das Eclipse BaSyx Starter Kit erzeugt die Docker Compose-Dateien.",
     "start": "Neues BaSyx-Projekt starten",
     "twins": "Digitale Zwillinge",
     "tailored": "nach Ihren Anforderungen.",
@@ -578,11 +582,14 @@
     "copyLink": "Link kopieren"
   },
   "intro": {
+    "preview": "Konfigurieren Sie Ihre AAS-Dienste und laden Sie das Docker Compose-Setup herunter.",
+    "title": "Eclipse BaSyx mit Docker Compose einrichten",
+    "stepDescription": "Eclipse BaSyx Starter Kit für Docker Compose – Einstellungen für den Schritt „{0}“.",
     "interactive": "Interaktive BaSyx-Konfiguration",
     "migration": "Das Starter Kit unterstützt jetzt BaSyx Go. Für Hilfe beim Wechsel von BaSyx Java schreiben Sie uns eine",
     "mail": "E-Mail",
     "welcome": "Neu bei BaSyx? Hier sind Sie richtig!",
-    "description": "Das BaSyx Starter Kit führt Sie in wenigen Schritten zu einer startklaren Umgebung mit Docker Compose, Infrastrukturkonfiguration und optionalen Erweiterungen zur Visualisierung.",
+    "description": "Konfigurieren Sie BaSyx Go und die AAS Web UI und laden Sie die Docker Compose-Dateien als ZIP-Archiv herunter. Zum Starten der Dienste benötigen Sie Docker.",
     "start": "Los geht’s",
     "what": "Was ist BaSyx?",
     "framework": "Eclipse BaSyx ist ein Open-Source-Framework für die Entwicklung und Nutzung digitaler Zwillinge in der Industrie 4.0. Als Middleware verbindet BaSyx reale Objekte mit ihren digitalen Abbildern.",

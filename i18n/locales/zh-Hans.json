@@ -164,6 +164,10 @@
     "image": "镜像"
   },
   "home": {
+    "industry": "工业 4.0",
+    "preview": "使用资产管理壳（AAS）构建数字孪生。",
+    "title": "使用资产管理壳构建数字孪生",
+    "description": "使用资产管理壳（Asset Administration Shell，AAS）构建工业 4.0 数字孪生。通过 Eclipse BaSyx Starter Kit 配置服务并下载 Docker Compose 部署文件。",
     "start": "使用 BaSyx 创建新项目",
     "twins": "数字孪生",
     "tailored": "满足您的需求。",
@@ -578,11 +582,14 @@
     "copyLink": "复制链接"
   },
   "intro": {
+    "preview": "配置 AAS 服务并下载 Docker Compose 部署文件。",
+    "title": "使用 Docker Compose 部署 Eclipse BaSyx",
+    "stepDescription": "在 Eclipse BaSyx Starter Kit 的“{0}”步骤中配置 Docker Compose 部署。",
     "interactive": "BaSyx 交互式配置",
     "migration": "Starter Kit 现已支持 BaSyx Go。如需从 BaSyx Java 迁移的帮助，请给我们发送",
     "mail": "邮件",
     "welcome": "首次使用 BaSyx？从这里开始！",
-    "description": "BaSyx Starter Kit 只需几个步骤即可生成可直接运行的环境，包括 Docker Compose、基础设施配置和可选的可视化扩展。",
+    "description": "配置 BaSyx Go 和 AAS Web UI，然后下载包含 Docker Compose 文件的 ZIP 压缩包。运行这些服务需要安装 Docker。",
     "start": "开始配置",
     "what": "什么是 BaSyx？",
     "framework": "Eclipse BaSyx 是用于工业 4.0 数字孪生开发和应用的开源框架。作为中间件，BaSyx 将实际资产与其数字表示连接起来。",

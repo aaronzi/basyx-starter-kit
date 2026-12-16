@@ -73,7 +73,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 
 const t = useTranslations();
@@ -82,18 +82,9 @@ defineOptions({
   name: 'ContainerConfig',
 });
 
-useSeoMeta({
-  title: () => t('nav.containers') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.containers') + ' | Eclipse BaSyx™',
-});
-
 const appStore = useAppStore();
 
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.containers'), to: '/get-started/deployment/container-config' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.containers');
 
 const dockerCompose = computed(() => appStore.getDockerComposeConfig?.value);
 

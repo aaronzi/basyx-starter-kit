@@ -164,6 +164,10 @@
     "image": "Image"
   },
   "home": {
+    "industry": "Industrie 4.0",
+    "preview": "Maak digitale tweelingen met Asset Administration Shells (AAS).",
+    "title": "Digitale tweelingen met Asset Administration Shells",
+    "description": "Maak digitale tweelingen voor Industrie 4.0 met Asset Administration Shells (AAS). Genereer uw Docker Compose-bestanden met de Eclipse BaSyx Starter Kit.",
     "start": "Start een nieuw BaSyx-project",
     "twins": "Digitale tweelingen",
     "tailored": "op maat.",
@@ -578,11 +582,14 @@
     "copyLink": "Link kopiëren"
   },
   "intro": {
+    "preview": "Configureer uw AAS-diensten en download uw Docker Compose-configuratie.",
+    "title": "Eclipse BaSyx instellen met Docker Compose",
+    "stepDescription": "Stel uw Docker Compose-implementatie in bij de stap ‘{0}’ van de Eclipse BaSyx Starter Kit.",
     "interactive": "Interactieve BaSyx-configuratie",
     "migration": "De Starter Kit ondersteunt nu BaSyx Go. Voor hulp bij de overstap van BaSyx Java stuurt u ons een",
     "mail": "e-mail",
     "welcome": "Nieuw bij BaSyx? U bent hier aan het juiste adres!",
-    "description": "De BaSyx Starter Kit begeleidt u in enkele stappen naar een werkende installatie met Docker Compose, infrastructuurconfiguratie en optionele visualisatie-uitbreidingen.",
+    "description": "Configureer BaSyx Go en de AAS Web UI en download uw Docker Compose-bestanden als zipbestand. U hebt Docker nodig om de diensten te starten.",
     "start": "Beginnen",
     "what": "Wat is BaSyx?",
     "framework": "Eclipse BaSyx is een opensourceframework voor de ontwikkeling en het gebruik van digitale tweelingen in Industrie 4.0. Als middleware verbindt BaSyx assets met hun digitale representaties.",

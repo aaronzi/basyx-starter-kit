@@ -35,8 +35,29 @@ Simplified Chinese, Japanese or Dutch. Select **Browser language** to follow the
 A manual choice is saved in a cookie for one year. It stays out of shared configuration links
 and generated files. The original German legal notices are unchanged.
 
+The home page and wizard introduction also have direct language links such as `/de` and
+`/de/get-started/introduction`. The URL selects the language for that visit without changing
+your saved choice. Unprefixed links continue to use your saved choice or browser language.
+
 The interface uses Vuetify's locale support. Add messages to [the English catalogue](i18n/locales/en.json)
 and the corresponding files in [i18n/locales](i18n/locales). Run `pnpm test:unit` to check keys and placeholders.
+
+## Search and sharing
+
+The sitemap lists the home page and introduction in each language. These pages link to each
+translation with `hreflang` and use English as the fallback. The remaining wizard steps require
+configuration context. They, the German legal notices and any URL with a `cfg` query parameter
+use `noindex`. Crawlers can read that instruction because `robots.txt` allows access.
+Shared URLs remain accessible to anyone with the link.
+
+Canonical links, social previews, `/robots.txt` and `/sitemap.xml` use `https://basyx.org`.
+For a deployment on a different domain, set `NUXT_PUBLIC_SITE_URL` to its public origin.
+
+The [social cards](public/social) use the BaSyx icon and the `home.preview` and `intro.preview`
+messages. When changing these messages, update the matching 1200 × 630 JPEGs. To preview
+the [card template](assets/social-card.html) locally, run `python3 -m http.server --bind 127.0.0.1`
+in the project root and open `http://127.0.0.1:8000/assets/social-card.html?lang=de&page=setup`.
+Use `page=home` for the home page and the catalogue filename without `.json` for `lang`.
 
 ## Local Development
 

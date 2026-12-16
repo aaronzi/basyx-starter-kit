@@ -28,18 +28,6 @@ SPDX-License-Identifier: MIT
   </v-container>
 </template>
 
-<script setup lang="ts">
-useHead({
-  title: 'Impressum | Eclipse BaSyx Starter-Kit',
-  meta: [
-    {
-      name: 'description',
-      content: 'Impressum des Eclipse BaSyx Starter-Kit.',
-    },
-  ],
-});
-</script>
-
 <style scoped lang="sass">
 .legal-page
   max-width: 900px

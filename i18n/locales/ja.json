@@ -164,6 +164,10 @@
     "image": "イメージ"
   },
   "home": {
+    "industry": "インダストリー 4.0",
+    "preview": "アセット管理シェル（AAS）でデジタルツインを構築します。",
+    "title": "アセット管理シェルで構築するデジタルツイン",
+    "description": "アセット管理シェル（Asset Administration Shell、AAS）でインダストリー 4.0 のデジタルツインを構築します。Eclipse BaSyx Starter Kit でサービスを設定し、Docker Compose 用のファイルをダウンロードできます。",
     "start": "BaSyx でプロジェクトを作成",
     "twins": "デジタルツイン",
     "tailored": "をニーズに合わせて構築できます。",
@@ -578,11 +582,14 @@
     "copyLink": "リンクをコピー"
   },
   "intro": {
+    "preview": "AAS サービスを設定し、Docker Compose 用のファイルをダウンロードできます。",
+    "title": "Docker Compose で Eclipse BaSyx をセットアップ",
+    "stepDescription": "Eclipse BaSyx Starter Kit の「{0}」で Docker Compose のデプロイ設定を行います。",
     "interactive": "BaSyx 対話式設定",
     "migration": "Starter Kit は BaSyx Go に対応しました。BaSyx Java からの移行のご相談は",
     "mail": "メールでお問い合わせください",
     "welcome": "BaSyx を初めてお使いの方も、ここから始められます。",
-    "description": "BaSyx Starter Kit は数ステップで Docker Compose、インフラ設定、オプションの可視化機能を含む実行可能な環境を生成します。",
+    "description": "BaSyx Go と AAS Web UI を設定し、Docker Compose 用のファイルを ZIP 形式でダウンロードします。サービスの起動には Docker が必要です。",
     "start": "設定を始める",
     "what": "BaSyx とは",
     "framework": "Eclipse BaSyx は、インダストリー 4.0 でデジタルツインを開発・活用するためのオープンソースフレームワークです。ミドルウェアとして実際のアセットとそのデジタル表現を結びます。",

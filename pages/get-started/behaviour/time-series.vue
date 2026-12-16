@@ -258,7 +258,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { defaultTelegrafConfig, validateTelegrafConfig } from '@/utils/telegrafConfig';
 
@@ -304,11 +304,6 @@ defineOptions({
   name: 'TimeSeries',
 });
 
-useSeoMeta({
-  title: () => t('nav.timeSeries') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.timeSeries') + ' | Eclipse BaSyx™',
-});
-
 const INFLUX_DEFAULTS = {
   username: 'admin',
   password: 'influxpassword',
@@ -318,11 +313,7 @@ const INFLUX_DEFAULTS = {
 
 const appStore = useAppStore();
 
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.timeSeries'), to: '/get-started/behaviour/time-series' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.timeSeries');
 
 const selection = computed({
   get: () => (appStore.getTimeSeriesData ? 'addTSD' : 'noTSD'),

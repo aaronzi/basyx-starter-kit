@@ -268,16 +268,6 @@ watch(
   },
   { flush: 'post' }
 );
-
-useSeoMeta({
-  title: () => t('nav.getStarted') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.getStarted') + ' | Eclipse BaSyx™',
-  description:
-    'Start a new project with BaSyx. Access detailed documentation or use the BaSyx Starter Kit to easily configure your own BaSyx setup.',
-  ogDescription:
-    'Start a new project with BaSyx. Access detailed documentation or use the BaSyx Starter Kit to easily configure your own BaSyx setup.',
-  ogImage: 'https://basyx.org/Dataspace.jpg',
-});
 </script>
 
 <style scoped>

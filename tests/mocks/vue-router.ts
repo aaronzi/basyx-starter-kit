@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: MIT
 
-export function useRoute(): { path: string } {
-  return { path: '/get-started/introduction' };
+export function useRoute(): { path: string; fullPath: string; query: Record<string, string> } {
+  const path = '/get-started/introduction';
+  return { path, fullPath: path, query: {} };
 }

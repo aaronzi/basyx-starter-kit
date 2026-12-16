@@ -164,6 +164,10 @@
     "image": "Image"
   },
   "home": {
+    "industry": "Industrie 4.0",
+    "preview": "Créez des jumeaux numériques avec les Asset Administration Shells (AAS).",
+    "title": "Jumeaux numériques et Asset Administration Shells",
+    "description": "Créez des jumeaux numériques pour l’industrie 4.0 avec les Asset Administration Shells (AAS). Le Starter Kit Eclipse BaSyx génère vos fichiers Docker Compose.",
     "start": "Créer un projet BaSyx",
     "twins": "Jumeaux numériques",
     "tailored": "adaptés à vos besoins.",
@@ -578,11 +582,14 @@
     "copyLink": "Copier le lien"
   },
   "intro": {
+    "preview": "Configurez vos services AAS et téléchargez votre configuration Docker Compose.",
+    "title": "Installer Eclipse BaSyx avec Docker Compose",
+    "stepDescription": "Configurez votre déploiement Docker Compose à l’étape « {0} » du Starter Kit Eclipse BaSyx.",
     "interactive": "Configuration interactive de BaSyx",
     "migration": "Le Starter Kit prend désormais en charge BaSyx Go. Pour obtenir de l’aide à la migration depuis BaSyx Java, écrivez-nous par",
     "mail": "e-mail",
     "welcome": "Vous découvrez BaSyx ? Vous êtes au bon endroit !",
-    "description": "Le Starter Kit BaSyx vous guide en quelques étapes et crée un environnement prêt à démarrer avec Docker Compose, une configuration d’infrastructure et des extensions de visualisation facultatives.",
+    "description": "Configurez BaSyx Go et l’interface AAS Web UI, puis téléchargez vos fichiers Docker Compose au format ZIP. Docker est nécessaire pour démarrer les services.",
     "start": "Commencer",
     "what": "Qu’est-ce que BaSyx ?",
     "framework": "Eclipse BaSyx est un framework libre pour développer et utiliser des jumeaux numériques dans l’industrie 4.0. Ce middleware relie les actifs à leurs représentations numériques.",

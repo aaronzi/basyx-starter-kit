@@ -167,18 +167,13 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { envBoolean, envNumber, readServiceEnvironment } from '@/utils/dockerEnvironment';
 
 const t = useTranslations();
 
 defineOptions({ name: 'HistoryConfiguration' });
-
-useSeoMeta({
-  title: () => t('nav.history') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.history') + ' | Eclipse BaSyx™',
-});
 
 const DEFAULTS = {
   mode: 'off',
@@ -195,11 +190,7 @@ const DEFAULTS = {
 
 const appStore = useAppStore();
 const compose = computed(() => appStore.getDockerComposeConfig?.value);
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.history'), to: '/get-started/behaviour/history' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.history');
 const historyModes = ['off', 'api', 'audit'];
 const immutabilityModes = ['none', 'postgres_guarded'];
 const identityModes = ['none', 'minimal', 'extended'];

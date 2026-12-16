@@ -232,7 +232,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { localPostgresService, postgresHealthcheck } from '@/utils/localStacks';
 
@@ -245,11 +245,6 @@ interface DockerService {
 
 defineOptions({
   name: 'Persistence',
-});
-
-useSeoMeta({
-  title: () => t('nav.persistence') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.persistence') + ' | Eclipse BaSyx™',
 });
 
 const DEFAULTS = {
@@ -270,11 +265,7 @@ const DEFAULTS = {
 
 const appStore = useAppStore();
 
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.persistence'), to: '/get-started/behaviour/persistence' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.persistence');
 
 const dockerComposeConfigObject = computed(() => appStore.getDockerComposeConfig);
 

@@ -2,8 +2,11 @@
 //
 // SPDX-License-Identifier: MIT
 
+import type { NuxtApp } from '#app';
 import * as yaml from 'js-yaml';
 import { createPinia, setActivePinia } from 'pinia';
+import { vi } from 'vitest';
+import { effectScope } from 'vue';
 import { useAppStore } from '@/stores/app';
 import { decodeConfigHash, encodeConfigHash } from '@/utils/configPersistence';
 
@@ -378,4 +381,42 @@ describe('starter setup + persistence flow', () => {
 
     expect(store.getBasyxInfraConfigAsString.value).toContain('http://deployment.example:8086');
   });
+});
+
+it('updates the router query when editing an existing shared setup', async () => {
+  setActivePinia(createPinia());
+  const store = useAppStore();
+  const path = '/get-started/application';
+  store.initializeStarterDefaults();
+  store.updateExternalBaseUrl('http://first.example:4000');
+  const cfg = encodeConfigHash({ route: path, state: store.createSerializableSnapshot() });
+  const route = { path, query: { cfg, source: 'link' } };
+  const replace = vi.fn();
+  let mount: () => Promise<void>;
+  vi.stubGlobal('defineNuxtPlugin', (plugin: unknown) => plugin);
+  vi.stubGlobal('useRoute', () => route);
+  vi.stubGlobal('useRouter', () => ({ replace }));
+  vi.stubGlobal('useNuxtApp', () => ({
+    hook: (name: string, callback: typeof mount) => {
+      if (name === 'app:mounted') mount = callback;
+    },
+  }));
+  const scope = effectScope();
+  try {
+    const { default: plugin } = await import('@/plugins/config-persistence');
+    await scope.run(() => plugin({} as NuxtApp));
+    await mount!();
+    store.updateExternalBaseUrl('http://second.example:4000');
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledOnce());
+    expect(replace).toHaveBeenCalledWith({
+      path,
+      query: {
+        source: 'link',
+        cfg: encodeConfigHash({ route: path, state: store.createSerializableSnapshot() }),
+      },
+    });
+  } finally {
+    scope.stop();
+    vi.unstubAllGlobals();
+  }
 });

@@ -24,7 +24,7 @@ SPDX-License-Identifier: MIT
       >
       <v-list-item
         :title="t(step.title)"
-        :to="step.path"
+        :to="pagePath(step.path)"
         :aria-current="currentPath === step.path ? 'step' : undefined"
         :min-height="compact ? 46 : 36"
         @click="$emit('select')"
@@ -44,12 +44,13 @@ SPDX-License-Identifier: MIT
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute } from 'vue-router';
-import { useTranslations } from '@/i18n/language';
+import { usePagePath, useTranslations } from '@/i18n/language';
 import { normalizeWizardPath, wizardSteps } from '@/utils/wizardSteps';
 
 defineProps<{ compact?: boolean }>();
 defineEmits<{ select: [] }>();
 const t = useTranslations();
+const pagePath = usePagePath();
 const route = useRoute();
 const currentPath = computed(() => normalizeWizardPath(route.path));
 </script>

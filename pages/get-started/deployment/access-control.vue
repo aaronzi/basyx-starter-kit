@@ -183,7 +183,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import {
   ACCESS_POLICY_MODEL_PATTERN,
@@ -219,10 +219,6 @@ import {
 const t = useTranslations();
 
 defineOptions({ name: 'ABAC' });
-useSeoMeta({
-  title: () => t('nav.access') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.access') + ' | Eclipse BaSyx™',
-});
 
 const appStore = useAppStore();
 const policyEditorSchema = {
@@ -246,11 +242,7 @@ const localEndpoint = computed(() => {
     : defaultLocalKeycloakEndpoint(mcpEnabled.value);
 });
 const localIssuer = computed(() => localKeycloakIssuer(localEndpoint.value));
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.access'), to: '/get-started/deployment/access-control' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.access');
 const enabled = ref(false);
 const includeKeycloak = ref(true);
 const policyJson = ref(appStore.accessPolicyJson);

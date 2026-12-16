@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
   <v-app-bar flat class="bg-appBar border-b-thin" :height="54">
     <v-container class="d-flex align-center pa-0 px-sm-4" fluid max-width="1600">
       <!-- BaSyx Logo -->
-      <v-btn variant="text" to="/" height="44" class="px-3">
+      <v-btn variant="text" :to="pagePath('/')" height="44" class="px-3">
         <v-img src="@/assets/Logo_BaSyx_wide.svg" contain :width="120" :alt="t('links.logo')" />
       </v-btn>
       <v-spacer />
@@ -74,9 +74,10 @@ SPDX-License-Identifier: MIT
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useLocale } from 'vuetify';
-import { isLanguage, languages, useTranslations } from '@/i18n/language';
+import { isLanguage, languages, usePagePath, useTranslations } from '@/i18n/language';
 
 const t = useTranslations();
+const pagePath = usePagePath();
 
 const { current } = useLocale();
 const { $language: preference } = useNuxtApp();

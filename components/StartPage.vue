@@ -19,6 +19,8 @@ SPDX-License-Identifier: MIT
 
       <h1 class="text-h4 text-md-h2 font-weight-bold my-6">Eclipse BaSyx™</h1>
 
+      <p class="text-body-1 mb-6">{{ t('home.description') }}</p>
+
       <v-row>
         <v-col cols="12">
           <!-- Get Started -->
@@ -27,7 +29,7 @@ SPDX-License-Identifier: MIT
             color="surface-variant"
             rounded="lg"
             variant="outlined"
-            to="/get-started/introduction"
+            :to="pagePath(introduction)"
             @click="resetStore()"
           >
             <v-list-item
@@ -117,7 +119,8 @@ SPDX-License-Identifier: MIT
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useDisplay, useTheme } from 'vuetify';
-import { useTranslations } from '@/i18n/language';
+import { usePagePath, useTranslations } from '@/i18n/language';
+import { introduction } from '@/i18n/routes';
 import { useAppStore } from '@/stores/app';
 
 const t = useTranslations();
@@ -137,6 +140,7 @@ type Link = {
   location: Anchor;
 };
 
+const pagePath = usePagePath();
 const theme = useTheme();
 const appStore = useAppStore();
 const { mdAndUp } = useDisplay();

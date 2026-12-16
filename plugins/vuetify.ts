@@ -7,15 +7,43 @@ import '@mdi/font/css/materialdesignicons.css';
 import 'vuetify/styles';
 import { createVuetify } from 'vuetify';
 import { browserLanguage, isLanguage, type Language, messages } from '@/i18n/language';
+import { basePath, localizedPath, pathLanguage, publicPaths } from '@/i18n/routes';
 
 export default defineNuxtPlugin(app => {
   const preference = useCookie<Language | null>('language', { maxAge: 31536000, sameSite: 'lax' });
   const detected = useState('browser-language', () =>
     browserLanguage(useRequestHeader('accept-language') || '')
   );
-  const language = computed(() =>
-    isLanguage(preference.value) ? preference.value : detected.value
+  const route = useRoute();
+  const router = useRouter();
+  // Carry a direct link's language into the wizard without changing the saved preference.
+  const explicit = ref(pathLanguage(route.path));
+  watch(
+    () => route.path,
+    path => {
+      if (publicPaths.includes(basePath(path))) explicit.value = pathLanguage(path);
+    }
   );
+  const language = computed(
+    () => explicit.value ?? (isLanguage(preference.value) ? preference.value : detected.value)
+  );
+  const selection = computed({
+    get: () => explicit.value ?? preference.value,
+    set: (code: Language | null) => {
+      preference.value = code;
+      explicit.value = undefined;
+      const path = basePath(route.path);
+      if (publicPaths.includes(path)) {
+        // Vue Router treats aliases as the same destination.
+        void router.replace({
+          path: code ? localizedPath(path, code) : path,
+          query: route.query,
+          hash: route.hash,
+          force: true,
+        });
+      }
+    },
+  });
   const vuetify = createVuetify({
     ssr: true,
     locale: { locale: language.value, messages },
@@ -102,5 +130,5 @@ export default defineNuxtPlugin(app => {
       vuetify.locale.current.value = next;
     });
   }
-  return { provide: { language: preference } };
+  return { provide: { language: selection } };
 });

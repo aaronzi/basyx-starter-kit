@@ -1,0 +1,160 @@
+<!--
+SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+
+SPDX-License-Identifier: MIT
+-->
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <title>BaSyx Starter Kit social card</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      width: 1200px;
+      height: 630px;
+      margin: 0;
+      background: linear-gradient(130deg, #f6fbff, #eaf3fa);
+      font:
+        500 32px Arial,
+        sans-serif;
+      color: #142532;
+      padding: 42px;
+    }
+    main {
+      background: white;
+      border: 2px solid #d6e5f1;
+      border-radius: 32px;
+      height: 546px;
+      position: relative;
+      padding: 51px 54px;
+    }
+    h2 {
+      color: #19699e;
+      font-size: 27px;
+      font-weight: 700;
+      letter-spacing: 1.75px;
+      margin: 0;
+    }
+    h1 {
+      font-size: 76px;
+      font-weight: 750;
+      letter-spacing: -3px;
+      margin: 31px 0 15px;
+    }
+    p {
+      color: #42576a;
+      margin: 0;
+      width: 620px;
+      line-height: 1.29;
+      text-wrap: balance;
+    }
+    footer {
+      position: absolute;
+      bottom: 40px;
+      color: #62798b;
+      font-weight: bold;
+      font-size: 25px;
+    }
+    section {
+      position: absolute;
+      bottom: 115px;
+      display: flex;
+      gap: 15px;
+    }
+    span {
+      border-radius: 40px;
+      font: bold 24px Arial;
+      padding: 12px 22px;
+      color: #166493;
+      background: #e6f4fd;
+    }
+    span:nth-child(2) {
+      color: #a9550d;
+      background: #fff1df;
+    }
+    span:last-child {
+      color: #495e6e;
+      background: #edf2f6;
+    }
+    aside {
+      position: absolute;
+      right: 60px;
+      top: 78px;
+      width: 300px;
+      height: 376px;
+      display: grid;
+      justify-items: center;
+      align-content: center;
+      gap: 31px;
+      background: linear-gradient(145deg, #fff, #f1f8fe);
+      border: 2px solid #d9e7f2;
+      box-shadow: 0 20px 34px rgba(17, 61, 97, 0.12);
+      border-radius: 28px;
+    }
+    img {
+      width: 181px;
+      height: 181px;
+    }
+    svg {
+      width: 194px;
+      height: 88px;
+    }
+  </style>
+  <main>
+    <h2>ECLIPSE BASYX</h2>
+    <h1>BaSyx Starter Kit</h1>
+    <p></p>
+    <section></section>
+    <footer>basyx.org</footer>
+    <aside>
+      <img alt="BaSyx" src="Icon_BaSyx.svg" /><svg
+        viewBox="0 0 194 88"
+        fill="none"
+        stroke-width="9"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <g id="home">
+          <g transform="translate(0 13)" stroke="#2983ba">
+            <path d="M6 0H188" />
+            <circle cx="57" r="10" stroke-width="6" fill="white" />
+          </g>
+          <g transform="translate(0 44)" stroke="#f39827">
+            <path d="M6 0H188" />
+            <circle cx="143" r="10" stroke-width="6" fill="white" />
+          </g>
+          <g transform="translate(0 75)" stroke="#93a4b0">
+            <path d="M6 0H188" />
+            <circle cx="93" r="10" stroke-width="6" fill="white" />
+          </g>
+        </g>
+        <g id="setup">
+          <path stroke="#297fb4" d="M27 50v13q0 12 12 12h116q12 0 12-12V50" />
+          <path stroke="#ee901d" d="M97 6v44m-23-21 23 23 23-23" />
+        </g>
+      </svg>
+    </aside>
+  </main>
+  <script type="module">
+    const params = new URLSearchParams(location.search);
+    const lang = params.get('lang') || 'en';
+    const setup = params.get('page') === 'setup';
+    document.documentElement.lang = lang;
+    document.getElementById(setup ? 'home' : 'setup').remove();
+    const response = await fetch(`../i18n/locales/${encodeURIComponent(lang)}.json`);
+    const messages = await response.json();
+    const tags = setup
+      ? ['BaSyx Go', 'AAS Web UI', 'Docker Compose']
+      : [messages.home.twins, 'AAS', messages.home.industry];
+    for (const tag of tags) {
+      const badge = document.createElement('span');
+      badge.textContent = tag;
+      document.querySelector('section').append(badge);
+    }
+    document.querySelector('p').textContent = setup
+      ? messages.intro.preview
+      : messages.home.preview;
+  </script>
+</html>

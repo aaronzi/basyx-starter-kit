@@ -159,7 +159,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 
 const t = useTranslations();
@@ -175,18 +175,9 @@ defineOptions({
   name: 'CorporateDesign',
 });
 
-useSeoMeta({
-  title: () => t('nav.branding') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.branding') + ' | Eclipse BaSyx™',
-});
-
 const appStore = useAppStore();
 
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.branding'), to: '/get-started/visualization/corporate-design' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.branding');
 
 const lightPrimaryColor = ref('');
 const darkPrimaryColor = ref('');

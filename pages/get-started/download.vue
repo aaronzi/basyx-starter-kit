@@ -104,7 +104,7 @@ SPDX-License-Identifier: MIT
 <script setup lang="ts">
 import JSZip from 'jszip';
 import { computed, onMounted, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { addAasSuiteAssets } from '@/utils/aasSuiteAssets';
 import { readServiceEnvironment } from '@/utils/dockerEnvironment';
@@ -126,18 +126,9 @@ defineOptions({
   name: 'Download',
 });
 
-useSeoMeta({
-  title: () => t('nav.download') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.download') + ' | Eclipse BaSyx™',
-});
-
 const appStore = useAppStore();
 
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.downloadBasyx'), to: '/get-started/download' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.downloadBasyx');
 
 const readmeFile = ref('');
 const copyIcon = ref('mdi-clipboard-outline');

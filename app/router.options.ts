@@ -7,13 +7,13 @@ import type { RouterConfig } from '@nuxt/schema';
 const CONFIG_HASH_PREFIX = '#cfg=';
 
 const routerOptions: RouterConfig = {
-  scrollBehavior(to, _from, savedPosition) {
+  scrollBehavior(to, from, savedPosition) {
     if (savedPosition) {
       return savedPosition;
     }
 
     if (!to.hash) {
-      return { left: 0, top: 0 };
+      return to.path === from.path ? false : { left: 0, top: 0 };
     }
 
     if (to.hash.startsWith(CONFIG_HASH_PREFIX)) {

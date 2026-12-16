@@ -3,10 +3,21 @@
 // SPDX-License-Identifier: MIT
 
 import { shallowMount } from '@vue/test-utils';
+import { vi } from 'vitest';
 import MenuList from '@/components/MenuList.vue';
+import * as router from '../mocks/vue-router';
 
 describe('MenuList component', () => {
-  it('numbers the steps, identifies the current route and emits a selection', async () => {
+  it.each([
+    ['/de/get-started/introduction', '1Introduction'],
+    ['/get-started/application', '2Application'],
+  ])('keeps the active step and its configuration at %s', async (path, title) => {
+    const shared = path + '?cfg=v1.example';
+    vi.spyOn(router, 'useRoute').mockReturnValue({
+      path,
+      fullPath: shared,
+      query: { cfg: 'v1.example' },
+    });
     const wrapper = shallowMount(MenuList, {
       global: {
         stubs: {
@@ -22,7 +33,9 @@ describe('MenuList component', () => {
 
     const links = wrapper.findAll('a');
     expect(links).toHaveLength(15);
-    expect(wrapper.get('[aria-current="step"]').text()).toBe('1Introduction');
+    const active = wrapper.get('[aria-current="step"]');
+    expect(active.text()).toBe(title);
+    expect(active.attributes('href')).toBe(shared);
     expect(links[14]!.attributes('href')).toBe('/get-started/download');
     await links[14]!.trigger('click.prevent');
     expect(wrapper.emitted('select')).toHaveLength(1);

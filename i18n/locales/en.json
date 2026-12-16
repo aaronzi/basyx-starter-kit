@@ -164,6 +164,10 @@
     "image": "Image"
   },
   "home": {
+    "industry": "Industry 4.0",
+    "preview": "Build digital twins with Asset Administration Shells (AAS).",
+    "title": "Digital twins with Asset Administration Shells",
+    "description": "Build Industry 4.0 digital twins with Asset Administration Shells (AAS). Configure your services in the Eclipse BaSyx Starter Kit and download a Docker Compose setup.",
     "start": "Start a new project with BaSyx",
     "twins": "Digital Twins",
     "tailored": "tailored to your needs.",
@@ -578,11 +582,14 @@
     "copyLink": "Copy link"
   },
   "intro": {
+    "preview": "Configure your AAS services and download a Docker Compose setup.",
+    "title": "Set up Eclipse BaSyx with Docker Compose",
+    "stepDescription": "Configure {0} in the Eclipse BaSyx Starter Kit for your Docker Compose deployment.",
     "interactive": "BaSyx Interactive Configuration",
     "migration": "The Starter Kit now supports BaSyx Go. For migration support from BaSyx Java, send us a",
     "mail": "mail",
     "welcome": "New to BaSyx? You are in the right place!",
-    "description": "The BaSyx Starter Kit guides you through a short set of decisions and generates a ready-to-run setup with Docker Compose, infrastructure configuration and optional visualization add-ons.",
+    "description": "Configure BaSyx Go and the AAS Web UI, then download your Docker Compose files as a ZIP archive. You need Docker to run the services.",
     "start": "Let's start",
     "what": "What is BaSyx?",
     "framework": "Eclipse BaSyx is an Open Source framework designed to facilitate the development and use of Digital Twins in the context of Industry 4.0. At its core, BaSyx serves as a middleware that bridges the gap between assets and their digital representations.",

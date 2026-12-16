@@ -184,7 +184,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { envNumber, readServiceEnvironment } from '@/utils/dockerEnvironment';
 import { localObservabilityServices } from '@/utils/localStacks';
@@ -197,11 +197,6 @@ import {
 const t = useTranslations();
 
 defineOptions({ name: 'ObservabilityConfiguration' });
-
-useSeoMeta({
-  title: () => t('logs.title') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('logs.title') + ' | Eclipse BaSyx™',
-});
 
 const DEFAULTS = {
   loggingFormat: 'text',
@@ -218,11 +213,7 @@ const DEFAULTS = {
 
 const appStore = useAppStore();
 const compose = computed(() => appStore.getDockerComposeConfig?.value);
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('logs.title'), to: '/get-started/deployment/observability' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('logs.title');
 const logFormats = ['text', 'json'];
 const logLevels = ['debug', 'info', 'warn', 'error'];
 const exporters = ['none', 'otlp', 'console'];

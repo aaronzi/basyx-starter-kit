@@ -146,7 +146,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { getComposeServices } from '@/utils/optionalServices';
 import { parseTrustedOriginsText } from '@/utils/trustedOrigins';
@@ -175,18 +175,9 @@ defineOptions({
   name: 'UI',
 });
 
-useSeoMeta({
-  title: () => t('nav.ui') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.ui') + ' | Eclipse BaSyx™',
-});
-
 const appStore = useAppStore();
 
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.ui'), to: '/get-started/visualization/ui' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.ui');
 
 const endpointConfigAvailable = ref(false);
 const allowEditing = ref(true);

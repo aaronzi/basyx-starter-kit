@@ -16,6 +16,7 @@ path = [
   "pnpm-workspace.yaml",
   "assets/Dataspace.jpg",
   "public/Dataspace.jpg",
+  "public/social/*.jpg",
   "public/favicon.ico",
   "assets/Icon_BaSyx.svg",
   "assets/Logo_BaSyx.svg",

@@ -164,6 +164,10 @@
     "image": "Imagen"
   },
   "home": {
+    "industry": "Industria 4.0",
+    "preview": "Cree gemelos digitales con Asset Administration Shells (AAS).",
+    "title": "Gemelos digitales con Asset Administration Shells",
+    "description": "Cree gemelos digitales para la Industria 4.0 con Asset Administration Shells (AAS). Use Eclipse BaSyx Starter Kit para generar sus archivos de Docker Compose.",
     "start": "Iniciar un proyecto con BaSyx",
     "twins": "Gemelos digitales",
     "tailored": "a su medida.",
@@ -578,11 +582,14 @@
     "copyLink": "Copiar enlace"
   },
   "intro": {
+    "preview": "Configure sus servicios AAS y descargue su configuración de Docker Compose.",
+    "title": "Configurar Eclipse BaSyx con Docker Compose",
+    "stepDescription": "Configure su despliegue de Docker Compose en el paso «{0}» de Eclipse BaSyx Starter Kit.",
     "interactive": "Configuración interactiva de BaSyx",
     "migration": "El Starter Kit ya admite BaSyx Go. Para obtener ayuda con la migración desde BaSyx Java, envíenos un",
     "mail": "correo",
     "welcome": "¿Es su primera vez con BaSyx? ¡Está en el lugar indicado!",
-    "description": "El Starter Kit de BaSyx le guía en unos pocos pasos para crear un entorno listo para usar con Docker Compose, configuración de infraestructura y extensiones opcionales de visualización.",
+    "description": "Configure BaSyx Go y la AAS Web UI y descargue los archivos de Docker Compose en formato ZIP. Necesitará Docker para iniciar los servicios.",
     "start": "Comenzar",
     "what": "¿Qué es BaSyx?",
     "framework": "Eclipse BaSyx es un marco de código abierto para desarrollar y usar gemelos digitales en la Industria 4.0. Su middleware conecta los activos con sus representaciones digitales.",

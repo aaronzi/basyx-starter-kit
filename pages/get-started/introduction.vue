@@ -7,7 +7,7 @@ SPDX-License-Identifier: MIT
 <template>
   <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-4 text-header">{{ t('nav.introduction') }}</h1>
+    <h1 class="mb-4 text-header">{{ t('intro.title') }}</h1>
     <v-alert color="alertCard" class="mb-4">
       <v-row align="center" density="compact">
         <v-col cols="auto" class="pr-0">
@@ -96,8 +96,8 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { onMounted } from 'vue';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 
 const t = useTranslations();
@@ -106,18 +106,9 @@ defineOptions({
   name: 'Introduction',
 });
 
-useSeoMeta({
-  title: () => t('nav.introduction') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.introduction') + ' | Eclipse BaSyx™',
-});
-
 const appStore = useAppStore();
 
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.introduction'), to: '/get-started/introduction' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.introduction');
 
 onMounted(() => {
   appStore.initializeStarterDefaults();

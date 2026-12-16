@@ -41,9 +41,11 @@ SPDX-License-Identifier: MIT
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { ref } from 'vue';
 import { useLocale } from 'vuetify';
 import { useTranslations } from '@/i18n/language';
+import { CONFIG_QUERY_KEY } from '@/utils/configPersistence';
+import { pageHead } from '@/utils/seo';
 
 defineOptions({
   name: 'App',
@@ -51,41 +53,13 @@ defineOptions({
 
 const t = useTranslations();
 const { current } = useLocale();
-// Set up SEO meta tags
-useSeoMeta({
-  title: 'Eclipse BaSyx™',
-  ogTitle: 'Eclipse BaSyx™',
-  description:
-    'Discover Eclipse BaSyx, the leading Digital Twin middleware for industry 4.0 Asset Administration Shells. Access detailed documentation or use the BaSyx Starter Kit to easily configure your own BaSyx setup.',
-  ogDescription:
-    'Discover Eclipse BaSyx, the leading Digital Twin middleware for industry 4.0 Asset Administration Shells. Access detailed documentation or use the BaSyx Starter Kit to easily configure your own BaSyx setup.',
-  ogImage: 'https://basyx.org/Dataspace.jpg',
-  ogType: 'website',
-  ogSiteName: 'Eclipse BaSyx™',
-  twitterCard: 'summary_large_image',
-  twitterTitle: 'Eclipse BaSyx™',
-  twitterDescription:
-    'Discover Eclipse BaSyx, the leading Digital Twin middleware for industry 4.0 Asset Administration Shells.',
-  twitterImage: 'https://basyx.org/Dataspace.jpg',
-});
-
 const route = useRoute();
-const requestUrl = useRequestURL();
-const runtimeConfig = useRuntimeConfig();
+const { siteUrl } = useRuntimeConfig().public;
 const { gtag } = useGtag();
 
-const canonicalUrl = computed(() => {
-  const configuredSiteUrl = runtimeConfig.public.siteUrl?.trim();
-  const siteUrlRaw = configuredSiteUrl || requestUrl.origin || 'https://basyx.org';
-  const normalizedBase = siteUrlRaw.endsWith('/') ? siteUrlRaw : `${siteUrlRaw}/`;
-  return new URL(route.path.replace(/^\//, ''), normalizedBase).toString();
-});
-
-useHead(() => ({
-  htmlAttrs: { lang: current.value },
-  link: [{ rel: 'canonical', href: canonicalUrl.value }],
-  meta: [{ property: 'og:url', content: canonicalUrl.value }],
-}));
+useHead(() =>
+  pageHead(siteUrl, route.path, Object.hasOwn(route.query, CONFIG_QUERY_KEY), current.value, t)
+);
 
 // Cookie consent management
 const consentCookie = useCookie('consent', { maxAge: 31536000 }); // 1 year

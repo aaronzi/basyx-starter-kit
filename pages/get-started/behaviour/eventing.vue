@@ -212,7 +212,7 @@ SPDX-License-Identifier: MIT
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
-import { useTranslations } from '@/i18n/language';
+import { useTranslations, useWizardBreadcrumbs } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
 import { envBoolean, envNumber, readServiceEnvironment } from '@/utils/dockerEnvironment';
 import { BROKER_SERVICE_NAMES, localBrokerServices } from '@/utils/localStacks';
@@ -226,20 +226,11 @@ const t = useTranslations();
 
 defineOptions({ name: 'Eventing' });
 
-useSeoMeta({
-  title: () => t('nav.eventing') + ' | Eclipse BaSyx™',
-  ogTitle: () => t('nav.eventing') + ' | Eclipse BaSyx™',
-});
-
 type EventSink = 'none' | 'mqtt' | 'kafka' | 'amqp';
 
 const appStore = useAppStore();
 const compose = computed(() => appStore.getDockerComposeConfig?.value);
-const breadcrumbs = computed(() => [
-  { title: t('nav.home'), to: '/' },
-  { title: t('nav.getStarted'), to: '/get-started/introduction' },
-  { title: t('nav.eventing'), to: '/get-started/behaviour/eventing' },
-]);
+const breadcrumbs = useWizardBreadcrumbs('nav.eventing');
 const sinkOptions = computed(() => [
   { title: t('eventing.none'), value: 'none' },
   { title: 'MQTT 5', value: 'mqtt' },

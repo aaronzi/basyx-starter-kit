@@ -27,7 +27,7 @@ export function dataLinkService(): ComposeService {
 export const ALLOWLIST_SUGGESTIONS = [
   '192.168.0.0/16',
   '10.0.0.0/8',
-  '172.16.0.0/12',
+  // Not 172.16.0.0/12: it holds Docker's Compose networks, which would open the stack itself.
   'host.docker.internal',
 ];
 
@@ -36,7 +36,10 @@ const HOST_NAME =
 
 function isIpv4(text: string): boolean {
   const parts = text.split('.');
-  return parts.length === 4 && parts.every(part => /^\d{1,3}$/.test(part) && Number(part) <= 255);
+  return (
+    parts.length === 4 &&
+    parts.every(part => /^(0|[1-9]\d{0,2})$/.test(part) && Number(part) <= 255)
+  );
 }
 
 function isIpv6(text: string): boolean {
@@ -56,7 +59,8 @@ function isPort(text: string | undefined): boolean {
 
 /** Whether DataLink accepts the entry: a range, an IP address, or a host with an optional port. */
 export function isAllowlistEntry(text: string): boolean {
-  const range = text.match(/^([^/]+)\/(\d{1,3})$/);
+  // DataLink parses with Go's netip, which refuses leading zeros.
+  const range = text.match(/^([^/]+)\/(0|[1-9]\d{0,2})$/);
   if (range) {
     const bits = Number(range[2]);
     return (isIpv4(range[1]!) && bits <= 32) || (isIpv6(range[1]!) && bits <= 128);

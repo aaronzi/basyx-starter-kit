@@ -248,6 +248,7 @@ const treeTitles = computed<Record<string, string>>(() => ({
   'Infrastructure Config': t('output.infrastructure'),
   'Additional Services': t('nav.services'),
   'Runtime & Storage': t('output.storage'),
+  'Runtime & Assets': t('nav.datalink'),
   'Collector Setup': t('output.collector'),
 }));
 function treeTitle(title: string): string {
@@ -726,7 +727,7 @@ function buildUiSummary(nodeId: string): SummaryPayload {
 
   const behaviorSection: SummarySection = {
     id: 'aas-ui-behavior',
-    title: t('nav.behaviour'),
+    title: t('output.behavior'),
     icon: 'mdi-cog-outline',
     entries: [
       {

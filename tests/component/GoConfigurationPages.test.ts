@@ -760,4 +760,14 @@ describe('BaSyx Go configuration pages', () => {
     ).toBeUndefined();
     expect(store.getBasyxConfig.some(item => item.id === 'comp-datalink')).toBe(false);
   });
+
+  it('warns on the access control step that DataLink needs a client', async () => {
+    const page = mount(DataLinkPage, { global: { stubs: globalStubs } });
+    await page.find('input[data-label="Connect assets with DataLink"]').setValue(true);
+    const wrapper = mount(AccessControlPage, { global: { stubs: globalStubs } });
+    expect(wrapper.text()).not.toContain('DataLink needs a client');
+    await wrapper.find('input[data-label="Enable access control"]').setValue(true);
+    await nextTick();
+    expect(wrapper.text()).toContain('DataLink needs a client');
+  });
 });

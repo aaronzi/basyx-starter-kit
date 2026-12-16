@@ -109,5 +109,8 @@ describe('BaSyx DataLink', () => {
     'plc_local',
     'a:b:c',
     '-plc',
+    '010.0.0.0/8',
+    '192.168.001.1',
+    '10.0.0.0/08',
   ])('refuses %s', entry => expect(isAllowlistEntry(entry)).toBe(false));
 });

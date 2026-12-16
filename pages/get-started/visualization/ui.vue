@@ -126,12 +126,9 @@ SPDX-License-Identifier: MIT
     </v-expansion-panels>
 
     <v-card-actions class="wizard-actions px-0 mb-4">
-      <v-btn
-        variant="tonal"
-        prepend-icon="mdi-arrow-left"
-        to="/get-started/behaviour/time-series"
-        >{{ t('common.back') }}</v-btn
-      >
+      <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/datalink">{{
+        t('common.back')
+      }}</v-btn>
       <v-spacer />
       <v-btn
         variant="tonal"

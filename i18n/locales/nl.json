@@ -66,12 +66,13 @@
     "gettingStarted": "Aan de slag",
     "introduction": "Inleiding",
     "application": "Toepassing",
-    "behaviour": "Gedrag",
+    "behaviour": "Runtime en data",
     "runtime": "BaSyx-runtime",
     "persistence": "Gegevensopslag",
     "history": "Historie en audit",
     "eventing": "Gebeurtenissen",
     "timeSeries": "Tijdreeksen",
+    "datalink": "Assetkoppeling",
     "visualisation": "Visualisatie",
     "ui": "AAS-interface",
     "branding": "Huisstijl",
@@ -161,7 +162,8 @@
     "backend": "Backend-verbindingen",
     "infrastructure": "Infrastructuurconfiguratie",
     "container": "Container",
-    "image": "Image"
+    "image": "Image",
+    "datalink": "Eclipse BaSyx DataLink, dat submodelwaarden synchroon houdt met de assets."
   },
   "home": {
     "industry": "Industrie 4.0",
@@ -416,6 +418,20 @@
     "consumers": "Voor de ingestelde toepassingen en als INFLUXDB_TOKEN voor de BaSyx-interface.",
     "inputs": "Activeer minstens één [[inputs.*]]-plug-in.",
     "outputs": "Activeer minstens één [[outputs.*]]-plug-in."
+  },
+  "datalink": {
+    "description": "Eclipse BaSyx DataLink houdt submodelwaarden synchroon met uw assets via OPC UA, MQTT, Modbus en HTTP. Het volgt de submodellen voor assetinterfaces (AID) en mappings (AIMC) in de AAS Environment.",
+    "enable": "Assets koppelen met DataLink",
+    "allowlist": "Toegestane assets",
+    "allowlistHint": "Druk op Enter na elk netwerk (CIDR), IP-adres of hostnaam met optionele poort. DataLink maakt met niets anders verbinding; leeg weigert alles.",
+    "feed": "DataLink volgt de eventfeed van de AAS Environment en past gewijzigde mappings meteen toe.",
+    "resync": "DataLink controleert de AAS Environment elke minuut op gewijzigde mappings. Schakel de eventfeed in onder Gebeurtenissen om ze meteen toe te passen.",
+    "token": "De download bevat een gegenereerd token voor de beheer-API van DataLink in datalink/admin-token.",
+    "access": "Met toegangsbeheer heeft DataLink een client van de identiteitsprovider nodig om de AAS Environment aan te roepen. De README in de download legt uit hoe u die toevoegt.",
+    "eventFeed": "Eventfeed",
+    "rescan": "Elke minuut controleren",
+    "denyAll": "Geen, alle verbindingen worden geweigerd",
+    "invalid": "{0}: geen netwerk, IP-adres of hostnaam met optionele poort."
   },
   "ui": {
     "advanced": "Geavanceerd – infrastructuureindpunten",

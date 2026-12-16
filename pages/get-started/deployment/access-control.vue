@@ -17,6 +17,9 @@ SPDX-License-Identifier: MIT
     />
     <template v-if="enabled">
       <v-alert type="warning" variant="tonal" class="mb-4"> {{ t('access.warning') }} </v-alert>
+      <v-alert v-if="dataLinkEnabled" type="warning" variant="tonal" class="mb-4">
+        {{ t('datalink.access') }}
+      </v-alert>
 
       <h2 class="text-header mb-3">{{ t('access.policy') }}</h2>
       <p class="text-normalText mb-3">{{ t('access.edit') }}</p>
@@ -244,6 +247,7 @@ const localEndpoint = computed(() => {
 const localIssuer = computed(() => localKeycloakIssuer(localEndpoint.value));
 const breadcrumbs = useWizardBreadcrumbs('nav.access');
 const enabled = ref(false);
+const dataLinkEnabled = computed(() => Boolean(compose.value && getComposeServices()?.datalink));
 const includeKeycloak = ref(true);
 const policyJson = ref(appStore.accessPolicyJson);
 const trustListJson = ref(appStore.trustListJson);

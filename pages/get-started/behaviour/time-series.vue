@@ -772,7 +772,7 @@ function goNext(): void {
     if ((includeTelegraf.value && telegrafError.value) || !influxSettingsValid.value) return;
     applyInfluxSettings();
   }
-  navigateTo('/get-started/visualization/ui');
+  navigateTo('/get-started/behaviour/datalink');
 }
 
 function onInfluxModeChange(): void {

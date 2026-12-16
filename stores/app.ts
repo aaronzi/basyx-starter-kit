@@ -7,6 +7,7 @@ import type { ComposeService } from '@/utils/optionalServices';
 import * as yaml from 'js-yaml';
 import { defineStore } from 'pinia';
 import { replacePublishedPort } from '@/utils/composePorts';
+import { isAllowlistEntry } from '@/utils/dataLinkAssets';
 import { envBoolean, readServiceEnvironment } from '@/utils/dockerEnvironment';
 import {
   buildAasEnvironmentExternalUrl,
@@ -124,6 +125,8 @@ interface StarterSettings {
 }
 
 export interface SerializableStarterState extends StarterSettings {
+  /** Assets DataLink may connect to, comma-separated; written to datalink/datalink.yaml. */
+  dataLinkAllowlist?: string[];
   includeTelegraf?: boolean;
   includeLocalInfluxDb?: boolean;
   externalInfluxSettings?: ExternalInfluxSettings;
@@ -903,6 +906,7 @@ function createDefaultInfraConfig(
 }
 
 interface AppState extends StarterSettings {
+  dataLinkAllowlist: string[];
   includeTelegraf: boolean;
   includeLocalInfluxDb: boolean;
   externalInfluxSettings: ExternalInfluxSettings;
@@ -939,6 +943,7 @@ function initialState(): AppState {
     externalBaseUrl: DEFAULT_EXTERNAL_BASE_URL,
     mqtt: false,
     timeSeriesData: false,
+    dataLinkAllowlist: [],
     includeTelegraf: false,
     includeLocalInfluxDb: true,
     externalInfluxSettings: {
@@ -1129,6 +1134,7 @@ export const useAppStore = defineStore('app', {
     getAasDiscovery: state => state.aasDiscovery,
     getMQTT: state => state.mqtt,
     getTimeSeriesData: state => state.timeSeriesData,
+    getDataLinkAllowlist: state => state.dataLinkAllowlist,
     getIncludeTelegraf: state => state.includeTelegraf,
     getIncludeLocalInfluxDb: state => state.includeLocalInfluxDb,
     getExternalInfluxSettings: state => state.externalInfluxSettings,
@@ -1258,6 +1264,9 @@ export const useAppStore = defineStore('app', {
     },
     updateMQTT(value: boolean) {
       this.mqtt = value;
+    },
+    setDataLinkAllowlist(value: string[]) {
+      this.dataLinkAllowlist = [...value];
     },
     updateTimeSeriesData(value: boolean) {
       this.timeSeriesData = value;
@@ -1740,6 +1749,7 @@ export const useAppStore = defineStore('app', {
           externalBaseUrl: this.externalBaseUrl,
           mqtt: this.mqtt,
           timeSeriesData: this.timeSeriesData,
+          dataLinkAllowlist: this.dataLinkAllowlist,
           includeTelegraf: this.includeTelegraf,
           includeLocalInfluxDb: this.includeLocalInfluxDb,
           externalInfluxSettings: this.externalInfluxSettings,
@@ -1798,6 +1808,11 @@ export const useAppStore = defineStore('app', {
           this[key] = data[key];
         }
       });
+      if (Array.isArray(data.dataLinkAllowlist)) {
+        this.dataLinkAllowlist = data.dataLinkAllowlist.filter(
+          (entry): entry is string => typeof entry === 'string' && isAllowlistEntry(entry)
+        );
+      }
 
       if (isContainerPortArray(data.containerPorts)) {
         this.containerPorts = cloneSerializable(data.containerPorts);

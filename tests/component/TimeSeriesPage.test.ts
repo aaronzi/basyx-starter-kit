@@ -105,7 +105,7 @@ describe('Time Series page', () => {
       'INFLUX_URL=https://influx.example.org'
     );
     expect(services(store).telegraf?.environment).toContain('INFLUX_TOKEN=external-token');
-    expect(navigateTo).toHaveBeenCalledWith('/get-started/visualization/ui');
+    expect(navigateTo).toHaveBeenCalledWith('/get-started/behaviour/datalink');
 
     wrapper.unmount();
     const restored = mount(TimeSeriesPage, { global: { stubs } });
@@ -178,7 +178,7 @@ describe('Time Series page', () => {
       token: 'external-token',
     });
     expect(store.getConfiguredInfluxDbOrigin).toBe('https://external-influx.example.org');
-    expect(navigateTo).toHaveBeenCalledWith('/get-started/visualization/ui');
+    expect(navigateTo).toHaveBeenCalledWith('/get-started/behaviour/datalink');
 
     wrapper.unmount();
     const restored = mount(TimeSeriesPage, { global: { stubs } });

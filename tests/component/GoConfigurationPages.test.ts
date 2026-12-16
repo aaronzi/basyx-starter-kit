@@ -6,6 +6,7 @@ import { type DOMWrapper, mount, type VueWrapper } from '@vue/test-utils';
 import { createPinia, setActivePinia } from 'pinia';
 import { vi } from 'vitest';
 import { defineComponent, nextTick } from 'vue';
+import DataLinkPage from '@/pages/get-started/behaviour/datalink.vue';
 import EventingPage from '@/pages/get-started/behaviour/eventing.vue';
 import HistoryPage from '@/pages/get-started/behaviour/history.vue';
 import RuntimePage from '@/pages/get-started/behaviour/runtime.vue';
@@ -38,6 +39,17 @@ const NumberStub = defineComponent({
     '<input :data-label="label" :value="modelValue" @input="$emit(\'update:modelValue\', Number($event.target.value))" />',
 });
 
+const ComboboxStub = defineComponent({
+  props: {
+    modelValue: { type: Array, default: () => [] },
+    label: { type: String, default: '' },
+    errorMessages: { type: Array, default: () => [] },
+  },
+  emits: ['update:modelValue'],
+  template:
+    '<div><input :data-label="label" :value="modelValue.join(\',\')" @input="$emit(\'update:modelValue\', $event.target.value.split(\',\'))" /><span v-for="message in errorMessages" :key="message">{{ message }}</span></div>',
+});
+
 const SwitchStub = defineComponent({
   props: { modelValue: { type: Boolean, default: false }, label: { type: String, default: '' } },
   emits: ['update:modelValue'],
@@ -62,6 +74,7 @@ const globalStubs = {
   SchemaJsonEditor: InputStub,
   'v-file-input': InputStub,
   'v-select': InputStub,
+  'v-combobox': ComboboxStub,
   'v-number-input': NumberStub,
   'v-switch': SwitchStub,
   'v-btn': { template: '<button @click="$emit(\'click\')"><slot /></button>' },
@@ -706,5 +719,69 @@ describe('BaSyx Go configuration pages', () => {
     await applyButton(wrapper, 'Finalize')?.trigger('click');
     expect(navigateTo).not.toHaveBeenCalled();
     expect(environment().REBAC_ENABLED).toBeUndefined();
+  });
+
+  it('adds DataLink as a core service and keeps its allowlist in shared links', async () => {
+    const store = useAppStore();
+    const wrapper = mount(DataLinkPage, { global: { stubs: globalStubs } });
+    await nextTick();
+    expect(wrapper.find('input[data-label="Allowed assets"]').exists()).toBe(false);
+
+    await wrapper.find('input[data-label="Connect assets with DataLink"]').setValue(true);
+    expect(
+      (store.getDockerComposeConfig?.value as { services: Record<string, { image?: string }> })
+        .services.datalink?.image
+    ).toBe('eclipsebasyx/datalink:0.1.0');
+    expect(wrapper.text()).toContain('every minute');
+    expect(
+      store.getBasyxConfig.find(item => item.id === 'comp-datalink')?.children.map(item => item.id)
+    ).toEqual(['ovw-datalink-summary', 'cfg-datalink']);
+    await wrapper
+      .find('input[data-label="Allowed assets"]')
+      .setValue('192.168.0.0/16, plc.local:4840,http://plc');
+    expect(store.getDataLinkAllowlist).toEqual(['192.168.0.0/16', 'plc.local:4840']);
+    expect(wrapper.text()).toContain('http://plc: not a network');
+    await wrapper.find('input[data-label="Allowed assets"]').setValue('192.168.0.0/16');
+
+    const encoded = encodeConfigHash({
+      route: '/get-started/behaviour/datalink',
+      state: store.createSerializableSnapshot(),
+    });
+    store.reset();
+    store.initializeStarterDefaults();
+    store.applySerializableSnapshot(decodeConfigHash(encoded).payload?.state);
+    expect(store.getDataLinkAllowlist).toEqual(['192.168.0.0/16']);
+    const restored = mount(DataLinkPage, { global: { stubs: globalStubs } });
+    await nextTick();
+    await restored.find('input[data-label="Connect assets with DataLink"]').setValue(false);
+    expect(
+      (store.getDockerComposeConfig?.value as { services: Record<string, unknown> }).services
+        .datalink
+    ).toBeUndefined();
+    expect(store.getBasyxConfig.some(item => item.id === 'comp-datalink')).toBe(false);
+  });
+
+  it('keeps a changed DataLink port when DataLink is turned off and on', async () => {
+    const store = useAppStore();
+    const wrapper = mount(DataLinkPage, { global: { stubs: globalStubs } });
+    const toggle = wrapper.find('input[data-label="Connect assets with DataLink"]');
+    await toggle.setValue(true);
+    store.setContainerPort('datalink', 9100);
+    await toggle.setValue(false);
+    await toggle.setValue(true);
+    expect(
+      (store.getDockerComposeConfig?.value as { services: Record<string, { ports: string[] }> })
+        .services.datalink!.ports
+    ).toEqual(['127.0.0.1:9100:8081']);
+  });
+
+  it('warns on the access control step that DataLink needs a client', async () => {
+    const page = mount(DataLinkPage, { global: { stubs: globalStubs } });
+    await page.find('input[data-label="Connect assets with DataLink"]').setValue(true);
+    const wrapper = mount(AccessControlPage, { global: { stubs: globalStubs } });
+    expect(wrapper.text()).not.toContain('DataLink needs a client');
+    await wrapper.find('input[data-label="Enable access control"]').setValue(true);
+    await nextTick();
+    expect(wrapper.text()).toContain('DataLink needs a client');
   });
 });

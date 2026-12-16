@@ -66,12 +66,13 @@
     "gettingStarted": "Primeros pasos",
     "introduction": "Introducción",
     "application": "Aplicación",
-    "behaviour": "Comportamiento",
+    "behaviour": "Ejecución y datos",
     "runtime": "Ejecución de BaSyx",
     "persistence": "Persistencia",
     "history": "Historial y auditoría",
     "eventing": "Eventos",
     "timeSeries": "Series temporales",
+    "datalink": "Conexión de activos",
     "visualisation": "Visualización",
     "ui": "Interfaz AAS",
     "branding": "Imagen corporativa",
@@ -161,7 +162,8 @@
     "backend": "Conexiones al servidor",
     "infrastructure": "Configuración de infraestructura",
     "container": "Contenedor",
-    "image": "Imagen"
+    "image": "Imagen",
+    "datalink": "Eclipse BaSyx DataLink, que mantiene los valores de los submodelos sincronizados con los activos."
   },
   "home": {
     "industry": "Industria 4.0",
@@ -416,6 +418,20 @@
     "consumers": "Lo usan las aplicaciones configuradas y se comparte con la interfaz BaSyx como INFLUXDB_TOKEN.",
     "inputs": "Active al menos un complemento [[inputs.*]].",
     "outputs": "Active al menos un complemento [[outputs.*]]."
+  },
+  "datalink": {
+    "description": "Eclipse BaSyx DataLink mantiene los valores de los submodelos sincronizados con sus activos mediante OPC UA, MQTT, Modbus y HTTP. Sigue los submodelos de interfaces de activos (AID) y de mapeo (AIMC) del AAS Environment.",
+    "enable": "Conectar activos con DataLink",
+    "allowlist": "Activos permitidos",
+    "allowlistHint": "Pulse Intro después de cada red (CIDR), dirección IP o nombre de host con puerto opcional. DataLink no se conecta a nada más; vacío lo deniega todo.",
+    "feed": "DataLink sigue el feed de eventos del AAS Environment y aplica al instante los mapeos modificados.",
+    "resync": "DataLink revisa cada minuto el AAS Environment en busca de mapeos modificados. Active el feed de eventos en Eventos para aplicarlos al instante.",
+    "token": "La descarga contiene un token generado para la API de administración de DataLink en datalink/admin-token.",
+    "access": "Con control de acceso, DataLink necesita un cliente del proveedor de identidad para llamar al AAS Environment. El README de la descarga explica cómo añadirlo.",
+    "eventFeed": "Feed de eventos",
+    "rescan": "Revisión cada minuto",
+    "denyAll": "Ninguno, se deniegan todas las conexiones",
+    "invalid": "{0}: no es una red, una dirección IP ni un nombre de host con puerto opcional."
   },
   "ui": {
     "advanced": "Avanzado – gestión de puntos de acceso",

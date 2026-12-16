@@ -1,0 +1,123 @@
+// SPDX-FileCopyrightText: 2026 the Eclipse BaSyx Authors
+//
+// SPDX-License-Identifier: MIT
+
+import type { ComposeService } from '@/utils/optionalServices';
+import type JSZip from 'jszip';
+import * as yaml from 'js-yaml';
+import { publishedPort } from '@/utils/composePorts';
+import { envBoolean } from '@/utils/dockerEnvironment';
+
+export const DATALINK_IMAGE = 'eclipsebasyx/datalink:0.1.0';
+
+/** The Compose service; its settings live in datalink/, written at download. */
+export function dataLinkService(): ComposeService {
+  return {
+    image: DATALINK_IMAGE,
+    command: ['-config', '/etc/datalink/datalink.yaml'],
+    ports: ['127.0.0.1:8095:8081'],
+    volumes: ['./datalink:/etc/datalink:ro'],
+    // Lets DataLink reach simulators on the host as host.docker.internal on Linux too.
+    extra_hosts: ['host.docker.internal:host-gateway'],
+    depends_on: { 'aas-environment': { condition: 'service_started' } },
+    restart: 'unless-stopped',
+  };
+}
+
+// No ranges: Docker's default address pools (172.17.0.0/16 to 172.31.0.0/16, then
+// 192.168.0.0/16) hold the stack's own network, which a range would open to DataLink.
+export const ALLOWLIST_SUGGESTIONS = ['host.docker.internal'];
+
+const HOST_NAME =
+  /^(?=.{1,253}$)[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/i;
+
+function isIpv4(text: string): boolean {
+  const parts = text.split('.');
+  return (
+    parts.length === 4 &&
+    parts.every(part => /^(0|[1-9]\d{0,2})$/.test(part) && Number(part) <= 255)
+  );
+}
+
+function isIpv6(text: string): boolean {
+  if (!text.includes(':') || !/^[\da-f:.]+$/i.test(text)) return false;
+  try {
+    return new URL(`http://[${text}]/`).hostname.length > 2;
+  } catch {
+    return false;
+  }
+}
+
+function isPort(text: string | undefined): boolean {
+  return (
+    text === undefined || (/^\d{1,5}$/.test(text) && Number(text) >= 1 && Number(text) <= 65535)
+  );
+}
+
+/** Whether DataLink accepts the entry: a range, an IP address, or a host with an optional port. */
+export function isAllowlistEntry(text: string): boolean {
+  // DataLink parses with Go's netip, which refuses leading zeros.
+  const range = text.match(/^([^/]+)\/(0|[1-9]\d{0,2})$/);
+  if (range) {
+    const bits = Number(range[2]);
+    return (isIpv4(range[1]!) && bits <= 32) || (isIpv6(range[1]!) && bits <= 128);
+  }
+  if (isIpv6(text)) return true;
+  const bracketed = text.match(/^\[([^\]]+)\]:(\d+)$/);
+  if (bracketed) return isIpv6(bracketed[1]!) && isPort(bracketed[2]);
+  const [host = '', port, extra] = text.split(':');
+  if (extra !== undefined || !isPort(port)) return false;
+  return /^[\d.]+$/.test(host) ? isIpv4(host) : HOST_NAME.test(host);
+}
+
+// DataLink takes ranges and addresses as strings, and host names as {host, ports}.
+function allowlistEntry(text: string): string | { host: string; ports?: number[] } {
+  const withPort = text.match(/^(?:\[([^\]]+)\]|([^:/]+)):(\d+)$/);
+  if (withPort) return { host: (withPort[1] ?? withPort[2])!, ports: [Number(withPort[3])] };
+  return /^[\d./]+$|:/.test(text) ? text : { host: text };
+}
+
+/** DataLink's configuration, from the AAS Environment's settings at download time. */
+export function createDataLinkConfig(
+  aasEnvironment: Record<string, string>,
+  allowlist: readonly string[]
+): string {
+  const contextPath = (aasEnvironment.SERVER_CONTEXTPATH || '').replace(/\/+$/, '');
+  const base = `http://aas-environment:${aasEnvironment.SERVER_PORT || '8082'}${contextPath}`;
+  const config = {
+    aas: { submodelRepository: base },
+    // Without the feed, a resync finds new and changed AIMC submodels within a minute.
+    events: envBoolean(aasEnvironment.BASYX_EVENTING_FEED_ENABLED)
+      ? { source: 'feed', feed: { url: base } }
+      : { source: 'none', resync: '1m' },
+    admin: { token: { file: '/etc/datalink/admin-token' } },
+    allowlist: allowlist.map(allowlistEntry),
+  };
+  return (
+    '# Eclipse BaSyx DataLink: https://github.com/eclipse-basyx/basyx-datalink\n' +
+    '# allowlist: networks (CIDR), IP addresses and {host, ports} DataLink may connect to.\n' +
+    '# An empty list denies all. Run `docker compose restart datalink` after a change.\n' +
+    yaml.dump(config)
+  );
+}
+
+export function addDataLinkAssets(
+  zip: JSZip,
+  services: Record<string, ComposeService>,
+  aasEnvironment: Record<string, string>,
+  allowlist: readonly string[]
+): string {
+  const datalink = services.datalink as (ComposeService & { ports?: unknown[] }) | undefined;
+  if (!datalink) return '';
+  const token = Array.from(crypto.getRandomValues(new Uint8Array(32)), byte =>
+    byte.toString(16).padStart(2, '0')
+  ).join('');
+  zip.file('datalink/datalink.yaml', createDataLinkConfig(aasEnvironment, allowlist));
+  zip.file('datalink/admin-token', token);
+  const port = datalink.ports?.map(publishedPort).find(Boolean) ?? 8095;
+  const access =
+    aasEnvironment.ABAC_ENABLED === 'true'
+      ? ' Access control is enabled, so DataLink also needs a client of the identity provider to call the AAS Environment: add `aas.auth` as described in the [DataLink configuration](https://github.com/eclipse-basyx/basyx-datalink/blob/main/docs/design.md#configuration).'
+      : '';
+  return `\n## Eclipse BaSyx DataLink\n\nDataLink reads the AIMC submodels in the AAS Environment and keeps the mapped submodel values in sync with the assets. It connects only to the assets under \`allowlist\` in \`datalink/datalink.yaml\`.${access} The admin API at http://localhost:${port} takes the token in \`datalink/admin-token\`:\n\n\`\`\`bash\ncurl -H "Authorization: Bearer $(cat datalink/admin-token)" http://localhost:${port}/mappings\n\`\`\`\n`;
+}

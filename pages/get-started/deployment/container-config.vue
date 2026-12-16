@@ -94,6 +94,7 @@ const serviceLabelMap: Record<string, string> = {
   basyx_configuration: 'BaSyx Configuration Service',
   'aas-ui': 'AAS UI',
   influxdb: 'InfluxDB',
+  datalink: 'DataLink',
   telegraf: 'Telegraf',
   keycloak: 'Keycloak',
   mqtt: 'MQTT Broker',

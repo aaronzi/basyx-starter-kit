@@ -163,6 +163,7 @@ SPDX-License-Identifier: MIT
 import { computed, ref, watch } from 'vue';
 import { useTranslations } from '@/i18n/language';
 import { useAppStore } from '@/stores/app';
+import { publishedPort } from '@/utils/composePorts';
 import { mcpClientCommands, type McpSignIn, readMcpSettings } from '@/utils/mcp';
 
 const t = useTranslations();
@@ -247,6 +248,7 @@ const treeTitles = computed<Record<string, string>>(() => ({
   'Infrastructure Config': t('output.infrastructure'),
   'Additional Services': t('nav.services'),
   'Runtime & Storage': t('output.storage'),
+  'Runtime & Assets': t('nav.datalink'),
   'Collector Setup': t('output.collector'),
 }));
 function treeTitle(title: string): string {
@@ -276,6 +278,8 @@ const selectedRawConfig = computed(() => {
       return appStore.getDockerComposeConfigService('influxdb');
     case 'cfg-telegraf':
       return appStore.getDockerComposeConfigService('telegraf');
+    case 'cfg-datalink':
+      return appStore.getDockerComposeConfigService('datalink');
     case 'cfg-basyx-infra':
       return appStore.getBasyxInfraConfigAsString;
     default:
@@ -306,6 +310,8 @@ const summaryPayload = computed(() => {
       return buildInfluxdbSummary();
     case 'comp-telegraf':
       return buildTelegrafSummary();
+    case 'comp-datalink':
+      return buildDataLinkSummary();
     default:
       return undefined;
   }
@@ -363,6 +369,8 @@ function getTreeIcon(item: TreeItem): string {
       return 'mdi-chart-line';
     case 'comp-telegraf':
       return 'mdi-radar';
+    case 'comp-datalink':
+      return 'mdi-transit-connection-variant';
     case 'ovw-aas-environment-summary':
       return 'mdi-server-network-outline';
     case 'ovw-aas-environment-integrations':
@@ -391,12 +399,15 @@ function getTreeIcon(item: TreeItem): string {
       return 'mdi-chart-timeline-variant';
     case 'ovw-telegraf-summary':
       return 'mdi-access-point-network';
+    case 'ovw-datalink-summary':
+      return 'mdi-lan-connect';
     case 'cfg-aas-environment':
     case 'cfg-postgres':
     case 'cfg-basyx-configuration':
     case 'cfg-aas-ui':
     case 'cfg-influxdb':
     case 'cfg-telegraf':
+    case 'cfg-datalink':
       return 'mdi-docker';
     case 'cfg-basyx-infra':
       return 'mdi-file-tree-outline';
@@ -716,7 +727,7 @@ function buildUiSummary(nodeId: string): SummaryPayload {
 
   const behaviorSection: SummarySection = {
     id: 'aas-ui-behavior',
-    title: t('nav.behaviour'),
+    title: t('output.behavior'),
     icon: 'mdi-cog-outline',
     entries: [
       {
@@ -841,6 +852,38 @@ function buildInfluxdbSummary(): SummaryPayload {
           {
             key: t('output.bucket'),
             value: env.DOCKER_INFLUXDB_INIT_BUCKET || t('output.unavailable'),
+          },
+        ],
+      },
+    ],
+  };
+}
+
+function buildDataLinkSummary(): SummaryPayload {
+  const services = readComposeServices();
+  const service = services.datalink;
+  const feed = readServiceEnvironment(services['aas-environment']).BASYX_EVENTING_FEED_ENABLED;
+  return {
+    icon: 'mdi-transit-connection-variant',
+    description: t('output.datalink'),
+    sections: [
+      {
+        id: 'datalink-summary',
+        title: t('nav.datalink'),
+        icon: 'mdi-lan-connect',
+        entries: [
+          { key: t('output.image'), value: service?.image || t('output.unavailable') },
+          {
+            key: t('output.port'),
+            value: String(publishedPort(service?.ports?.[0]) ?? t('output.notExposed')),
+          },
+          {
+            key: t('nav.eventing'),
+            value: feed === 'true' ? t('datalink.eventFeed') : t('datalink.rescan'),
+          },
+          {
+            key: t('datalink.allowlist'),
+            value: appStore.getDataLinkAllowlist.join(', ') || t('datalink.denyAll'),
           },
         ],
       },

@@ -5,22 +5,22 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('runtime.title') }}</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
+    <h1 class="mb-4 text-header">{{ t('runtime.title') }}</h1>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">
       {{ t('runtime.description') }} <code>docker-compose.yml</code>.
     </p>
 
-    <v-alert color="alertCard" class="mb-8">
+    <v-alert color="alertCard" class="mb-4">
       <div class="font-weight-medium text-header">{{ t('runtime.safe') }}</div>
       <p class="text-subheader font-weight-medium mt-2 mb-0">{{ t('runtime.defaults') }}</p>
     </v-alert>
 
-    <v-expansion-panels class="setup-config-panels mb-8" multiple :model-value="[0]">
+    <v-expansion-panels class="setup-config-panels mb-4" multiple :model-value="[0]">
       <v-expansion-panel :title="t('runtime.http')">
         <v-expansion-panel-text>
-          <v-row density="compact" class="runtime-field-row">
+          <v-row density="compact" class="gr-3">
             <v-col cols="12" md="6">
               <v-select
                 v-model="strictVerification"
@@ -53,7 +53,7 @@ SPDX-License-Identifier: MIT
 
       <v-expansion-panel :title="t('runtime.timeouts')">
         <v-expansion-panel-text>
-          <v-row density="compact" class="runtime-field-row">
+          <v-row density="compact" class="gr-3">
             <v-col
               v-for="(timeout, index) in timeoutFields"
               :key="timeout.key"
@@ -76,7 +76,7 @@ SPDX-License-Identifier: MIT
 
       <v-expansion-panel title="CORS">
         <v-expansion-panel-text>
-          <v-row density="compact" class="runtime-field-row">
+          <v-row density="compact" class="gr-3">
             <v-col cols="12">
               <v-text-field
                 v-model="corsOrigins"
@@ -120,7 +120,7 @@ SPDX-License-Identifier: MIT
 
       <v-expansion-panel :title="t('runtime.limits')">
         <v-expansion-panel-text>
-          <v-row density="compact" class="runtime-field-row runtime-limits-row">
+          <v-row density="compact" class="gr-3 runtime-limits-row">
             <v-col cols="12" md="6" class="runtime-field-stack runtime-limit-main">
               <v-switch
                 v-model="enableImplicitCasts"
@@ -265,14 +265,16 @@ SPDX-License-Identifier: MIT
 
       <v-expansion-panel>
         <v-expansion-panel-title>
-          {{ t('runtime.mcp') }}
-          <v-chip class="ml-2" size="x-small" color="warning" variant="tonal">{{
-            t('runtime.experimental')
-          }}</v-chip>
+          <div class="d-flex flex-wrap align-center ga-2">
+            <span>{{ t('runtime.mcp') }}</span>
+            <v-chip size="x-small" color="warning" variant="tonal">{{
+              t('runtime.experimental')
+            }}</v-chip>
+          </div>
         </v-expansion-panel-title>
         <v-expansion-panel-text>
           <p class="text-normalText mb-4">{{ t('runtime.mcpHint') }}</p>
-          <v-row density="compact" class="runtime-field-row">
+          <v-row density="compact" class="gr-3">
             <v-col cols="12" md="6">
               <v-switch
                 v-model="mcpEnabled"
@@ -312,11 +314,11 @@ SPDX-License-Identifier: MIT
     <v-btn class="mb-2" block variant="tonal" @click="applySettings">{{
       t('runtime.apply')
     }}</v-btn>
-    <v-btn class="mb-8" block color="secondary" variant="text" @click="resetToDefaults">
+    <v-btn class="mb-4" block color="secondary" variant="text" @click="resetToDefaults">
       {{ t('common.reset') }}
     </v-btn>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/application">{{
         t('common.back')
       }}</v-btn>
@@ -604,14 +606,10 @@ watch(compose, syncFromCompose, { immediate: true });
 </script>
 
 <style scoped>
-.runtime-field-row {
-  row-gap: 12px;
-}
-
 .runtime-field-stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 8px;
 }
 
 .runtime-field-stack > :deep(.v-number-input) {

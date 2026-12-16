@@ -5,10 +5,10 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('nav.integration') }}</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
+    <h1 class="mb-4 text-header">{{ t('nav.integration') }}</h1>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">
       {{ t('integration.description') }} <v-kbd>AASX</v-kbd>, <v-kbd>XML</v-kbd>
       {{ t('common.and') }} <v-kbd>JSON</v-kbd>.
     </p>
@@ -20,17 +20,16 @@ SPDX-License-Identifier: MIT
         prepend-inner-icon="$file"
         prepend-icon=""
         :label="t('integration.files')"
-        density="compact"
+        density="comfortable"
         multiple
         :accept="['.aasx', '.xml', '.json']"
         @update:model-value="uploadAasFiles()"
       >
         <template #append-inner>
           <v-btn
-            size="small"
+            class="d-none d-sm-inline-flex"
             variant="tonal"
             color="primary"
-            style="right: -4px"
             @click.stop="uploadAasFiles()"
             >{{ t('integration.upload') }}</v-btn
           >
@@ -41,9 +40,13 @@ SPDX-License-Identifier: MIT
         <thead>
           <tr class="bg-tableOdd">
             <th class="text-subtitle-1">{{ t('integration.name') }}</th>
-            <th class="text-subtitle-1">{{ t('integration.format') }}</th>
-            <th style="text-align: right" class="text-subtitle-1">{{ t('integration.size') }}</th>
-            <th style="text-align: right" />
+            <th class="d-none d-sm-table-cell text-no-wrap text-subtitle-1">
+              {{ t('integration.format') }}
+            </th>
+            <th class="text-end text-no-wrap text-subtitle-1 px-1 px-sm-4">
+              {{ t('integration.size') }}
+            </th>
+            <th class="pa-0" />
           </tr>
         </thead>
         <tbody>
@@ -52,17 +55,29 @@ SPDX-License-Identifier: MIT
             :key="aasFile.name"
             :class="index % 2 === 0 ? 'tableEven' : 'bg-tableOdd'"
           >
-            <td>{{ aasFile?.name.split('.').slice(0, -1).join('.') }}</td>
-            <td>
+            <td class="text-break">
+              <span class="d-sm-none">{{ aasFile.name }}</span>
+              <span class="d-none d-sm-inline">{{
+                aasFile.name.split('.').slice(0, -1).join('.')
+              }}</span>
+            </td>
+            <td class="d-none d-sm-table-cell text-no-wrap">
               {{
                 aasFile?.name && aasFile.name.includes('.')
                   ? aasFile.name.split('.').pop()?.toUpperCase()
                   : ''
               }}
             </td>
-            <td style="text-align: right">{{ Math.round(aasFile.size / 1024) }} KB</td>
-            <td style="text-align: right">
-              <v-btn icon variant="plain" size="small" @click="uploadedAasFiles.splice(index, 1)">
+            <td class="text-end text-no-wrap px-1 px-sm-4">
+              {{ Math.round(aasFile.size / 1024) }} KB
+            </td>
+            <td class="text-end pa-0">
+              <v-btn
+                icon
+                variant="plain"
+                :aria-label="t('services.remove') + ' ' + aasFile.name"
+                @click="uploadedAasFiles.splice(index, 1)"
+              >
                 <v-icon>mdi-delete</v-icon>
               </v-btn>
             </td>
@@ -70,18 +85,18 @@ SPDX-License-Identifier: MIT
         </tbody>
       </v-table>
       <template #fallback>
-        <v-alert color="primary" variant="outlined" class="bg-alertCard mt-8 mb-8">
+        <v-alert color="primary" variant="outlined" class="bg-alertCard my-4">
           {{ t('integration.loading') }}
         </v-alert>
       </template>
     </ClientOnly>
-    <v-divider class="mt-12 mb-8" />
+    <v-divider class="my-5 my-sm-6" />
     <!-- BaSyx Component Integrations -->
     <h2 class="text-header">{{ t('integration.components') }}</h2>
-    <p class="text-normalText mt-8 mb-8 text-subtitle-1">{{ t('integration.benefits') }}</p>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('integration.benefits') }}</p>
     <!-- Alert for Integrations -->
-    <v-alert color="alertCard" class="mb-8">
-      <v-row align="center">
+    <v-alert color="alertCard" class="mb-4">
+      <v-row align="center" density="compact">
         <v-col cols="auto" class="pr-0">
           <v-icon color="subheader">mdi-alert-circle-outline</v-icon>
         </v-col>
@@ -89,12 +104,12 @@ SPDX-License-Identifier: MIT
           <div class="font-weight-medium text-header">{{ t('integration.note') }}</div>
         </v-col>
       </v-row>
-      <p class="text-subheader font-weight-medium ms-0 ms-sm-12 mt-2">
+      <p class="text-subheader font-weight-medium ms-0 ms-sm-8 mt-2">
         {{ t('integration.defaults') }}
       </p>
     </v-alert>
     <!-- Navigation to previous and next page -->
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn
         variant="tonal"
         prepend-icon="mdi-arrow-left"

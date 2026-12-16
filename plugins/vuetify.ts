@@ -21,12 +21,11 @@ export default defineNuxtPlugin(app => {
     locale: { locale: language.value, messages },
     components: {},
     display: {
-      // Keep get-started in mobile mode for 1450px and below.
       thresholds: {
         xs: 0,
         sm: 600,
         md: 960,
-        lg: 1451,
+        lg: 1280,
         xl: 1920,
         xxl: 2560,
       },
@@ -38,6 +37,7 @@ export default defineNuxtPlugin(app => {
           dark: false,
           colors: {
             primary: '#009ee2',
+            wizardLink: '#006a9c',
             title: '#009ee2',
             header: '#303030',
             subheader: '#707070',
@@ -65,6 +65,7 @@ export default defineNuxtPlugin(app => {
           dark: true,
           colors: {
             primary: '#009ee2',
+            wizardLink: '#71d2ff',
             title: '#FFFFFF',
             header: '#E1E1E1',
             subheader: '#9B9B9B',

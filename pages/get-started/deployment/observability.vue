@@ -5,17 +5,17 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('logs.title') }}</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('logs.description') }}</p>
+    <h1 class="mb-4 text-header">{{ t('logs.title') }}</h1>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('logs.description') }}</p>
 
-    <v-alert color="alertCard" class="mb-8">
+    <v-alert color="alertCard" class="mb-4">
       <div class="font-weight-medium text-header">{{ t('logs.ready') }}</div>
       <p class="text-subheader font-weight-medium mt-2 mb-0">{{ t('logs.otlp') }}</p>
     </v-alert>
 
-    <v-divider class="mb-8" />
+    <v-divider class="mb-4" />
     <h2 class="text-header">{{ t('logs.logging') }}</h2>
     <v-row class="mt-4" density="compact">
       <v-col cols="12" md="6">
@@ -54,7 +54,7 @@ SPDX-License-Identifier: MIT
       persistent-hint
     />
 
-    <v-divider class="mt-8 mb-8" />
+    <v-divider class="my-4" />
     <h2 class="text-header">{{ t('logs.export') }}</h2>
     <v-row class="mt-4" density="compact">
       <v-col cols="12" md="6">
@@ -98,7 +98,7 @@ SPDX-License-Identifier: MIT
     </v-row>
     <v-expansion-panels
       v-if="tracesExporter !== 'none' || metricsExporter !== 'none'"
-      class="setup-config-panels mb-6"
+      class="setup-config-panels mb-4"
     >
       <v-expansion-panel :title="t('logs.advanced')">
         <v-expansion-panel-text>
@@ -145,7 +145,7 @@ SPDX-License-Identifier: MIT
       </v-expansion-panel>
     </v-expansion-panels>
 
-    <v-alert v-if="usesOtlp && !otlpEndpoint.trim()" type="error" variant="tonal" class="mb-6">
+    <v-alert v-if="usesOtlp && !otlpEndpoint.trim()" type="error" variant="tonal" class="mb-4">
       {{ t('logs.required') }}
     </v-alert>
 
@@ -158,11 +158,11 @@ SPDX-License-Identifier: MIT
     >
       {{ t('logs.apply') }}
     </v-btn>
-    <v-btn class="mb-8" block color="secondary" variant="text" @click="resetToDefaults">
+    <v-btn class="mb-4" block color="secondary" variant="text" @click="resetToDefaults">
       {{ t('common.reset') }}
     </v-btn>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn
         variant="tonal"
         prepend-icon="mdi-arrow-left"

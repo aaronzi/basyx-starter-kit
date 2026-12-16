@@ -5,23 +5,22 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('download.title') }}</h1>
+    <h1 class="mb-4 text-header">{{ t('download.title') }}</h1>
 
     <ContactUs />
 
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">
       {{ t('download.ready') }} <code class="text-subheader">{{ t('nav.download') }}</code>
       {{ t('download.extract') }}
     </p>
     <p class="text-normalText mt-3 mb-2 text-subtitle-1">{{ t('download.run') }}</p>
-    <v-alert color="primary" variant="outlined" class="bg-alertCard mt-8 mb-8 pr-1 py-1">
-      <v-row align="center">
+    <v-alert color="primary" variant="outlined" class="bg-alertCard my-4 pr-1 py-1">
+      <v-row align="center" density="compact">
         <v-col>
           <code class="text-subheader font-weight-medium">docker compose up -d</code>
         </v-col>
-        <v-spacer />
         <v-fade-transition>
           <v-col v-if="copyIcon === 'mdi-clipboard-check-outline'" cols="auto" class="pr-0">
             <span class="text-subheader">{{ t('download.copied') }}</span>
@@ -43,7 +42,7 @@ SPDX-License-Identifier: MIT
       <p class="text-normalText mt-3 mb-2 text-subtitle-1">
         {{ t('download.connect') }} <code class="text-subheader">{{ mcpSettings.url }}</code>:
       </p>
-      <v-alert color="primary" variant="outlined" class="bg-alertCard mb-8">
+      <v-alert color="primary" variant="outlined" class="bg-alertCard mb-4">
         <div v-for="item in mcpCommands" :key="item.client" class="mb-1">
           <span class="text-caption text-medium-emphasis">{{ item.client }}</span>
           <code class="d-block text-subheader font-weight-medium">{{ item.command }}</code>
@@ -56,7 +55,7 @@ SPDX-License-Identifier: MIT
     </template>
 
     <v-btn
-      class="mb-8"
+      class="mb-4"
       variant="tonal"
       block
       append-icon="mdi-download"
@@ -65,13 +64,13 @@ SPDX-License-Identifier: MIT
       >{{ t('download.button') }}</v-btn
     >
 
-    <v-alert v-if="downloadError" class="mb-8" type="error" variant="tonal">
+    <v-alert v-if="downloadError" class="mb-4" type="error" variant="tonal">
       {{ downloadError() }}
     </v-alert>
 
-    <v-divider class="mb-8" />
+    <v-divider class="mb-4" />
     <h2 class="text-header">{{ t('download.share') }}</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('download.shareHint') }}</p>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('download.shareHint') }}</p>
     <v-text-field
       v-model="shareConfigLink"
       class="mb-3"
@@ -91,7 +90,7 @@ SPDX-License-Identifier: MIT
       </template>
     </v-text-field>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn
         variant="tonal"
         prepend-icon="mdi-arrow-left"

@@ -5,15 +5,21 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-footer :height="40" app style="z-index: 1004" color="footer">
-    <div style="position: absolute; left: 16px; display: flex; align-items: center">
+  <!-- VFooter must register with the layout during setup when app mode changes. -->
+  <v-footer
+    :key="mdAndUp ? 'fixed' : 'inline'"
+    :height="mdAndUp ? 40 : 44"
+    :app="mdAndUp"
+    class="flex-grow-0 justify-center justify-md-space-between pa-0 px-md-4"
+    color="footer"
+  >
+    <div class="footer-links d-flex h-100">
       <!-- BaSyx Old Website -->
       <a
         href="https://eclipse.dev/basyx/"
         target="_blank"
         :title="t('links.website')"
-        class="mr-2"
-        style="width: 24px; height: 24px"
+        class="d-flex align-center justify-center"
       >
         <img src="@/assets/Icon_BaSyx.svg" width="24" height="24" :alt="t('links.icon')" />
       </a>
@@ -21,14 +27,14 @@ SPDX-License-Identifier: MIT
       <!-- Footer Links -->
       <v-btn
         icon="mdi-email"
-        size="x-small"
+        size="small"
         variant="plain"
         href="mailto:basyx-dev@eclipse.org"
         :aria-label="t('links.email')"
       />
       <v-btn
         icon="mdi-github"
-        size="x-small"
+        size="small"
         variant="plain"
         href="https://github.com/eclipse-basyx"
         target="_blank"
@@ -36,7 +42,7 @@ SPDX-License-Identifier: MIT
       />
       <v-btn
         icon="mdi-docker"
-        size="x-small"
+        size="small"
         variant="plain"
         href="https://hub.docker.com/u/eclipsebasyx"
         target="_blank"
@@ -44,7 +50,7 @@ SPDX-License-Identifier: MIT
       />
       <v-btn
         icon="mdi-book-open-variant"
-        size="x-small"
+        size="small"
         variant="plain"
         href="https://wiki.basyx.org/"
         target="_blank"
@@ -52,32 +58,28 @@ SPDX-License-Identifier: MIT
       />
       <v-btn
         icon="mdi-cookie"
-        size="x-small"
+        size="small"
         variant="plain"
         :aria-label="t('links.cookies')"
         @click="cookieDialog = true"
       />
       <v-btn
         icon="mdi-card-account-details-outline"
-        size="x-small"
+        size="small"
         variant="plain"
         to="/impressum"
         :aria-label="t('links.imprint')"
       />
       <v-btn
         icon="mdi-shield-account-outline"
-        size="x-small"
+        size="small"
         variant="plain"
         to="/datenschutz"
         :aria-label="t('links.privacy')"
       />
     </div>
 
-    <div
-      v-if="width >= 1200"
-      class="text-caption text-disabled text-footerText"
-      style="position: absolute; left: 50%; transform: translateX(-50%)"
-    >
+    <div v-if="lgAndUp" class="text-caption text-footerText">
       &copy; {{ new Date().getFullYear() }}
       <span class="d-none d-sm-inline-block">Eclipse BaSyx™</span>
       —
@@ -99,14 +101,13 @@ SPDX-License-Identifier: MIT
       }}</NuxtLink>
     </div>
 
-    <div v-if="mdAndUp" style="position: absolute; right: 16px; display: flex; align-items: center">
+    <div class="d-none d-md-flex align-center ga-6">
       <!-- IESE Logo -->
       <a
         href="https://www.iese.fraunhofer.de/"
         target="_blank"
         title="Fraunhofer IESE"
-        style="display: flex; align-items: center"
-        class="mr-6"
+        class="d-flex align-center"
       >
         <img
           v-if="isDarkTheme"
@@ -128,7 +129,7 @@ SPDX-License-Identifier: MIT
         href="https://www.htw-berlin.de/"
         target="_blank"
         title="HTW Berlin"
-        style="display: flex; align-items: center"
+        class="d-flex align-center"
       >
         <img
           v-if="isDarkTheme"
@@ -148,22 +149,22 @@ SPDX-License-Identifier: MIT
     </div>
   </v-footer>
   <!-- Cookie Dialog -->
-  <v-dialog v-model="cookieDialog" width="640px" height="auto">
+  <v-dialog
+    v-model="cookieDialog"
+    :aria-label="t('consent.policy')"
+    width="640"
+    :fullscreen="xs"
+    scrollable
+  >
     <v-card>
-      <v-card-title class="text-wrap text-break">
-        <v-row align="center">
-          <v-col>
-            <span class="text-header">{{ t('consent.policy') }}</span>
-          </v-col>
-          <v-col cols="auto">
-            <v-btn
-              icon="mdi-close"
-              :aria-label="t('common.close')"
-              variant="plain"
-              @click="cookieDialog = false"
-            />
-          </v-col>
-        </v-row>
+      <v-card-title class="d-flex align-center justify-space-between text-wrap text-break ga-2">
+        <span class="text-header">{{ t('consent.policy') }}</span>
+        <v-btn
+          icon="mdi-close"
+          :aria-label="t('common.close')"
+          variant="plain"
+          @click="cookieDialog = false"
+        />
       </v-card-title>
       <v-divider />
       <v-card-text>
@@ -187,9 +188,14 @@ SPDX-License-Identifier: MIT
             />
           </v-col>
           <v-col cols="12" sm="6">
-            <v-btn class="px-2 px-sm-4" variant="tonal" @click="updateConsent()">{{
-              t('consent.update')
-            }}</v-btn>
+            <v-btn
+              block
+              min-height="44"
+              class="px-2 text-wrap"
+              variant="tonal"
+              @click="updateConsent()"
+              >{{ t('consent.update') }}</v-btn
+            >
           </v-col>
         </v-row>
       </v-card-text>
@@ -209,7 +215,7 @@ defineOptions({
 });
 
 const theme = useTheme();
-const { mdAndUp, width } = useDisplay();
+const { lgAndUp, mdAndUp, xs } = useDisplay();
 
 const cookieDialog = ref(false);
 const currentConsent = ref(false);
@@ -271,12 +277,14 @@ watch(cookieDialog, newValue => {
 });
 </script>
 
-<style scoped lang="sass">
-.social-link :deep(.v-icon)
-  color: rgba(var(--v-theme-on-background), var(--v-disabled-opacity))
-  text-decoration: none
-  transition: .2s ease-in-out
+<style scoped>
+.footer-links {
+  max-width: 100%;
+}
 
-  &:hover
-    color: rgba(25, 118, 210, 1)
+.footer-links > * {
+  flex-shrink: 1;
+  width: 44px;
+  height: 100%;
+}
 </style>

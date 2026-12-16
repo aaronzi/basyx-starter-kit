@@ -5,13 +5,14 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container :class="props.compact ? 'pt-4 px-2' : 'pt-12'">
+  <v-container fluid class="pa-0">
     <div>
-      <v-list nav slim density="compact" :lines="false" class="bg-background pb-0">
-        <v-list-subheader class="text-high-emphasis font-weight-black text-uppercase">{{
-          t('nav.components')
-        }}</v-list-subheader>
-      </v-list>
+      <h2
+        v-if="!props.compact"
+        class="text-label-large font-weight-bold text-uppercase ma-0 px-4 pt-5"
+      >
+        {{ t('nav.components') }}
+      </h2>
       <v-treeview
         v-model:activated="active"
         :items="items"
@@ -19,23 +20,22 @@ SPDX-License-Identifier: MIT
         activatable
         open-all
         :opened="openItems"
-        density="compact"
+        :density="props.compact ? 'comfortable' : 'compact'"
+        :aria-label="t('nav.components')"
         class="bg-background"
         rounded
         expand-icon="mdi-chevron-down"
         collapse-icon="mdi-chevron-up"
-        :lines="false"
         slim
-        variant="plain"
       >
         <template #prepend="{ item }">
           <v-icon :size="item.type ? 'small' : undefined">{{ getTreeIcon(item) }}</v-icon>
         </template>
         <template #title="{ item }">
-          <v-list-item-title v-if="!item.type" class="text-header text-wrap">
-            {{ treeTitle(item.title) }}
-          </v-list-item-title>
-          <v-list-item-title v-else class="text-subheader text-wrap">
+          <v-list-item-title
+            class="text-wrap text-break"
+            :class="item.type ? 'text-body-medium' : 'text-title-medium'"
+          >
             {{ treeTitle(item.title) }}
           </v-list-item-title>
         </template>
@@ -44,36 +44,46 @@ SPDX-License-Identifier: MIT
 
     <v-dialog
       v-model="outputDialog"
-      :width="props.compact ? '95vw' : '1000px'"
+      :activator="fallbackActivator || dialogActivator"
+      :open-on-click="false"
+      :fullscreen="$vuetify.display.xs"
+      :aria-label="treeTitle(dialogTitle)"
+      width="1000"
+      scrollable
       @update:model-value="active = undefined"
+      @after-leave="revealDialogActivator"
     >
-      <v-card rounded="lg" border>
-        <v-card-title class="py-4 bg-cardHeader text-wrap">
-          <v-row align="center">
-            <v-col>
-              <div class="text-h6">{{ treeTitle(dialogTitle) }}</div>
-              <div class="text-caption text-medium-emphasis mt-1">
-                {{ treeTitle(dialogSubtitle) }}
-              </div>
-            </v-col>
-            <v-col cols="auto">
-              <v-btn
-                icon="mdi-close"
-                :aria-label="t('common.close')"
-                variant="plain"
-                @click="
-                  outputDialog = false;
-                  active = undefined;
-                "
-              />
-            </v-col>
-          </v-row>
+      <v-card>
+        <v-card-title class="d-flex align-center ga-2 py-2 px-3 px-sm-4 bg-cardHeader text-wrap">
+          <div class="flex-grow-1">
+            <h2 class="text-title-medium text-sm-title-large ma-0">{{ treeTitle(dialogTitle) }}</h2>
+            <div
+              v-if="dialogSubtitle !== dialogTitle"
+              class="text-body-medium text-medium-emphasis"
+            >
+              {{ treeTitle(dialogSubtitle) }}
+            </div>
+          </div>
+          <v-btn
+            icon="mdi-close"
+            :aria-label="t('common.close')"
+            variant="text"
+            @click="
+              outputDialog = false;
+              active = undefined;
+            "
+          />
         </v-card-title>
         <v-divider />
-        <v-card-text :style="{ height: dialogContentHeight, overflowY: 'auto' }" class="px-4 py-5">
+        <v-card-text class="pa-3 pa-sm-4" tabindex="0">
           <template v-if="selectedItem?.type === 'config'">
-            <v-alert variant="tonal" color="primary" density="comfortable" class="mb-4">
-              {{ t('output.raw') }}
+            <v-alert
+              variant="tonal"
+              color="primary"
+              density="compact"
+              class="mb-3 text-body-medium"
+            >
+              <span class="text-normalText">{{ t('output.raw') }}</span>
             </v-alert>
             <v-textarea
               v-if="selectedRawConfig?.value"
@@ -92,11 +102,13 @@ SPDX-License-Identifier: MIT
             <v-alert
               variant="tonal"
               color="primary"
-              density="comfortable"
-              class="mb-5"
+              density="compact"
+              class="mb-3 text-body-medium"
               :icon="summaryPayload?.icon || 'mdi-information-outline'"
             >
-              {{ summaryPayload?.description || t('output.empty') }}
+              <span class="text-normalText">{{
+                summaryPayload?.description || t('output.empty')
+              }}</span>
             </v-alert>
 
             <v-row density="compact">
@@ -107,24 +119,24 @@ SPDX-License-Identifier: MIT
                 md="6"
               >
                 <v-card border rounded="lg" class="h-100 bg-background">
-                  <v-card-item class="pb-1 bg-cardHeader">
-                    <v-card-title class="text-subtitle-2 text-wrap d-flex align-center ga-2">
-                      <v-icon :icon="section.icon" size="18" />
-                      {{ section.title }}
-                    </v-card-title>
-                  </v-card-item>
+                  <v-card-title
+                    class="text-title-medium text-wrap d-flex align-center ga-2 bg-cardHeader px-3 py-2"
+                  >
+                    <v-icon :icon="section.icon" size="18" />
+                    {{ section.title }}
+                  </v-card-title>
                   <v-divider />
-                  <v-card-text class="pt-4">
+                  <v-card-text class="pa-3 d-flex flex-column ga-2">
                     <template v-for="entry in section.entries" :key="`${section.id}-${entry.key}`">
-                      <div v-if="entry.code" class="mb-2">
-                        <span class="text-caption text-medium-emphasis">{{ entry.key }}</span>
+                      <div v-if="entry.code">
+                        <span class="text-body-medium text-medium-emphasis">{{ entry.key }}</span>
                         <code class="d-block summary-code">{{ entry.value }}</code>
                       </div>
                       <div
                         v-else
-                        class="d-flex flex-column flex-sm-row flex-wrap align-start align-sm-center justify-space-between ga-1 ga-sm-3 mb-2"
+                        class="d-flex flex-column flex-sm-row flex-wrap align-start align-sm-center justify-space-between ga-1 ga-sm-2"
                       >
-                        <span class="text-caption text-medium-emphasis">{{ entry.key }}</span>
+                        <span class="text-body-medium text-medium-emphasis">{{ entry.key }}</span>
                         <v-chip
                           class="text-wrap h-auto py-1"
                           size="small"
@@ -132,7 +144,7 @@ SPDX-License-Identifier: MIT
                           :color="entry.color || 'primary'"
                           variant="tonal"
                         >
-                          {{ entry.value }}
+                          <span class="text-normalText">{{ entry.value }}</span>
                         </v-chip>
                       </div>
                     </template>
@@ -199,9 +211,11 @@ defineOptions({
 const props = withDefaults(
   defineProps<{
     compact?: boolean;
+    fallbackActivator?: string;
   }>(),
   {
     compact: false,
+    fallbackActivator: undefined,
   }
 );
 
@@ -210,6 +224,7 @@ const appStore = useAppStore();
 const items = ref<TreeItem[]>([]);
 const openItems = ref<string[]>([]);
 const outputDialog = ref(false);
+const dialogActivator = ref<HTMLElement>();
 const active = ref<string[] | undefined>(undefined);
 const selectedItem = ref<TreeItem | undefined>(undefined);
 const topLevelParent = ref<TreeItem | undefined>(undefined);
@@ -242,7 +257,6 @@ const dialogTitle = computed(
   () => selectedItem.value?.title || topLevelParent.value?.title || t('output.title')
 );
 const dialogSubtitle = computed(() => topLevelParent.value?.title || '');
-const dialogContentHeight = computed(() => (props.compact ? '70vh' : '600px'));
 
 const selectedRawConfig = computed(() => {
   const nodeId = selectedItem.value?.id;
@@ -297,9 +311,19 @@ const summaryPayload = computed(() => {
   }
 });
 
+// The tree may have resized while Vuetify kept focus inside the summary.
+function revealDialogActivator(): void {
+  if (dialogActivator.value === document.activeElement) {
+    dialogActivator.value?.scrollIntoView({ block: 'nearest' });
+  }
+}
+
 function openOutputDialog(id: string): void {
   const result = findItem(items.value, id);
   if (result) {
+    const trigger = document.activeElement;
+    dialogActivator.value =
+      trigger instanceof HTMLElement && trigger.matches('[role="treeitem"]') ? trigger : undefined;
     selectedItem.value = result.item;
     topLevelParent.value = result.parent || result.item;
     outputDialog.value = true;
@@ -885,6 +909,11 @@ watch(
 </script>
 
 <style scoped>
+:deep(.v-treeview-item .v-list-item-action > .v-btn--icon) {
+  min-width: 44px;
+  min-height: 44px;
+}
+
 .v-card-title,
 .v-card-text {
   overflow-wrap: anywhere;

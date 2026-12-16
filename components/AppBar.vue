@@ -6,13 +6,13 @@ SPDX-License-Identifier: MIT
 
 <template>
   <v-app-bar flat class="bg-appBar border-b-thin" :height="54">
-    <v-container class="py-0 pl-0 pl-sm-7 pr-0" fluid style="max-width: 1300px; display: flex">
+    <v-container class="d-flex align-center pa-0 px-sm-4" fluid max-width="1600">
       <!-- BaSyx Logo -->
-      <v-btn variant="plain" to="/" style="margin-top: 6px">
+      <v-btn variant="text" to="/" height="44" class="px-3">
         <v-img src="@/assets/Logo_BaSyx_wide.svg" contain :width="120" :alt="t('links.logo')" />
       </v-btn>
       <v-spacer />
-      <v-divider vertical style="height: 24px; margin-top: 11px" class="mr-2 d-none d-sm-flex" />
+      <v-divider vertical length="24" class="align-self-center mr-2 d-none d-sm-flex" />
       <Theme class="mx-sm-2" />
       <v-menu location="bottom end">
         <template #activator="{ props }">
@@ -24,7 +24,7 @@ SPDX-License-Identifier: MIT
             :title="t('nav.language')"
           />
         </template>
-        <v-list density="compact" min-width="200">
+        <v-list min-width="200">
           <v-list-item
             :title="t('nav.automatic')"
             :subtitle="automatic && isLanguage(current) ? languages[current] : undefined"

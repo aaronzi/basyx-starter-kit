@@ -5,10 +5,10 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('nav.branding') }}</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('branding.description') }}</p>
+    <h1 class="mb-4 text-header">{{ t('nav.branding') }}</h1>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('branding.description') }}</p>
 
     <ClientOnly>
       <v-switch
@@ -21,7 +21,7 @@ SPDX-License-Identifier: MIT
         hide-details="auto"
       />
 
-      <v-divider class="mt-12 mb-8" />
+      <v-divider class="my-5 my-sm-6" />
       <h2 class="text-header">{{ t('branding.colors') }}</h2>
       <v-row class="mt-4" density="compact">
         <v-col cols="12" :md="syncBranding ? 12 : 6">
@@ -31,6 +31,7 @@ SPDX-License-Identifier: MIT
             </div>
             <v-color-picker
               v-model="lightPrimaryColor"
+              max-width="100%"
               mode="hex"
               :modes="['hex']"
               hide-inputs
@@ -55,6 +56,7 @@ SPDX-License-Identifier: MIT
             <div class="text-subtitle-1 font-weight-medium mb-3">PRIMARY_DARK_COLOR</div>
             <v-color-picker
               v-model="darkPrimaryColor"
+              max-width="100%"
               mode="hex"
               :modes="['hex']"
               hide-inputs
@@ -76,11 +78,11 @@ SPDX-License-Identifier: MIT
         </v-col>
       </v-row>
 
-      <v-divider class="mt-12 mb-8" />
+      <v-divider class="my-5 my-sm-6" />
       <h2 class="text-header">{{ t('branding.assets') }}</h2>
       <v-file-input
         v-model="iconFile"
-        class="mt-8"
+        class="mt-4"
         variant="solo-filled"
         prepend-inner-icon="$file"
         prepend-icon=""
@@ -111,15 +113,15 @@ SPDX-License-Identifier: MIT
         @update:model-value="addLogoDark"
       />
       <template #fallback>
-        <v-alert color="primary" variant="outlined" class="bg-alertCard mt-8 mb-8">
+        <v-alert color="primary" variant="outlined" class="bg-alertCard my-4">
           {{ t('branding.loading') }}
         </v-alert>
       </template>
     </ClientOnly>
 
-    <h2 class="text-header mt-12">{{ t('common.apply') }}</h2>
+    <h2 class="text-header mt-6">{{ t('common.apply') }}</h2>
     <v-btn
-      class="mt-8"
+      class="mt-4"
       block
       variant="tonal"
       :disabled="hasColorValidationError"
@@ -132,13 +134,13 @@ SPDX-License-Identifier: MIT
       append-icon="mdi-delete"
       block
       variant="tonal"
-      class="mt-3 mb-8"
+      class="mt-3 mb-4"
       @click="updateConfig(true)"
     >
       {{ t('branding.clear') }}
     </v-btn>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/visualization/ui">{{
         t('common.back')
       }}</v-btn>

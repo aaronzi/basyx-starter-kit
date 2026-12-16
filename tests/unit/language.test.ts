@@ -40,7 +40,9 @@ describe('Starter Kit languages', () => {
         const value = translated[name]!;
         expect(value.trim(), key).not.toBe('');
         expect(value.match(/\{\d+\}/g), key).toEqual(source.match(/\{\d+\}/g));
-        expect(locale.t(key, 'test'), key).toBe(value.replace('{0}', 'test'));
+        expect(locale.t(key, 'one', 'two'), key).toBe(
+          value.replace('{0}', 'one').replace('{1}', 'two')
+        );
       }
     }
   });

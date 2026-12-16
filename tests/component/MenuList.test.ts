@@ -6,21 +6,26 @@ import { shallowMount } from '@vue/test-utils';
 import MenuList from '@/components/MenuList.vue';
 
 describe('MenuList component', () => {
-  it('renders key wizard sections', () => {
+  it('numbers the steps, identifies the current route and emits a selection', async () => {
     const wrapper = shallowMount(MenuList, {
       global: {
         stubs: {
-          'v-container': { template: '<div><slot /></div>' },
           'v-list': { template: '<div><slot /></div>' },
           'v-list-subheader': { template: '<div><slot /></div>' },
           'v-list-item': {
-            props: ['title'],
-            template: '<div>{{ title }}</div>',
+            props: ['title', 'to'],
+            template: '<a :href="to"><slot name="prepend" />{{ title }}</a>',
           },
         },
       },
     });
 
+    const links = wrapper.findAll('a');
+    expect(links).toHaveLength(15);
+    expect(wrapper.get('[aria-current="step"]').text()).toBe('1Introduction');
+    expect(links[14]!.attributes('href')).toBe('/get-started/download');
+    await links[14]!.trigger('click.prevent');
+    expect(wrapper.emitted('select')).toHaveLength(1);
     const text = wrapper.text();
 
     expect(text).toContain('Introduction');

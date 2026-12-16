@@ -61,6 +61,8 @@
     "snapshot": "Momentopname"
   },
   "nav": {
+    "step": "Stap {0} van {1}",
+    "steps": "Stappen",
     "gettingStarted": "Aan de slag",
     "introduction": "Inleiding",
     "application": "Toepassing",

@@ -61,6 +61,8 @@
     "snapshot": "Snapshot"
   },
   "nav": {
+    "step": "Schritt {0} von {1}",
+    "steps": "Schritte",
     "gettingStarted": "Erste Schritte",
     "introduction": "Einführung",
     "application": "Anwendung",

@@ -5,17 +5,17 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('ui.title') }}</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('ui.description') }}</p>
+    <h1 class="mb-4 text-header">{{ t('ui.title') }}</h1>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('ui.description') }}</p>
     <p class="text-normalText mt-3 mb-2 text-subtitle-1">
       {{ t('ui.endpoints') }} <code>basyx-infra.yml</code> {{ t('ui.environment') }}
     </p>
 
-    <v-divider class="mt-8 mb-8" />
+    <v-divider class="my-4" />
     <h2 class="text-header">{{ t('ui.actions') }}</h2>
-    <v-alert color="primary" variant="outlined" class="bg-alertCard mt-4 mb-8">
+    <v-alert color="primary" variant="outlined" class="bg-alertCard my-4">
       <v-switch
         v-model="allowEditing"
         color="primary"
@@ -43,7 +43,7 @@ SPDX-License-Identifier: MIT
     </v-alert>
 
     <h2 class="text-header">{{ t('ui.navigation') }}</h2>
-    <v-alert color="primary" variant="outlined" class="bg-alertCard mt-4 mb-8">
+    <v-alert color="primary" variant="outlined" class="bg-alertCard my-4">
       <v-switch
         v-model="allowLogout"
         color="primary"
@@ -64,7 +64,7 @@ SPDX-License-Identifier: MIT
       />
     </v-alert>
 
-    <v-expansion-panels class="mb-8">
+    <v-expansion-panels class="mb-4">
       <v-expansion-panel :title="t('ui.advanced')">
         <v-expansion-panel-text>
           <p class="text-normalText mb-3">
@@ -76,7 +76,7 @@ SPDX-License-Identifier: MIT
             :label="t('ui.allow')"
             @update:model-value="applyBehaviorSettings"
           />
-          <v-divider class="my-6" />
+          <v-divider class="my-4" />
           <v-textarea
             v-model="trustedOriginsText"
             variant="solo-filled"
@@ -125,7 +125,7 @@ SPDX-License-Identifier: MIT
       </v-expansion-panel>
     </v-expansion-panels>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn
         variant="tonal"
         prepend-icon="mdi-arrow-left"

@@ -5,11 +5,11 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('nav.introduction') }}</h1>
-    <v-alert color="alertCard" class="mb-6">
-      <v-row align="center">
+    <h1 class="mb-4 text-header">{{ t('nav.introduction') }}</h1>
+    <v-alert color="alertCard" class="mb-4">
+      <v-row align="center" density="compact">
         <v-col cols="auto" class="pr-0">
           <v-icon color="subheader">mdi-alert-circle-outline</v-icon>
         </v-col>
@@ -17,7 +17,7 @@ SPDX-License-Identifier: MIT
           <div class="font-weight-medium text-header">{{ t('intro.interactive') }}</div>
         </v-col>
       </v-row>
-      <ul class="ms-6 mt-2">
+      <ul class="ps-5 mt-2">
         <li class="font-weight-medium text-subheader">
           {{ t('intro.migration') }}
           <a
@@ -30,25 +30,23 @@ SPDX-License-Identifier: MIT
       </ul>
     </v-alert>
     <ContactUs class="mt-3" />
-    <v-divider class="mt-12 mb-8" />
+    <v-divider class="my-5 my-sm-6" />
     <h2 class="text-header">BaSyx Starter Kit</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('intro.description') }}</p>
-    <v-row justify="center" class="mt-5">
-      <v-col cols="auto">
-        <v-btn
-          variant="tonal"
-          color="primary"
-          append-icon="mdi-rocket-launch"
-          size="large"
-          to="/get-started/application"
-          >{{ t('intro.start') }}</v-btn
-        >
-      </v-col>
-    </v-row>
-    <v-divider class="mt-12 mb-8" />
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('intro.description') }}</p>
+    <v-card-actions class="wizard-actions px-0 mb-4 justify-center">
+      <v-btn
+        variant="tonal"
+        color="primary"
+        append-icon="mdi-rocket-launch"
+        size="large"
+        to="/get-started/application"
+        >{{ t('intro.start') }}</v-btn
+      >
+    </v-card-actions>
+    <v-divider class="my-5 my-sm-6" />
     <!-- What is BaSyx -->
     <h2 class="text-header">{{ t('intro.what') }}</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('intro.framework') }}</p>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('intro.framework') }}</p>
     <p class="text-normalText mt-3 mb-2 text-subtitle-1">
       {{ t('intro.interoperability') }}
       <a
@@ -58,10 +56,10 @@ SPDX-License-Identifier: MIT
         target="_blank"
         >{{ t('intro.aas') }}</a>{{ t('intro.aasHint') }}
     </p>
-    <v-divider class="mt-12 mb-8" />
+    <v-divider class="my-5 my-sm-6" />
     <!-- Off the Shelf Components -->
     <h2 class="text-header">{{ t('intro.components') }}</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">
       {{ t('intro.componentsHint') }}
       <a
         class="text-primary"
@@ -71,10 +69,10 @@ SPDX-License-Identifier: MIT
         >Docker Hub</a
       >{{ t('intro.customise') }}
     </p>
-    <p class="text-normalText mt-3 mb-8 text-subtitle-1">{{ t('intro.portable') }}</p>
+    <p class="text-normalText mt-3 mb-4 text-subtitle-1">{{ t('intro.portable') }}</p>
     <h2 class="text-header">{{ t('intro.prerequisites') }}</h2>
-    <v-alert color="primary" variant="outlined" class="bg-alertCard mb-8 mt-8">
-      <v-row align="center">
+    <v-alert color="primary" variant="outlined" class="bg-alertCard my-4">
+      <v-row align="center" density="compact">
         <v-col cols="auto" class="pr-0">
           <v-icon color="primary">mdi-alert-circle-outline</v-icon>
         </v-col>
@@ -82,7 +80,7 @@ SPDX-License-Identifier: MIT
           <div class="font-weight-medium text-header">{{ t('intro.required') }}</div>
         </v-col>
       </v-row>
-      <p class="text-subheader font-weight-medium ms-0 ms-sm-12 mt-2">
+      <p class="text-subheader font-weight-medium ms-0 ms-sm-8 mt-2">
         {{ t('intro.install') }}
         <a
           class="text-primary"

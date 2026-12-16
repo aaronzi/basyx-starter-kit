@@ -61,6 +61,8 @@
     "snapshot": "スナップショット"
   },
   "nav": {
+    "step": "ステップ {0}/{1}",
+    "steps": "ステップ",
     "gettingStarted": "はじめに",
     "introduction": "概要",
     "application": "アプリケーション",

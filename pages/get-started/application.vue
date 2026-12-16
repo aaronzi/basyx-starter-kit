@@ -5,11 +5,11 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('nav.application') }}</h1>
+    <h1 class="mb-4 text-header">{{ t('nav.application') }}</h1>
     <v-alert color="alertCard">
-      <v-row align="center">
+      <v-row align="center" density="compact">
         <v-col cols="auto" class="pr-0">
           <v-icon color="subheader">mdi-alert-circle-outline</v-icon>
         </v-col>
@@ -17,17 +17,17 @@ SPDX-License-Identifier: MIT
           <div class="font-weight-medium text-header">{{ t('application.bundle') }}</div>
         </v-col>
       </v-row>
-      <p class="text-subheader font-weight-medium ms-0 ms-sm-12 mt-2">
+      <p class="text-subheader font-weight-medium ms-0 ms-sm-8 mt-2">
         {{ t('application.description') }}
       </p>
     </v-alert>
 
-    <v-divider class="mt-12 mb-8" />
+    <v-divider class="my-5 my-sm-6" />
     <h2 class="text-header">{{ t('application.external') }}</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('application.endpoint') }}</p>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('application.endpoint') }}</p>
 
-    <v-row class="mt-4 mb-8" density="compact">
-      <v-col cols="12" sm="4" md="4">
+    <v-row class="my-4" density="compact">
+      <v-col cols="12" sm="4">
         <v-select
           v-model="externalUrlProtocol"
           variant="solo-filled"
@@ -36,7 +36,7 @@ SPDX-License-Identifier: MIT
           hide-details="auto"
         />
       </v-col>
-      <v-col cols="12" sm="8" md="8">
+      <v-col cols="12" sm="8">
         <v-text-field
           v-model="externalUrlHostInput"
           variant="solo-filled"
@@ -47,7 +47,7 @@ SPDX-License-Identifier: MIT
           persistent-hint
         />
       </v-col>
-      <v-col cols="12" sm="5" md="4">
+      <v-col cols="12" sm="6">
         <v-number-input
           v-model="externalUrlPortInput"
           variant="solo-filled"
@@ -61,7 +61,7 @@ SPDX-License-Identifier: MIT
           persistent-hint
         />
       </v-col>
-      <v-col cols="12" sm="7" md="6">
+      <v-col cols="12" sm="6">
         <v-checkbox
           v-model="externalUrlUsesPort"
           color="primary"
@@ -69,7 +69,7 @@ SPDX-License-Identifier: MIT
           hide-details
         />
       </v-col>
-      <v-col cols="12" md="8">
+      <v-col cols="12">
         <v-text-field
           v-model="externalUrlContextPathInput"
           variant="solo-filled"
@@ -83,8 +83,8 @@ SPDX-License-Identifier: MIT
       </v-col>
     </v-row>
 
-    <v-alert color="alertCard" class="mb-8 border">
-      <v-row align="center">
+    <v-alert color="alertCard" class="mb-4 border">
+      <v-row align="center" density="compact">
         <v-col cols="auto" class="pr-0">
           <v-icon color="subheader">mdi-link-variant</v-icon>
         </v-col>
@@ -94,7 +94,7 @@ SPDX-License-Identifier: MIT
       </v-row>
       <div class="ms-0 mt-2">
         <div
-          class="d-flex flex-wrap align-start overflow-x-auto mt-5"
+          class="d-flex flex-wrap align-start text-break mt-3"
           style="padding: 4px 0 2px"
           :aria-label="t('application.preview')"
           data-test="external-url-preview"
@@ -103,10 +103,10 @@ SPDX-License-Identifier: MIT
             v-for="part in externalUrlPreviewParts"
             :key="part.id"
             class="d-inline-flex flex-column align-center"
-            style="min-width: max-content; padding: 0 2px 10px"
+            style="padding: 0 2px 10px"
           >
             <span
-              class="text-no-wrap"
+              class="text-center"
               style="
                 font-family:
                   ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
@@ -143,8 +143,8 @@ SPDX-License-Identifier: MIT
           </span>
         </div>
 
-        <div class="d-flex flex-column ga-2 mt-5">
-          <div class="d-flex flex-column flex-sm-row" style="gap: 12px">
+        <div class="d-flex flex-column ga-2 mt-2">
+          <div class="d-flex flex-column flex-sm-row ga-1 ga-sm-3">
             <span
               class="align-self-start align-self-sm-center"
               style="
@@ -168,7 +168,7 @@ SPDX-License-Identifier: MIT
               >{{ effectiveAasEnvironmentUrl }}</code
             >
           </div>
-          <div class="d-flex flex-column flex-sm-row" style="gap: 12px">
+          <div class="d-flex flex-column flex-sm-row ga-1 ga-sm-3">
             <span
               class="align-self-start align-self-sm-center"
               style="
@@ -196,9 +196,9 @@ SPDX-License-Identifier: MIT
       </div>
     </v-alert>
 
-    <v-divider class="mt-12 mb-8" />
+    <v-divider class="my-5 my-sm-6" />
     <h2 class="text-header">{{ t('application.integration') }}</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('application.defaults') }}</p>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('application.defaults') }}</p>
 
     <v-row class="mt-4 mb-2" density="compact">
       <v-col cols="12" md="6">
@@ -215,7 +215,7 @@ SPDX-License-Identifier: MIT
       </v-col>
     </v-row>
 
-    <v-alert color="primary" variant="outlined" class="bg-alertCard mt-8 mb-8">
+    <v-alert color="primary" variant="outlined" class="bg-alertCard my-4">
       <v-switch
         v-model="registryIntegration"
         color="primary"
@@ -238,7 +238,7 @@ SPDX-License-Identifier: MIT
       </p>
     </v-alert>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/introduction">{{
         t('common.back')
       }}</v-btn>

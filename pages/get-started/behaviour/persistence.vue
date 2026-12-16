@@ -5,10 +5,10 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('nav.persistence') }}</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('persistence.description') }}</p>
+    <h1 class="mb-4 text-header">{{ t('nav.persistence') }}</h1>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('persistence.description') }}</p>
     <p class="text-normalText mt-3 mb-2 text-subtitle-1">{{ t('persistence.settingsHint') }}</p>
 
     <v-switch
@@ -20,8 +20,8 @@ SPDX-License-Identifier: MIT
       @update:model-value="onDatabaseModeChanged"
     />
 
-    <v-alert color="alertCard" class="mt-8 mb-8">
-      <v-row align="center">
+    <v-alert color="alertCard" class="my-4">
+      <v-row align="center" density="compact">
         <v-col cols="auto" class="pr-0">
           <v-icon color="subheader">mdi-database-cog</v-icon>
         </v-col>
@@ -29,7 +29,7 @@ SPDX-License-Identifier: MIT
           <div class="font-weight-medium text-header">{{ t('common.settings') }}</div>
         </v-col>
       </v-row>
-      <ul class="text-subheader font-weight-medium mt-2 ms-6">
+      <ul class="text-subheader font-weight-medium mt-2 ps-5">
         <li>
           <v-kbd>POSTGRES_HOST</v-kbd> {{ t('common.and') }} <v-kbd>POSTGRES_PORT</v-kbd>
           {{ t('persistence.endpoint') }}
@@ -44,7 +44,7 @@ SPDX-License-Identifier: MIT
       </ul>
     </v-alert>
 
-    <v-divider class="mt-12 mb-8" />
+    <v-divider class="my-5 my-sm-6" />
     <h2 class="text-header">{{ t('persistence.settings') }}</h2>
     <v-row class="mt-4" density="compact">
       <v-col cols="12" md="6">
@@ -69,7 +69,7 @@ SPDX-License-Identifier: MIT
           persistent-hint
         />
       </v-col>
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="6">
         <v-text-field
           v-model="postgresDbName"
           variant="solo-filled"
@@ -79,7 +79,7 @@ SPDX-License-Identifier: MIT
           persistent-hint
         />
       </v-col>
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="6">
         <v-text-field
           v-model="postgresUser"
           variant="solo-filled"
@@ -89,7 +89,7 @@ SPDX-License-Identifier: MIT
           persistent-hint
         />
       </v-col>
-      <v-col cols="12" md="4">
+      <v-col cols="12">
         <v-text-field
           v-model="postgresPassword"
           variant="solo-filled"
@@ -108,7 +108,7 @@ SPDX-License-Identifier: MIT
       <v-expansion-panel :title="t('persistence.advanced')">
         <v-expansion-panel-text>
           <v-row density="compact">
-            <v-col cols="12" md="4">
+            <v-col cols="12" md="6">
               <v-number-input
                 v-model="postgresMaxOpenConnections"
                 variant="solo-filled"
@@ -118,7 +118,7 @@ SPDX-License-Identifier: MIT
                 persistent-hint
               />
             </v-col>
-            <v-col cols="12" md="4">
+            <v-col cols="12" md="6">
               <v-number-input
                 v-model="postgresMaxIdleConnections"
                 variant="solo-filled"
@@ -128,7 +128,7 @@ SPDX-License-Identifier: MIT
                 persistent-hint
               />
             </v-col>
-            <v-col cols="12" md="4">
+            <v-col cols="12" md="6">
               <v-number-input
                 v-model="postgresConnectionLifetimeMinutes"
                 variant="solo-filled"
@@ -138,7 +138,7 @@ SPDX-License-Identifier: MIT
                 persistent-hint
               />
             </v-col>
-            <v-col cols="12" md="4">
+            <v-col cols="12" md="6">
               <v-select
                 v-model="postgresSslMode"
                 :items="postgresSslModes"
@@ -149,7 +149,7 @@ SPDX-License-Identifier: MIT
                 persistent-hint
               />
             </v-col>
-            <v-col cols="12" md="4">
+            <v-col cols="12" md="6">
               <v-number-input
                 v-model="postgresConnectTimeoutSeconds"
                 variant="solo-filled"
@@ -160,7 +160,7 @@ SPDX-License-Identifier: MIT
                 persistent-hint
               />
             </v-col>
-            <v-col cols="12" md="4">
+            <v-col cols="12" md="6">
               <v-number-input
                 v-model="postgresConnectionIdleMinutes"
                 variant="solo-filled"
@@ -205,14 +205,14 @@ SPDX-License-Identifier: MIT
     >
       {{ t('persistence.apply') }}
     </v-btn>
-    <v-alert v-if="!externalPasswordValid" type="error" variant="tonal" class="mb-6">
+    <v-alert v-if="!externalPasswordValid" type="error" variant="tonal" class="mb-4">
       {{ t('persistence.required') }}
     </v-alert>
-    <v-btn class="mb-8" block color="secondary" variant="text" @click="resetToDefaults()">
+    <v-btn class="mb-4" block color="secondary" variant="text" @click="resetToDefaults()">
       {{ t('common.reset') }}
     </v-btn>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/runtime">{{
         t('common.back')
       }}</v-btn>

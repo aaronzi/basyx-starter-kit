@@ -6,29 +6,38 @@ SPDX-License-Identifier: MIT
 
 <template>
   <NuxtLayout style="min-height: 100vh" class="bg-background">
-    <v-app>
-      <NuxtPage />
-    </v-app>
-  </NuxtLayout>
-  <!-- Cookies Panel -->
-  <v-snackbar
-    v-model="showConsentSnackbar"
-    :timeout="-1"
-    theme="dark"
-    min-width="0"
-    :vertical="$vuetify.display.xs"
-  >
-    <div>{{ t('consent.analytics') }}</div>
-    <div>{{ t('consent.explanation') }}</div>
-    <template #actions>
-      <v-btn variant="outlined" color="grey-darken-3" class="mr-2" @click="acceptConsent(false)">{{
-        t('consent.decline')
-      }}</v-btn>
-      <v-btn variant="elevated" color="grey-darken-3" @click="acceptConsent(true)">{{
-        t('consent.accept')
-      }}</v-btn>
+    <template #default>
+      <v-app>
+        <NuxtPage />
+      </v-app>
     </template>
-  </v-snackbar>
+    <template #consent>
+      <!-- Cookies Panel -->
+      <v-sheet v-if="showConsent" color="cardHeader" class="border-b">
+        <v-container
+          fluid
+          max-width="1200"
+          class="d-flex flex-wrap align-center justify-end ga-2 py-2 px-3 px-sm-6"
+        >
+          <div class="flex-grow-1 text-body-medium">
+            <div>{{ t('consent.analytics') }}</div>
+            <div>{{ t('consent.explanation') }}</div>
+          </div>
+          <v-btn variant="outlined" min-height="44" class="px-3" @click="acceptConsent(false)">{{
+            t('consent.decline')
+          }}</v-btn>
+          <v-btn
+            variant="flat"
+            min-height="44"
+            color="grey-darken-3"
+            class="px-3"
+            @click="acceptConsent(true)"
+            >{{ t('consent.accept') }}</v-btn
+          >
+        </v-container>
+      </v-sheet>
+    </template>
+  </NuxtLayout>
 </template>
 
 <script setup lang="ts">
@@ -81,12 +90,10 @@ useHead(() => ({
 // Cookie consent management
 const consentCookie = useCookie('consent', { maxAge: 31536000 }); // 1 year
 
-const showConsentSnackbar = ref(
-  consentCookie.value !== 'granted' && consentCookie.value !== 'denied'
-);
+const showConsent = ref(consentCookie.value !== 'granted' && consentCookie.value !== 'denied');
 
 function acceptConsent(consent: boolean): void {
-  showConsentSnackbar.value = false;
+  showConsent.value = false;
 
   if (typeof gtag === 'function') {
     if (!consent) {

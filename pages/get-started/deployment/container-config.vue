@@ -5,12 +5,12 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('containers.custom') }}</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('containers.description') }}</p>
+    <h1 class="mb-4 text-header">{{ t('containers.custom') }}</h1>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('containers.description') }}</p>
     <v-alert color="alertCard">
-      <v-row align="center">
+      <v-row align="center" density="compact">
         <v-col cols="auto" class="pr-0">
           <v-icon color="subheader">mdi-alert-circle-outline</v-icon>
         </v-col>
@@ -18,26 +18,27 @@ SPDX-License-Identifier: MIT
           <div class="font-weight-medium text-header">{{ t('containers.note') }}</div>
         </v-col>
       </v-row>
-      <p class="text-subheader font-weight-medium ms-0 ms-sm-12 mt-2">
+      <p class="text-subheader font-weight-medium ms-0 ms-sm-8 mt-2">
         {{ t('containers.unique') }}
       </p>
     </v-alert>
 
     <ClientOnly>
-      <v-expansion-panels class="setup-config-panels mt-8 mb-8">
+      <v-expansion-panels class="setup-config-panels my-4">
         <v-expansion-panel v-for="service in servicesForConfig" :key="service.id">
           <v-expansion-panel-title>
-            <span>{{ service.title }}</span>
-            <v-chip
-              class="ml-3"
-              size="small"
-              :color="service.kind === 'third-party' ? 'secondary' : 'primary'"
-              variant="tonal"
-            >
-              {{
-                service.kind === 'third-party' ? t('containers.thirdParty') : t('containers.core')
-              }}
-            </v-chip>
+            <div class="d-flex flex-wrap align-center ga-2">
+              <span>{{ service.title }}</span>
+              <v-chip
+                size="small"
+                :color="service.kind === 'third-party' ? 'secondary' : 'primary'"
+                variant="tonal"
+              >
+                {{
+                  service.kind === 'third-party' ? t('containers.thirdParty') : t('containers.core')
+                }}
+              </v-chip>
+            </div>
           </v-expansion-panel-title>
           <v-expansion-panel-text>
             <DockerConfig :service-name="service.id" />
@@ -45,13 +46,13 @@ SPDX-License-Identifier: MIT
         </v-expansion-panel>
       </v-expansion-panels>
       <template #fallback>
-        <v-alert color="primary" variant="outlined" class="bg-alertCard mt-8 mb-8">
+        <v-alert color="primary" variant="outlined" class="bg-alertCard my-4">
           {{ t('containers.loading') }}
         </v-alert>
       </template>
     </ClientOnly>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn
         variant="tonal"
         prepend-icon="mdi-arrow-left"

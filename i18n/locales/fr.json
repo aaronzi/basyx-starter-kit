@@ -61,6 +61,8 @@
     "snapshot": "Instantané"
   },
   "nav": {
+    "step": "Étape {0} sur {1}",
+    "steps": "Étapes",
     "gettingStarted": "Premiers pas",
     "introduction": "Introduction",
     "application": "Application",

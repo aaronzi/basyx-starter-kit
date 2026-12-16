@@ -5,12 +5,12 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
     <h1 class="mb-3 text-header">{{ t('nav.services') }}</h1>
-    <p class="text-normalText mb-6">{{ t('services.description') }}</p>
+    <p class="text-normalText mb-4">{{ t('services.description') }}</p>
 
-    <v-alert variant="tonal" type="info" class="mb-8">
+    <v-alert variant="tonal" type="info" class="mb-4">
       {{ t('services.containerHint') }}
       <NuxtLink
         class="text-primary font-weight-medium"
@@ -21,7 +21,7 @@ SPDX-License-Identifier: MIT
       {{ t('services.scope') }}
     </v-alert>
 
-    <div class="mb-8">
+    <div class="mb-4">
       <div id="cpu-architecture-label" class="text-subtitle-2 mb-2">{{ t('services.cpu') }}</div>
       <v-btn-toggle
         :model-value="architecture"
@@ -45,7 +45,7 @@ SPDX-License-Identifier: MIT
       </p>
     </div>
 
-    <v-alert v-if="loadError" type="error" variant="tonal" class="mb-8">{{ loadError() }}</v-alert>
+    <v-alert v-if="loadError" type="error" variant="tonal" class="mb-4">{{ loadError() }}</v-alert>
 
     <template v-else>
       <v-text-field
@@ -54,21 +54,21 @@ SPDX-License-Identifier: MIT
         prepend-inner-icon="mdi-magnify"
         variant="solo-filled"
         hide-details
-        class="mb-6"
+        class="mb-4"
       />
 
-      <v-alert v-if="portConflicts.length" type="warning" variant="tonal" class="mb-6">
+      <v-alert v-if="portConflicts.length" type="warning" variant="tonal" class="mb-4">
         {{ portConflicts.join(' ') }} {{ t('services.conflict') }}
       </v-alert>
 
-      <v-alert v-if="referenceResolution.errors.length" type="error" variant="tonal" class="mb-6">
+      <v-alert v-if="referenceResolution.errors.length" type="error" variant="tonal" class="mb-4">
         <div class="font-weight-medium">{{ t('services.references') }}</div>
         <ul class="mt-2 pl-4">
           <li v-for="error in referenceResolution.errors" :key="error">{{ error }}</li>
         </ul>
       </v-alert>
 
-      <v-alert v-if="missingRequiredFields.length" type="warning" variant="tonal" class="mb-6">
+      <v-alert v-if="missingRequiredFields.length" type="warning" variant="tonal" class="mb-4">
         <div class="font-weight-medium">{{ t('services.required') }}</div>
         <ul class="mt-2 pl-4">
           <li
@@ -81,33 +81,33 @@ SPDX-License-Identifier: MIT
         </ul>
       </v-alert>
 
-      <v-alert v-if="unavailableSelections.length" type="warning" variant="tonal" class="mb-6">
+      <v-alert v-if="unavailableSelections.length" type="warning" variant="tonal" class="mb-4">
         {{ t('services.unavailable') }}
       </v-alert>
 
       <h2 class="text-header mb-4">{{ t('services.available') }}</h2>
-      <v-list class="bg-background border rounded-lg mb-8" :lines="false">
-        <v-list-item
-          v-for="service in filteredServices"
-          :key="service.id"
-          class="py-3 service-catalogue-item"
-        >
-          <v-list-item-title class="text-wrap text-subtitle-1 font-weight-medium">
-            {{ service.name }}
-          </v-list-item-title>
-          <v-list-item-subtitle class="text-body-2 text-medium-emphasis mt-1">
-            {{ localize(service.description) }}
-          </v-list-item-subtitle>
-          <div class="d-flex flex-wrap ga-1 mt-3">
-            <v-chip v-for="tag in service.tags" :key="tag" size="small" variant="tonal">
-              {{ tag }}
-            </v-chip>
-          </div>
-          <p v-if="architectureError(service)" class="text-body-2 text-warning mt-2 mb-0">
-            {{ architectureError(service) }}
-          </p>
-          <template #append>
+      <v-list class="bg-background border rounded-lg mb-4" :lines="false">
+        <v-list-item v-for="service in filteredServices" :key="service.id" class="py-3">
+          <div class="d-flex flex-column flex-sm-row align-sm-center ga-2 ga-sm-4">
+            <div class="flex-grow-1">
+              <v-list-item-title class="text-wrap text-break text-subtitle-1 font-weight-medium">
+                {{ service.name }}
+              </v-list-item-title>
+              <v-list-item-subtitle class="text-body-2 mt-1">
+                {{ localize(service.description) }}
+              </v-list-item-subtitle>
+              <div class="d-flex flex-wrap ga-1 mt-2">
+                <v-chip v-for="tag in service.tags" :key="tag" size="small" variant="tonal">
+                  {{ tag }}
+                </v-chip>
+              </div>
+              <p v-if="architectureError(service)" class="text-body-2 text-warning mt-2 mb-0">
+                {{ architectureError(service) }}
+              </p>
+            </div>
             <v-btn
+              class="align-self-end align-self-sm-center"
+              min-height="44"
               :disabled="Boolean(architectureError(service)) && !isSelected(service.id)"
               :color="isSelected(service.id) ? 'secondary' : 'primary'"
               :prepend-icon="isSelected(service.id) ? 'mdi-minus' : 'mdi-plus'"
@@ -122,13 +122,13 @@ SPDX-License-Identifier: MIT
                     : t('services.add')
               }}
             </v-btn>
-          </template>
+          </div>
         </v-list-item>
       </v-list>
 
       <template v-if="configuredServices.length">
         <h2 class="text-header mb-4">{{ t('services.added') }}</h2>
-        <v-expansion-panels v-model="expanded" multiple class="setup-config-panels mb-8">
+        <v-expansion-panels v-model="expanded" multiple class="setup-config-panels mb-4">
           <v-expansion-panel
             v-for="service in configuredServices"
             :key="service.id"
@@ -211,7 +211,7 @@ SPDX-License-Identifier: MIT
                             variant="text"
                           />
                         </template>
-                        <v-list density="compact" min-width="300">
+                        <v-list density="compact" min-width="min(300px, 90vw)" :lines="false">
                           <v-list-subheader>{{ t('services.placeholders') }}</v-list-subheader>
                           <v-list-item-subtitle class="px-4 pb-2 text-wrap">
                             {{ t('services.insert') }}
@@ -241,12 +241,12 @@ SPDX-License-Identifier: MIT
         </v-expansion-panels>
       </template>
 
-      <v-alert v-if="!filteredServices.length" variant="tonal" class="mb-8">
+      <v-alert v-if="!filteredServices.length" variant="tonal" class="mb-4">
         {{ t('services.noMatches') }}
       </v-alert>
     </template>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn
         variant="tonal"
         prepend-icon="mdi-arrow-left"
@@ -633,17 +633,3 @@ onMounted(async () => {
   }
 });
 </script>
-
-<style scoped>
-@media (max-width: 599px) {
-  .service-catalogue-item {
-    grid-template-areas: 'content' 'append';
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 12px;
-  }
-
-  .service-catalogue-item :deep(.v-list-item__append) {
-    justify-self: end;
-  }
-}
-</style>

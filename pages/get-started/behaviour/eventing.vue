@@ -5,14 +5,14 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('nav.eventing') }}</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('eventing.description') }}</p>
+    <h1 class="mb-4 text-header">{{ t('nav.eventing') }}</h1>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('eventing.description') }}</p>
 
-    <v-alert type="warning" variant="tonal" class="mb-8"> {{ t('eventing.warning') }} </v-alert>
+    <v-alert type="warning" variant="tonal" class="mb-4"> {{ t('eventing.warning') }} </v-alert>
 
-    <v-divider class="mb-8" />
+    <v-divider class="mb-4" />
     <h2 class="text-header">{{ t('eventing.feed') }}</h2>
     <v-switch
       v-model="feedEnabled"
@@ -21,7 +21,7 @@ SPDX-License-Identifier: MIT
       hide-details
       class="my-4"
     />
-    <v-expansion-panels v-if="feedEnabled" class="setup-config-panels mb-6">
+    <v-expansion-panels v-if="feedEnabled" class="setup-config-panels mb-4">
       <v-expansion-panel :title="t('eventing.retention')">
         <v-expansion-panel-text>
           <v-row density="compact">
@@ -46,7 +46,7 @@ SPDX-License-Identifier: MIT
       </v-expansion-panel>
     </v-expansion-panels>
 
-    <v-divider class="mt-8 mb-8" />
+    <v-divider class="my-4" />
     <h2 class="text-header">{{ t('eventing.broker') }}</h2>
     <v-select
       v-model="sink"
@@ -55,7 +55,7 @@ SPDX-License-Identifier: MIT
       variant="solo-filled"
       :hint="t('eventing.noneHint')"
       persistent-hint
-      class="mt-4 mb-6"
+      class="my-4"
       @update:model-value="chooseSink"
     >
       <template #append-inner><HelpTooltip :text="t('eventing.delivery')" /></template>
@@ -71,7 +71,7 @@ SPDX-License-Identifier: MIT
       @update:model-value="chooseBrokerMode"
     />
 
-    <v-expansion-panels v-if="sink !== 'none'" class="setup-config-panels mb-6">
+    <v-expansion-panels v-if="sink !== 'none'" class="setup-config-panels mb-4">
       <v-expansion-panel :title="t('eventing.advanced')">
         <v-expansion-panel-text>
           <v-row v-if="sink === 'mqtt'" density="compact">
@@ -176,7 +176,7 @@ SPDX-License-Identifier: MIT
       </v-expansion-panel>
     </v-expansion-panels>
 
-    <v-alert v-if="!brokerSettingsComplete" type="error" variant="tonal" class="mb-6">
+    <v-alert v-if="!brokerSettingsComplete" type="error" variant="tonal" class="mb-4">
       {{ t('eventing.required') }}
     </v-alert>
 
@@ -189,11 +189,11 @@ SPDX-License-Identifier: MIT
     >
       {{ t('eventing.apply') }}
     </v-btn>
-    <v-btn class="mb-8" block color="secondary" variant="text" @click="resetToDefaults">
+    <v-btn class="mb-4" block color="secondary" variant="text" @click="resetToDefaults">
       {{ t('common.reset') }}
     </v-btn>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/history">{{
         t('common.back')
       }}</v-btn>

@@ -5,16 +5,16 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('nav.history') }}</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">
+    <h1 class="mb-4 text-header">{{ t('nav.history') }}</h1>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">
       {{ t('history.description') }} <code>$history</code> {{ t('history.endpoints') }}
     </p>
 
-    <v-alert color="alertCard" class="mb-8">
+    <v-alert color="alertCard" class="mb-4">
       <div class="font-weight-medium text-header">{{ t('history.guarantee') }}</div>
-      <ul class="text-subheader font-weight-medium mt-2 ms-6">
+      <ul class="text-subheader font-weight-medium mt-2 ps-5">
         <li><code>off</code> {{ t('history.off') }}</li>
         <li><code>api</code> {{ t('history.api') }}</li>
         <li><code>audit</code> {{ t('history.audit') }}</li>
@@ -66,13 +66,13 @@ SPDX-License-Identifier: MIT
       </v-col>
     </v-row>
 
-    <v-alert v-if="immutability === 'postgres_guarded'" type="warning" variant="tonal" class="my-6">
+    <v-alert v-if="immutability === 'postgres_guarded'" type="warning" variant="tonal" class="my-4">
       {{ t('history.persistent') }} <code>none</code> {{ t('history.removal') }}
     </v-alert>
 
-    <v-divider class="mt-12 mb-8" />
+    <v-divider class="my-5 my-sm-6" />
     <h2 class="text-header">{{ t('history.evidence') }}</h2>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('history.evidenceHint') }}</p>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('history.evidenceHint') }}</p>
     <v-switch
       v-model="evidenceEnabled"
       color="primary"
@@ -113,7 +113,7 @@ SPDX-License-Identifier: MIT
           variant="solo-filled"
         />
       </v-col>
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="6">
         <v-select
           v-model="evidenceRetentionMode"
           :items="retentionModes"
@@ -121,7 +121,7 @@ SPDX-License-Identifier: MIT
           variant="solo-filled"
         />
       </v-col>
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="6">
         <v-number-input
           v-model="evidenceRetentionDays"
           :label="t('history.days')"
@@ -129,23 +129,23 @@ SPDX-License-Identifier: MIT
           variant="solo-filled"
         />
       </v-col>
-      <v-col cols="12" md="4">
+      <v-col cols="12">
         <v-switch v-model="evidencePathStyle" :label="t('history.path')" color="primary" />
       </v-col>
     </v-row>
 
-    <v-alert v-if="evidenceEnabled && !evidenceComplete" type="error" variant="tonal" class="mb-6">
+    <v-alert v-if="evidenceEnabled && !evidenceComplete" type="error" variant="tonal" class="mb-4">
       {{ t('history.required') }}
     </v-alert>
 
     <v-btn class="mb-2" block variant="tonal" :disabled="!evidenceComplete" @click="applySettings">
       {{ t('history.apply') }}
     </v-btn>
-    <v-btn class="mb-8" block color="secondary" variant="text" @click="resetToDefaults">
+    <v-btn class="mb-4" block color="secondary" variant="text" @click="resetToDefaults">
       {{ t('common.reset') }}
     </v-btn>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn
         variant="tonal"
         prepend-icon="mdi-arrow-left"

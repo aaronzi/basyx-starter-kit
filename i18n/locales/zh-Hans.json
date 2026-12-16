@@ -61,6 +61,8 @@
     "snapshot": "快照版"
   },
   "nav": {
+    "step": "第 {0} 步，共 {1} 步",
+    "steps": "步骤",
     "gettingStarted": "入门",
     "introduction": "简介",
     "application": "应用",

@@ -5,10 +5,10 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-5 text-header">{{ t('nav.access') }}</h1>
-    <p class="text-normalText mb-6 text-subtitle-1">{{ t('access.description') }}</p>
+    <h1 class="mb-4 text-header">{{ t('nav.access') }}</h1>
+    <p class="text-normalText mb-4 text-subtitle-1">{{ t('access.description') }}</p>
     <v-switch
       v-model="enabled"
       color="primary"
@@ -16,7 +16,7 @@ SPDX-License-Identifier: MIT
       @update:model-value="onEnabledChanged"
     />
     <template v-if="enabled">
-      <v-alert type="warning" variant="tonal" class="mb-6"> {{ t('access.warning') }} </v-alert>
+      <v-alert type="warning" variant="tonal" class="mb-4"> {{ t('access.warning') }} </v-alert>
 
       <h2 class="text-header mb-3">{{ t('access.policy') }}</h2>
       <p class="text-normalText mb-3">{{ t('access.edit') }}</p>
@@ -38,7 +38,7 @@ SPDX-License-Identifier: MIT
       <p v-if="policyError" class="text-error text-body-2 mt-2">{{ policyError }}</p>
       <p class="text-medium-emphasis text-caption mt-2">{{ t('access.location') }}</p>
 
-      <h2 class="text-header mt-8 mb-3">{{ t('access.provider') }}</h2>
+      <h2 class="text-header mt-4 mb-3">{{ t('access.provider') }}</h2>
       <v-switch
         v-model="includeKeycloak"
         color="primary"
@@ -46,7 +46,7 @@ SPDX-License-Identifier: MIT
         :label="t('access.local')"
         :hint="t('access.localHint')"
         persistent-hint
-        class="mb-6"
+        class="mb-4"
         @update:model-value="onKeycloakSelected"
       />
       <v-alert v-if="includeKeycloak" type="info" variant="tonal" class="mb-4">
@@ -101,7 +101,7 @@ SPDX-License-Identifier: MIT
         </v-row>
       </template>
 
-      <v-expansion-panels class="setup-config-panels mb-6">
+      <v-expansion-panels class="setup-config-panels mb-4">
         <v-expansion-panel :title="t('access.advanced')">
           <v-expansion-panel-text>
             <v-row density="compact">
@@ -158,10 +158,10 @@ SPDX-License-Identifier: MIT
     <v-btn class="mb-2" block variant="tonal" :disabled="hasErrors" @click="applySettings">{{
       t('access.apply')
     }}</v-btn>
-    <v-alert v-if="applied" type="success" variant="tonal" class="mb-6">{{
+    <v-alert v-if="applied" type="success" variant="tonal" class="mb-4">{{
       t('access.applied')
     }}</v-alert>
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn
         variant="tonal"
         prepend-icon="mdi-arrow-left"

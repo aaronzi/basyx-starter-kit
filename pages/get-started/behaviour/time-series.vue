@@ -5,10 +5,10 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-container class="py-0 px-4 px-sm-8 px-md-12" fluid>
+  <v-container class="py-0 px-4 px-sm-6" fluid>
     <v-breadcrumbs class="px-0 pb-0 text-body-2 mb-3" divider="›" :items="breadcrumbs" />
-    <h1 class="mb-8 text-header">{{ t('nav.timeSeries') }}</h1>
-    <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('timeSeries.description') }}</p>
+    <h1 class="mb-4 text-header">{{ t('nav.timeSeries') }}</h1>
+    <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('timeSeries.description') }}</p>
     <p class="text-normalText mt-3 mb-2 text-subtitle-1">
       <a
         class="text-primary"
@@ -39,7 +39,7 @@ SPDX-License-Identifier: MIT
       {{ t('timeSeries.collect') }}
     </p>
 
-    <v-alert color="primary" variant="outlined" class="bg-alertCard mt-8 mb-8">
+    <v-alert color="primary" variant="outlined" class="bg-alertCard my-4">
       <v-radio-group
         v-model="selection"
         color="primary"
@@ -53,9 +53,9 @@ SPDX-License-Identifier: MIT
 
     <v-slide-y-transition>
       <div v-if="selection === 'addTSD'" class="mb-5">
-        <v-divider class="mt-12 mb-8" />
+        <v-divider class="my-5 my-sm-6" />
         <h2 class="text-header">{{ t('timeSeries.settings') }}</h2>
-        <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('timeSeries.setup') }}</p>
+        <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('timeSeries.setup') }}</p>
         <v-switch
           v-model="includeLocalInfluxdb"
           :label="t('timeSeries.local')"
@@ -65,8 +65,8 @@ SPDX-License-Identifier: MIT
           @update:model-value="onInfluxModeChange"
         />
 
-        <v-alert v-if="includeLocalInfluxdb" color="alertCard" class="mt-2 mb-8">
-          <v-row align="center">
+        <v-alert v-if="includeLocalInfluxdb" color="alertCard" class="mt-2 mb-4">
+          <v-row align="center" density="compact">
             <v-col cols="auto" class="pr-0">
               <v-icon color="subheader">mdi-database-cog</v-icon>
             </v-col>
@@ -74,7 +74,7 @@ SPDX-License-Identifier: MIT
               <div class="font-weight-medium text-header">{{ t('common.settings') }}</div>
             </v-col>
           </v-row>
-          <ul class="text-subheader font-weight-medium mt-2 ms-6">
+          <ul class="text-subheader font-weight-medium mt-2 ps-5">
             <li>
               <v-kbd>DOCKER_INFLUXDB_INIT_USERNAME</v-kbd> {{ t('common.and') }}
               <v-kbd>DOCKER_INFLUXDB_INIT_PASSWORD</v-kbd> {{ t('timeSeries.bootstrap') }}
@@ -183,7 +183,7 @@ SPDX-License-Identifier: MIT
         </v-btn>
         <v-btn
           v-if="includeLocalInfluxdb"
-          class="mb-8"
+          class="mb-4"
           block
           color="secondary"
           variant="text"
@@ -192,7 +192,7 @@ SPDX-License-Identifier: MIT
           {{ t('timeSeries.reset') }}
         </v-btn>
 
-        <v-alert color="secondary" variant="tonal" class="mb-8">
+        <v-alert color="secondary" variant="tonal" class="mb-4">
           <template v-if="includeLocalInfluxdb">
             {{ t('timeSeries.localOrigin') }} <strong>{{ t('ui.advanced') }}</strong>.
           </template>
@@ -202,7 +202,7 @@ SPDX-License-Identifier: MIT
           </template>
         </v-alert>
 
-        <v-divider class="mt-12 mb-8" />
+        <v-divider class="my-5 my-sm-6" />
         <h2 class="text-header">{{ t('timeSeries.metrics') }}</h2>
         <v-switch
           v-model="includeTelegraf"
@@ -213,8 +213,8 @@ SPDX-License-Identifier: MIT
           @update:model-value="onTelegrafModeChange"
         />
         <div v-if="includeTelegraf">
-          <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('timeSeries.config') }}</p>
-          <p class="text-normalText mt-3 mb-6 text-subtitle-1">
+          <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('timeSeries.config') }}</p>
+          <p class="text-normalText mt-3 mb-4 text-subtitle-1">
             {{ t('timeSeries.edit') }} <code>telegraf.conf</code>{{ t('timeSeries.template') }}
           </p>
           <v-file-input
@@ -236,7 +236,7 @@ SPDX-License-Identifier: MIT
       </div>
     </v-slide-y-transition>
 
-    <v-card-actions class="px-0 mb-8">
+    <v-card-actions class="wizard-actions px-0 mb-4">
       <v-btn variant="tonal" prepend-icon="mdi-arrow-left" to="/get-started/behaviour/eventing">{{
         t('common.back')
       }}</v-btn>

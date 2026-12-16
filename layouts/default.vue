@@ -5,10 +5,11 @@ SPDX-License-Identifier: MIT
 -->
 
 <template>
-  <v-layout>
+  <v-layout class="flex-column" style="padding-bottom: var(--wizard-actions-height, 0px)">
     <AppBar />
 
-    <v-main :min-height="$vuetify.display.mdAndUp ? 800 : 550">
+    <v-main>
+      <slot name="consent" />
       <NuxtPage />
     </v-main>
 

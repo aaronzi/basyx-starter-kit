@@ -8,7 +8,7 @@ SPDX-License-Identifier: MIT
   <v-slide-y-transition>
     <div>
       <h2 class="text-header">{{ t('docker.imageTag') }}</h2>
-      <p class="text-normalText mt-8 mb-5 text-subtitle-1">
+      <p class="text-normalText mt-2 mb-4 text-subtitle-1">
         {{ t('docker.chooseTag') }}
         <span v-if="isBasyxGoService"> {{ t('docker.sharedTag') }} </span>
       </p>
@@ -42,33 +42,35 @@ SPDX-License-Identifier: MIT
         </template>
       </v-combobox>
       <p v-if="tagLoadError" class="text-caption text-error mt-1">{{ t('docker.error') }}</p>
-      <v-divider class="mt-6 mb-8" />
+      <v-divider class="my-4" />
 
       <template v-if="hasPorts">
         <h2 class="text-header">{{ t('docker.externalPort') }}</h2>
-        <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('docker.portHint') }}</p>
+        <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('docker.portHint') }}</p>
         <v-number-input
           v-model="externalPort"
+          :aria-label="t('docker.externalPort')"
           variant="solo-filled"
           hide-details
           @update:model-value="updateDockerPort"
         />
-        <v-divider class="mt-6 mb-8" />
+        <v-divider class="my-4" />
       </template>
 
       <h2 class="text-header">{{ t('docker.containerName') }}</h2>
-      <p class="text-normalText mt-8 mb-5 text-subtitle-1">{{ t('docker.nameHint') }}</p>
+      <p class="text-normalText mt-2 mb-4 text-subtitle-1">{{ t('docker.nameHint') }}</p>
       <v-text-field
         v-model="containerName"
+        :aria-label="t('docker.containerName')"
         variant="solo-filled"
         hide-details
         @update:model-value="updateContainerName"
       />
 
       <template v-if="showContextPath">
-        <v-divider class="mt-6 mb-8" />
+        <v-divider class="my-4" />
         <h2 class="text-header">{{ contextPathLabel }}</h2>
-        <p class="text-normalText mt-8 mb-5 text-subtitle-1">
+        <p class="text-normalText mt-2 mb-4 text-subtitle-1">
           {{ contextPathDescription }}
         </p>
         <v-text-field

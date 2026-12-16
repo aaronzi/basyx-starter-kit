@@ -28,15 +28,12 @@ the generated configuration but are not deployed by the Starter Kit.
 
 ## Local Development
 
-Prerequisites:
-
-- node/npm
-- pnpm
-
-Run the following command in the root of the repo to start a dev server:
+Use Node.js 24 and the pnpm version pinned in [package.json](package.json).
 
 ```bash
-pnpm run dev
+corepack enable pnpm
+pnpm install --frozen-lockfile
+pnpm dev
 ```
 
 ## Testing
@@ -77,3 +74,13 @@ Security/data handling:
 
 - Sensitive keys (for example passwords/tokens/secrets/private-key-like fields) are stripped before URL encoding.
 - File uploads/binary objects are never put into the URL payload.
+
+## Contributing
+
+See the [contributing guide](CONTRIBUTING.md) and [code of conduct](CODE_OF_CONDUCT.md).
+Please [report security vulnerabilities privately](SECURITY.md).
+
+## License
+
+The Starter Kit is available under the [MIT License](LICENSE).
+See [NOTICE.md](NOTICE.md) for third-party content and [REUSE.toml](REUSE.toml) for file-specific licenses.

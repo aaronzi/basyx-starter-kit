@@ -21,8 +21,8 @@ SPDX-License-Identifier: MIT
         tag="aside"
         :aria-label="t('consent.policy')"
         color="cardHeader"
-        class="border-t flex-grow-0 pa-0"
-        :class="{ 'consent-bar': !mdAndUp }"
+        class="consent-bar border-t flex-grow-0 pa-0"
+        :class="{ 'position-sticky': !mdAndUp }"
       >
         <v-container
           fluid
@@ -73,10 +73,14 @@ useHead(() =>
 </script>
 
 <style>
-.consent-bar {
-  position: sticky;
+.consent-bar.position-sticky {
   bottom: var(--wizard-actions-height, 0px);
   z-index: 5;
+}
+
+/* Allow for wrapped consent text on phones, where the bar is outside the Vuetify layout. */
+.v-main:has(+ .consent-bar) :focus-visible {
+  scroll-margin-bottom: max(var(--v-layout-bottom), 10rem);
 }
 
 .v-input--disabled .v-input__details {

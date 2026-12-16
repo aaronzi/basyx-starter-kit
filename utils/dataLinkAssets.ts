@@ -144,7 +144,7 @@ export function addDataLinkAssets(
 
 function dataLinkAccessReadme(localKeycloak: boolean): string {
   const rules =
-    'The default access rules let tokens with the claim `role` set to `datalink` read submodels, shells and the event feed and change submodel values. Keep these rules if you change `security_env/access-rules.json`.';
+    'The default access rules let tokens with the claim `role` set to `datalink` read submodels, shells and the event feed and change submodel values. Keep these rules if you change `security_env/access-rules.json`. The AAS Environment reads that file only while its database has no rules, unless `ABAC_POLICY_FILE_IMPORT` is `always`; with the database of an earlier setup, start it once with `ABAC_POLICY_FILE_IMPORT=always`, which replaces the stored rules.';
   if (localKeycloak) {
     return `\nWith access control, DataLink signs in to the local Keycloak as the client \`${DATALINK_CLIENT_ID}\` with the secret in \`datalink/client-secret\`. ${rules} Keycloak adds the client and its secret only when it creates the \`basyx\` realm. With the Keycloak database of an earlier setup, recreate the database, or set the client's secret in Keycloak to the one in \`datalink/client-secret\`. If the client is missing, add it as a confidential client with service accounts, an audience mapper for \`${LOCAL_KEYCLOAK_AUDIENCE}\` and a hardcoded claim \`role\` set to \`datalink\`.\n`;
   }

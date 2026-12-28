@@ -28,6 +28,21 @@ describe('BaSyx DataLink', () => {
     });
   });
 
+  it('keeps the optional DataLink 0.5.0 examples commented and valid', () => {
+    const file = createDataLinkConfig({}, []);
+    const examples = file
+      .split('\n')
+      .filter(line => /^# (opcua:|freshness:|outputPolicy:| {2})/.test(line))
+      .map(line => line.slice(2))
+      .join('\n');
+    expect(yaml.load(examples)).toEqual({
+      opcua: { queueSize: 4 },
+      freshness: { 'urn:example:aimc#0': { Temperature: { maxSilence: '10s' } } },
+      outputPolicy: { 'urn:example:aimc#0': { TemperatureC: { requireGood: true } } },
+    });
+    expect(file).toContain('data-quality.md#datalink-deployment');
+  });
+
   it('follows the event feed under the context path', () => {
     const base = 'http://aas-environment:9000/basyx';
     expect(

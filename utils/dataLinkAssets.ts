@@ -116,7 +116,27 @@ export function createDataLinkConfig(
     '# Eclipse BaSyx DataLink: https://github.com/eclipse-basyx/basyx-datalink\n' +
     '# allowlist: networks (CIDR), IP addresses and {host, ports} DataLink may connect to.\n' +
     '# An empty list denies all. Run `docker compose restart datalink` after a change.\n' +
-    yaml.dump(config)
+    yaml.dump(config) +
+    `
+# Optional settings for DataLink 0.5.0 or later. Uncomment only what you need.
+# Request four changes per OPC UA monitored item. The server may revise this.
+# opcua:
+#   queueSize: 4
+
+# Replace the mapping ID, source and sink with yours. The index starts at 0.
+# Use maxSilence for periodic readings. A change-only signal can stay quiet while healthy.
+# freshness:
+#   "urn:example:aimc#0":
+#     Temperature: {maxSilence: 10s}
+
+# Only OPC UA supplies native quality. This check blocks unknown quality too.
+# outputPolicy:
+#   "urn:example:aimc#0":
+#     TemperatureC: {requireGood: true}
+
+# dataQuality copies readings. Protect the copy before enabling publication.
+# https://github.com/eclipse-basyx/basyx-datalink/blob/v0.5.0/docs/data-quality.md#datalink-deployment
+`
   );
 }
 
